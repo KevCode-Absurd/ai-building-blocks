@@ -1,0 +1,122 @@
+<h2 id="short-answer">What does an AI media buyer for Meta ads do?</h2>
+<p>An AI media buyer reads your Meta ad account next to your store's own sales records every night, and in the morning it answers three questions on a single screen: am I making money on Meta, what should I do to each live campaign today, and what is waiting for my approval?</p>
+<p>We are building one for direct-to-consumer brands and for the agencies that run their advertising. It judges every campaign on the profit that is left after ad spend, rather than on ROAS alone. It proposes budget changes, pauses and tests, and it shows how much money each proposal should be worth, but nothing changes in your Meta account until you click.</p>
+<p>This article walks through that morning screen first and then through the depth behind it. It explains why profit matters more than ROAS, how the agent stops spending on products that have sold out, how it runs on your own computer and which parts are still unfinished. You also get two prompts, so you can run the same checks on your own exports today.</p>
+
+<h2 id="three-answers">Three answers before your first coffee</h2>
+<p>A media buyer usually opens Ads Manager to answer a few plain questions. Ads Manager holds the data, but it answers none of those questions quickly. You end up exporting columns, building a pivot table and adding your margins by hand before you can make a single decision about a campaign.</p>
+<p>The first screen of the console is organised around three answers instead of a wall of columns, in the order a buyer usually needs them.</p>
+<figure><img src="/blog-assets/ai-media-buyer-for-meta-ads/morning-desk.svg" alt="A sketch of the first screen: the money tiles at the top, one row per live campaign with its next step, and a short list of changes waiting for approval" width="720" height="520" loading="lazy" decoding="async"><figcaption>A sketch of the first screen. The numbers are examples, not a real account.</figcaption></figure>
+<ol>
+<li><strong>Am I making money?</strong> The screen opens with revenue, ad spend, gross profit, profit after ads and orders for the date range you pick, and you choose which tiles appear and in what order.</li>
+<li><strong>What should I do to each live campaign?</strong> Each campaign that is genuinely live gets one row, showing its spend, its recent trend and a single next step, such as raising the budget, holding, cutting or pausing.</li>
+<li><strong>What is waiting for my approval?</strong> This list holds the changes the agent has proposed, and each one shows exactly what would change in Meta and the reason behind it.</li>
+</ol>
+<p>"Live" sounds simple, but it trips up most reports. The agent counts a campaign as live only when Meta says the campaign is switched on, at least one ad set and one ad inside it are switched on, and it has spent money in the last seven days. In one test, an older version of our own report called 11 campaigns live on a day when Meta was delivering only three. A campaign that is switched on but has not spent anything for a week gets its own separate line, with a button to pause it.</p>
+<p>Above the tiles sits a single line that names the goal the account is chasing, which you set once. You might put profit after ads first, revenue second and ROAS third, with a floor such as "never below break-even". Every ranking and suggestion on the page then follows that order. If you want to scale quickly, you put revenue first and keep the floors in place, and if you want to protect profit, you put gross profit first.</p>
+
+<h2 id="profit">Why it judges campaigns on profit, not ROAS</h2>
+<p>ROAS is revenue divided by ad spend. It tells you how much money came back for each rupee you spent, but it does not tell you whether you kept any of it. A ROAS of 2.0 can be excellent for a brand with high margins and a slow, steady loss for a brand with thin ones.</p>
+<p>The number that settles the question is your break-even ROAS, which is the ROAS at which an order's gross profit exactly pays for the advertising that brought it in. Below that level, every sale costs you money, and above it, you keep the difference.</p>
+<p>Here is a worked example with round numbers. Suppose your average order is ₹2,000, the product costs you ₹800, shipping and packing cost ₹150, the payment fee is ₹40, and returns and failed deliveries cost you ₹110 per order on average. That leaves ₹900 of gross profit on each order, so your break-even ROAS is ₹2,000 divided by ₹900, which comes to about 2.22.</p>
+<figure><img src="/blog-assets/ai-media-buyer-for-meta-ads/roas-vs-break-even.svg" alt="Bar chart of three campaigns: Campaign A at 3.1 ROAS above the 2.22 break-even line, Campaign B at 2.0 and Campaign C at 1.4 below it" width="720" height="360" loading="lazy" decoding="async"><figcaption>The same three campaigns, read against break-even. Example numbers.</figcaption></figure>
+<p>Measured against that line, the picture changes completely. Campaign B looks healthy with a ROAS of 2.0, yet it loses money on every order it brings in. That is also why the console colours a number green or red only for money made or lost, and never uses colour simply for decoration.</p>
+<p>The agent calculates this separately for each brand from that brand's own costs. It uses exact product costs wherever you have them, category margins where you don't, and a store-wide estimate only as a last resort, and every profit figure says which of the three it came from. When you edit a cost, the change applies from that day onwards, so last month's profit never shifts without anyone noticing.</p>
+<p>All of these calculations are done by ordinary code rather than by an AI model, so the same inputs always produce the same numbers. The AI's only job is to turn those facts into plain sentences, and it is instructed never to add a number that the facts don't contain.</p>
+
+<h2 id="campaigns">What it says about each live campaign</h2>
+<p>Each live campaign row carries one stance and one top lever. A lever is a single change you could make, such as raising the budget by 20 percent, pausing one ad or leaving out a weak placement. Next to each lever sits the profit it should add per week, along with a confidence label.</p>
+<p>The confidence labels follow a fixed rule based on how much spend and how many purchases each finding rests on. "Strong" means the evidence is deep, "Likely" means it points one way but could still change, and "Early" means it is too thin to act on yet, so early findings stay hidden unless you ask to see them.</p>
+<p>When you click Analyse on a campaign, you get three to five plain lines describing what works, what doesn't and what to do next. Behind those lines sits a fuller analysis, sorted by the amount of money at stake:</p>
+<ul>
+<li>Placements, such as Reels compared with Audience Network, with each placement's share of spend.</li>
+<li>Age, gender, region and device, compared on the account's chosen goal.</li>
+<li>Audiences, including broad targeting, interests, lookalikes, retargeting and past buyers.</li>
+<li>Structure, such as campaign budgets compared with ad set budgets, and time spent in the learning phase.</li>
+<li>Budget steps, and what happened to results after each increase.</li>
+<li>Creatives and copy, broken down by format, angle, hook, length and offer.</li>
+<li>Sale days compared with ordinary days, since results during a sale can look very different.</li>
+</ul>
+<p>Each finding names the goal metric, its share of spend, how much data it rests on and its confidence label. The agent also remembers which proposals you rejected and why, so if you turn down a budget increase because stock is running low, it won't propose the same increase tomorrow as if nothing had happened.</p>
+
+<h2 id="approvals">Nothing reaches Meta without your click</h2>
+<p>Every lever is a proposal. To apply one, you tick it, and a confirmation sheet lists exactly what will change in Meta, such as "daily budget ₹15,500 to ₹18,600", which you can edit before applying. After each change, the agent reads the campaign back from Meta to confirm that the change really happened, and it writes the result to a permanent log.</p>
+<p>The changes it can make today are raising or lowering a budget, pausing or restarting a campaign, ad set or ad, and leaving out a placement as a draft change. On the Stock screen it can also hide or show catalogue products, but it never deletes anything.</p>
+<p>Some buyers will eventually want the agent to handle small changes by itself. That will be a separate setting for each kind of change, and every one of those settings starts switched off. We think trust should be earned one kind of action at a time, and only after the agent's earlier recommendations have been checked against what really happened.</p>
+<div class="callout"><p>The Launch screen follows the same rule. It builds a new campaign in four steps from your account's own defaults and creates it in Meta as a paused draft, so nothing spends money until you switch it on in Meta yourself.</p></div>
+
+<h2 id="sold-out">Stop paying for products that are sold out</h2>
+<p>Catalogue ads choose products from your Meta catalogue. If a product sells out in your store but the catalogue still lists it as "in stock", Meta can keep showing it, and you end up paying for clicks from people who land on a page where they can't buy anything.</p>
+<p>The console's Stock screen looks for exactly this problem. It decides whether each product is sold out by asking the first source that knows: your stock file or store first, then the product page itself, and finally the availability that Meta holds. It lists a product to hide only when your side says it is sold out while Meta still says it is in stock, and every row names the source that made the decision.</p>
+<figure><img src="/blog-assets/ai-media-buyer-for-meta-ads/sold-out-check.svg" alt="Flow diagram: the store stock file, then the product page, then Meta's catalogue decide if a product is sold out; a sold-out product that Meta shows in stock goes on a list to hide, and you click Hide" width="720" height="300" loading="lazy" decoding="async"><figcaption>How the sold-out check decides, in order.</figcaption></figure>
+<p>The card at the top shows how many products are affected and roughly how much is being spent on them each day and each week. Hide sets the product to hidden in the catalogue, so it drops out of your ads, while the product page stays open for visitors who arrive some other way. Show again only touches products the agent itself hid, and only once they are back in stock. Running this check every night by itself is a setting, and that setting also starts switched off.</p>
+<p>If no stock source is connected yet, the card explains this and offers three ways to fix it: you can upload a stock file, paste a link to a shared spreadsheet, or connect your store directly.</p>
+
+<h2 id="depth">The depth behind the three answers</h2>
+<p>The morning screen is only the top layer of the console. Underneath it sit the screens for work that happens weekly rather than daily.</p>
+<ul>
+<li><strong>Plan next</strong> builds a board of what to launch next from the whole account's history, covering who to reach, where to reach them, which formats and angles won and which were never tested. It also drafts a creative brief for your design team and a client brief that sets out what we see, what we'll do and what we need from you.</li>
+<li><strong>Experiments</strong> suggests tests from gaps in the data, each with a plain hypothesis, the metric to watch and a size the account can afford. Every test and every applied change is checked again seven days later, and the result goes into the agent's memory.</li>
+<li><strong>Ads Manager</strong> shows the familiar table you already know, with the agent's advice added to each row.</li>
+<li><strong>Profit, Costs and Shipping</strong> hold the numbers behind your break-even ROAS, and you can edit any of them.</li>
+</ul>
+<p>Every number on every screen has a one-line explanation. If you want more detail, "Learn more" opens a reference guide at the matching section, with a diagram wherever a picture explains the idea faster than words.</p>
+
+<h2 id="how-it-runs">How it runs, and where your data lives</h2>
+<p>The agent runs on your own computer. Each brand gets its own folder with a small local database, and the console opens either in a desktop window or in a browser tab. On our Windows test laptop, the window appears in under half a second, and the first screen fills with numbers in about two seconds.</p>
+<p>Each night it collects yesterday's results through Meta's official Ads connector, which you sign in to without sharing a password. It collects only what is new, meaning new days of results and the images and copy of new ads, so ads it has already read are never fetched again. It also refreshes the last few days, because Meta keeps crediting purchases for a while after someone clicks. Your store's orders arrive the same way, either from an export or from a direct connection to your store.</p>
+<p>The plain sentences are written by Claude on your own Claude subscription, so there is no separate AI bill to arrange, and none of the numbers depend on it.</p>
+
+<h2 id="not-yet">What is not finished yet</h2>
+<p>We would rather list the gaps openly than let a list of features suggest the work is complete.</p>
+<ul>
+<li>It has been tuned on a single pilot account belonging to a jewellery brand, so we don't yet know how well its default rules suit other categories and price points.</li>
+<li>No lift test has been run on that account, so the share of Meta's reported sales that its ads really caused is still unknown, and until then most findings rest on patterns rather than proof.</li>
+<li>The sold-out check is brand new. It has passed its own automated tests, but it has not yet hidden a real product in a live catalogue.</li>
+<li>The desktop app uses more memory than we would like, at about 600 MB while the window is open.</li>
+<li>It isn't available to download yet, because we are testing it with a small number of media buyers first.</li>
+</ul>
+
+<h2 id="prompts">Two prompts to run the same checks yourself</h2>
+<p>You don't need the agent to start judging your account this way. These two prompts follow the same steps, and they work in Claude, ChatGPT or Gemini with your own numbers and exports.</p>
+<div class="prompt-box"><p class="prompt-label">Prompt: work out your break-even ROAS</p><pre id="prompt-1">You are a careful e-commerce analyst. Work out my break-even ROAS for Meta ads.
+
+My numbers (fill in what you know, write "unknown" for the rest):
+- Average order value:
+- Product cost per order, or as a share of the selling price:
+- Shipping and packing cost per order:
+- Payment fee per order (% or amount):
+- Share of orders returned or refunded, and what each one costs me:
+- Share of cash-on-delivery orders never delivered, and what each one costs me:
+
+Steps:
+1. Work out gross profit per order after every cost above. Show each line.
+2. Break-even ROAS = average order value / gross profit per order. Show the sum.
+3. For every "unknown", use a cautious guess, label it GUESSED and say how much the answer moves if it is wrong.
+4. Tell me which one number I should measure properly first, and why.</pre><button type="button" class="copy-btn" data-copy="prompt-1">Copy prompt</button></div>
+<div class="prompt-box"><p class="prompt-label">Prompt: the three morning answers from an export</p><pre id="prompt-2">You are my media buyer. Give me three answers about my Meta account, in plain words.
+
+I'll paste a campaign export for the last 14 days with these columns by day: date, campaign name, delivery status, daily budget, amount spent, purchases, purchase value.
+My break-even ROAS is: [number]
+My goal, in order: [for example: profit after ads first, then revenue]
+
+1. Am I making money? Total spend, purchase value and an estimate of profit after ads, using my break-even ROAS. Say clearly that this rests on Meta's own purchase numbers.
+2. What should I do to each live campaign? Count a campaign as live only if it spent in the last 7 days. For each one, give ONE next step (raise budget by up to 20%, hold, cut or pause) and the reason in one line. List campaigns that are on but spent nothing for 7 days separately.
+3. What needs my decision? List the changes in the order of money at stake, with what exactly would change.
+
+Rules: use only my numbers. If the data can't tell, say "not enough data" instead of guessing.
+
+[paste export]</pre><button type="button" class="copy-btn" data-copy="prompt-2">Copy prompt</button></div>
+<p>If the second prompt points at a tired ad, our guide on <a href="/blog/why-facebook-ads-stopped-working">why Facebook ads stop working</a> walks through the checks in order. For what to test next, see how to <a href="/blog/plan-ad-creative-tests">plan ad creative tests</a>.</p>
+
+<h2 id="faq">Questions people ask</h2>
+<h3>Can an AI media buyer replace a human media buyer?</h3>
+<p>Not in the way we are building it. It takes over the daily routine of pulling numbers, adding margins and spotting what changed, so the buyer spends that time on decisions. The buyer still approves every change, sets the goal and writes the rules it follows.</p>
+<h3>Does the AI change my Meta ads on its own?</h3>
+<p>No. Every change waits for your click and shows what will change first. Settings that let it act by itself on small things will come later, one kind of change at a time, and every one of them starts switched off.</p>
+<h3>What is a good ROAS for Meta ads?</h3>
+<p>There is no single good number, because it depends on your margins and costs. Work out your break-even ROAS first. Anything above it makes money and anything below it loses money, whatever the ROAS looks like on its own.</p>
+<h3>Why does it need my store's sales as well as Meta's numbers?</h3>
+<p>Meta only knows the sales it can see and credit to an ad. Your store knows every order, its real costs and its returns. Reading both is how the agent works out profit, and how it notices when Meta's numbers and the store's drift apart.</p>
+<h3>Can I try it now?</h3>
+<p>Not yet. We are testing it with a small number of buyers before it opens more widely. In the meantime, the two prompts above give you the same first checks with your own exports.</p>

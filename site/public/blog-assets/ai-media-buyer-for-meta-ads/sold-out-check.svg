@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<title>How a sold-out product gets hidden from the Meta catalogue</title>
+<rect width="720" height="300" rx="12" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="719" height="299" rx="12" fill="none" stroke="#d4d4d8"/>
+<g font-size="13" fill="#09090b">
+<text x="32" y="40" font-size="15" font-weight="600">Who knows the product is sold out? The first one that can tell</text>
+<rect x="32" y="62" width="200" height="56" rx="8" fill="#fafafa" stroke="#d4d4d8"/><text x="132" y="86" text-anchor="middle" font-weight="600">Your stock file or store</text><text x="132" y="105" text-anchor="middle" fill="#71717a" font-size="12">matched on the product ID</text>
+<rect x="260" y="62" width="200" height="56" rx="8" fill="#fafafa" stroke="#d4d4d8"/><text x="360" y="86" text-anchor="middle" font-weight="600">The product page</text><text x="360" y="105" text-anchor="middle" fill="#71717a" font-size="12">checked once a day</text>
+<rect x="488" y="62" width="200" height="56" rx="8" fill="#fafafa" stroke="#d4d4d8"/><text x="588" y="86" text-anchor="middle" font-weight="600">Meta's own catalogue</text><text x="588" y="105" text-anchor="middle" fill="#71717a" font-size="12">its availability field</text>
+<g fill="#71717a" font-size="12"><text x="246" y="94" text-anchor="middle">then</text><text x="474" y="94" text-anchor="middle">then</text></g>
+<line x1="360" y1="126" x2="360" y2="150" stroke="#a1a1aa" stroke-width="1.5"/>
+<rect x="132" y="152" width="456" height="44" rx="8" fill="#ffffff" stroke="#09090b"/><text x="360" y="179" text-anchor="middle">Sold out, but Meta still shows it in stock: it goes on the list to hide</text>
+<line x1="360" y1="204" x2="360" y2="226" stroke="#a1a1aa" stroke-width="1.5"/>
+<rect x="132" y="228" width="210" height="44" rx="8" fill="#09090b"/><text x="237" y="255" text-anchor="middle" fill="#ffffff" font-weight="600">You click Hide</text>
+<rect x="378" y="228" width="210" height="44" rx="8" fill="#fafafa" stroke="#d4d4d8"/><text x="483" y="255" text-anchor="middle">Back in stock: Show again</text>
+</g>
+</svg>

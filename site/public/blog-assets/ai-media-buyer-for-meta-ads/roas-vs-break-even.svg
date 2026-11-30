@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Three campaigns' ROAS against a break-even ROAS of 2.22</title>
+<rect width="720" height="360" rx="12" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="719" height="359" rx="12" fill="none" stroke="#d4d4d8"/>
+<text x="32" y="40" font-size="15" font-weight="600" fill="#09090b">ROAS against break-even (example numbers)</text>
+<line x1="80" y1="300" x2="680" y2="300" stroke="#a1a1aa"/>
+<g font-size="12" fill="#71717a" text-anchor="end"><text x="70" y="304">0</text><text x="70" y="229">1</text><text x="70" y="154">2</text><text x="70" y="79">3</text></g>
+<g stroke="#f4f4f5"><line x1="80" y1="225" x2="680" y2="225"/><line x1="80" y1="150" x2="680" y2="150"/><line x1="80" y1="75" x2="680" y2="75"/></g>
+<rect x="130" y="67.5" width="96" height="232.5" rx="4" fill="#15803d"/>
+<rect x="312" y="150" width="96" height="150" rx="4" fill="#b91c1c"/>
+<rect x="494" y="195" width="96" height="105" rx="4" fill="#b91c1c"/>
+<line x1="80" y1="133.5" x2="680" y2="133.5" stroke="#09090b" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="676" y="125" font-size="12" fill="#09090b" text-anchor="end">Break-even ROAS 2.22</text>
+<g font-size="13" font-weight="600" fill="#09090b" text-anchor="middle"><text x="178" y="58">3.1</text><text x="360" y="170" fill="#ffffff">2.0</text><text x="542" y="186">1.4</text></g>
+<g font-size="12" fill="#52525b" text-anchor="middle"><text x="178" y="322">Campaign A</text><text x="360" y="322">Campaign B</text><text x="542" y="322">Campaign C</text>
+<text x="178" y="340">makes money</text><text x="360" y="340">loses money</text><text x="542" y="340">loses money</text></g>
+</svg>

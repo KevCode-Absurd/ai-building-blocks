@@ -46,7 +46,7 @@
 .blog-page .benchmark-case summary:focus-visible { outline: 2px solid var(--text); outline-offset: 5px; }
 .blog-page .benchmark-output { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
 .blog-page .benchmark-case figure { margin-inline: 0; min-width: 0; }
-.blog-page .benchmark-case figure img { display: block; max-width: 100%; height: auto; }
+.blog-page figure img { display: block; max-width: 100%; height: auto; }
 .blog-page .benchmark-case figcaption { overflow-wrap: anywhere; }
 .blog-page .benchmark-attempt { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 24px; }
 .blog-page .benchmark-provenance { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }

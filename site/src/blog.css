@@ -41,6 +41,13 @@
 .blog-page th { font-weight: 600; color: var(--muted); }
 .blog-page figure { margin: 24px 0; }
 .blog-page figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.blog-page .screen-map-group { font: 12px/1.5 var(--mono); color: var(--muted); margin: 24px 0 8px; }
+.blog-page .screen-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 0 0 8px; }
+.blog-page .screen-card { display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); text-decoration: none; }
+.blog-page .screen-card:hover, .blog-page .screen-card:focus-visible { border-color: var(--text); opacity: 1; }
+.blog-page .screen-card img { display: block; width: 100%; height: auto; margin-bottom: 4px; }
+.blog-page .screen-card-name { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.blog-page .screen-card-line { font-size: 12px; line-height: 1.4; color: var(--muted); }
 .blog-page .benchmark-case { border: 1px solid var(--line); border-radius: 8px; margin: 14px 0; padding: 16px 20px; scroll-margin-top: 84px; min-width: 0; }
 .blog-page .benchmark-case summary { font-weight: 600; line-height: 1.5; cursor: pointer; }
 .blog-page .benchmark-case summary:focus-visible { outline: 2px solid var(--text); outline-offset: 5px; }

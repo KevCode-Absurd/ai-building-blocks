@@ -1,0 +1,838 @@
+<h2 id="short-answer">What this guide covers</h2>
+<p>This is the full reference for the AI media buyer we are building for Meta ads. It explains every screen in the console, one at a time, in the same order as the menu. For each screen you get what it shows, why it matters for your profit, how to use it, and the habits that turn it into better results.</p>
+<p>If you want the short version first, read <a href="/blog/ai-media-buyer-for-meta-ads">what an AI media buyer for Meta ads does every morning</a>. This guide is the long version, written so you can come back to one screen when you need it and skip the rest.</p>
+<p>Click any screen below to jump straight to its section. The screens are grouped the same way the console's menu groups them.</p>
+<div class="screen-map-group">The desk</div>
+<div class="screen-map">
+<a class="screen-card" href="#screen-today"><img src="/blog-assets/ai-media-buyer-every-screen/map/today.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Overview</span><span class="screen-card-line">Are ads making money, and what to do next</span></a>
+<a class="screen-card" href="#screen-analysis"><img src="/blog-assets/ai-media-buyer-every-screen/map/analysis.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Analysis</span><span class="screen-card-line">Where each campaign makes and loses money</span></a>
+<a class="screen-card" href="#screen-levers"><img src="/blog-assets/ai-media-buyer-every-screen/map/levers.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Levers</span><span class="screen-card-line">Tick, check and apply a campaign's changes</span></a>
+<a class="screen-card" href="#screen-plan"><img src="/blog-assets/ai-media-buyer-every-screen/map/plan.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Plan next</span><span class="screen-card-line">Who, where, what and how to launch next</span></a>
+<a class="screen-card" href="#screen-experiments"><img src="/blog-assets/ai-media-buyer-every-screen/map/experiments.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Experiments</span><span class="screen-card-line">Sized tests and a 7-day read on changes</span></a>
+<a class="screen-card" href="#screen-launch"><img src="/blog-assets/ai-media-buyer-every-screen/map/launch.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Launch</span><span class="screen-card-line">Build a new campaign as a Meta draft</span></a>
+<a class="screen-card" href="#screen-manager"><img src="/blog-assets/ai-media-buyer-every-screen/map/manager.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Ads Manager</span><span class="screen-card-line">Every campaign, ad set and ad in one table</span></a>
+<a class="screen-card" href="#screen-actions"><img src="/blog-assets/ai-media-buyer-every-screen/map/actions.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Actions</span><span class="screen-card-line">The agent's proposals, biggest money first</span></a>
+</div>
+<div class="screen-map-group">Performance</div>
+<div class="screen-map">
+<a class="screen-card" href="#screen-ads"><img src="/blog-assets/ai-media-buyer-every-screen/map/ads.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Ads</span><span class="screen-card-line">See what is on and pause or restart it</span></a>
+<a class="screen-card" href="#screen-approvals"><img src="/blog-assets/ai-media-buyer-every-screen/map/approvals.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Approvals</span><span class="screen-card-line">Get each change to you for a yes</span></a>
+<a class="screen-card" href="#screen-agent"><img src="/blog-assets/ai-media-buyer-every-screen/map/agent.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Agent</span><span class="screen-card-line">Watch the always-on agent work its loop</span></a>
+<a class="screen-card" href="#screen-profit"><img src="/blog-assets/ai-media-buyer-every-screen/map/profit.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Profit</span><span class="screen-card-line">Find which campaigns make money after ads</span></a>
+<a class="screen-card" href="#screen-mix"><img src="/blog-assets/ai-media-buyer-every-screen/map/mix.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Channels mix</span><span class="screen-card-line">Blended MER and what Meta really claims</span></a>
+<a class="screen-card" href="#screen-goals"><img src="/blog-assets/ai-media-buyer-every-screen/map/goals.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Goals</span><span class="screen-card-line">Set the goal and floors, test them first</span></a>
+<a class="screen-card" href="#screen-pacing"><img src="/blog-assets/ai-media-buyer-every-screen/map/pacing.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Pacing</span><span class="screen-card-line">Land the month's spend and sales on target</span></a>
+<a class="screen-card" href="#screen-budget"><img src="/blog-assets/ai-media-buyer-every-screen/map/budget.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Budget</span><span class="screen-card-line">Move money to where the next rupee earns</span></a>
+<a class="screen-card" href="#screen-stock"><img src="/blog-assets/ai-media-buyer-every-screen/map/stock.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Stock</span><span class="screen-card-line">Stop paying to advertise sold-out products</span></a>
+<a class="screen-card" href="#screen-simulator"><img src="/blog-assets/ai-media-buyer-every-screen/map/simulator.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Simulator</span><span class="screen-card-line">Try a change on your past year first</span></a>
+<a class="screen-card" href="#screen-signals"><img src="/blog-assets/ai-media-buyer-every-screen/map/signals.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Signals</span><span class="screen-card-line">Check the tracking Meta spends your money on</span></a>
+<a class="screen-card" href="#screen-lift"><img src="/blog-assets/ai-media-buyer-every-screen/map/lift.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Lift</span><span class="screen-card-line">Measure the sales your ads really cause</span></a>
+<a class="screen-card" href="#screen-lessons"><img src="/blog-assets/ai-media-buyer-every-screen/map/lessons.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Lessons</span><span class="screen-card-line">What your own history says to kill or scale</span></a>
+</div>
+<div class="screen-map-group">Data</div>
+<div class="screen-map">
+<a class="screen-card" href="#screen-data"><img src="/blog-assets/ai-media-buyer-every-screen/map/data.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Data</span><span class="screen-card-line">Check every source is fresh before you trust numbers</span></a>
+<a class="screen-card" href="#screen-sources"><img src="/blog-assets/ai-media-buyer-every-screen/map/sources.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Sources</span><span class="screen-card-line">Where each number comes from, and add new sources</span></a>
+<a class="screen-card" href="#screen-inputs"><img src="/blog-assets/ai-media-buyer-every-screen/map/inputs.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Input costs</span><span class="screen-card-line">How raw material prices move break-even ROAS</span></a>
+<a class="screen-card" href="#screen-shipping"><img src="/blog-assets/ai-media-buyer-every-screen/map/shipping.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Shipping</span><span class="screen-card-line">Where orders come back undelivered, by region and courier</span></a>
+<a class="screen-card" href="#screen-costs"><img src="/blog-assets/ai-media-buyer-every-screen/map/costs.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Costs</span><span class="screen-card-line">Where ₹100 of sales goes, down to profit</span></a>
+<a class="screen-card" href="#screen-capi"><img src="/blog-assets/ai-media-buyer-every-screen/map/capi.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Profit to Meta</span><span class="screen-card-line">Send each order's profit to Meta, off by default</span></a>
+</div>
+<div class="screen-map-group">Agent</div>
+<div class="screen-map">
+<a class="screen-card" href="#screen-memory"><img src="/blog-assets/ai-media-buyer-every-screen/map/memory.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Memory</span><span class="screen-card-line">What the agent believes, and guesses awaiting your yes</span></a>
+<a class="screen-card" href="#screen-learn"><img src="/blog-assets/ai-media-buyer-every-screen/map/learn.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Learning</span><span class="screen-card-line">Is the agent getting better, scored on your days</span></a>
+<a class="screen-card" href="#screen-rules"><img src="/blog-assets/ai-media-buyer-every-screen/map/rules.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Rules</span><span class="screen-card-line">Every rule it follows, with your brand's numbers</span></a>
+<a class="screen-card" href="#screen-log"><img src="/blog-assets/ai-media-buyer-every-screen/map/log.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Log</span><span class="screen-card-line">Every move by you, the agent and Ads Manager</span></a>
+<a class="screen-card" href="#screen-traces"><img src="/blog-assets/ai-media-buyer-every-screen/map/traces.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Traces</span><span class="screen-card-line">Each run step by step, with its cost</span></a>
+</div>
+<div class="screen-map-group">Workspace</div>
+<div class="screen-map">
+<a class="screen-card" href="#screen-settings"><img src="/blog-assets/ai-media-buyer-every-screen/map/settings.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Settings</span><span class="screen-card-line">What it may do alone and what reaches Meta</span></a>
+<a class="screen-card" href="#screen-people"><img src="/blog-assets/ai-media-buyer-every-screen/map/people.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">People</span><span class="screen-card-line">Who can open the console and what they change</span></a>
+<a class="screen-card" href="#screen-setup"><img src="/blog-assets/ai-media-buyer-every-screen/map/setup.svg" alt="" width="160" height="96" loading="lazy" decoding="async"><span class="screen-card-name">Setup</span><span class="screen-card-line">Every step from new brand to working agent</span></a>
+</div>
+
+<h2 id="first-week">Your first week, step by step</h2>
+<p>Most of the work happens once, in the first few days. After that, the agent does the daily pulling and checking on its own, and your part shrinks to a short morning routine and a longer weekly look.</p>
+<figure><img src="/blog-assets/ai-media-buyer-every-screen/first-week.svg" alt="Five steps in a row: set up, add your costs, set the goal, every morning, every week, with the screens used at each step" width="720" height="260" loading="lazy" decoding="async"><figcaption>The first three steps happen once. The last two are the routine.</figcaption></figure>
+<ol>
+<li><strong>Set up the brand.</strong> Open <a href="#screen-setup">Setup</a>, which lists each step with the command that does it, or type /setup in Claude Code to be walked through. You give the agent read-only access to Meta, bring in your store's orders so it can compare Meta's numbers with real sales, and check each feed on <a href="#screen-sources">Sources</a>.</li>
+<li><strong>Add your costs.</strong> Fill in product costs on <a href="#screen-inputs">Input costs</a> and <a href="#screen-costs">Costs</a>, and delivery costs on <a href="#screen-shipping">Shipping</a>. These are what turn revenue into profit, and they set your break-even ROAS, so time spent here pays back on every other screen.</li>
+<li><strong>Set the goal.</strong> On the <a href="#screen-today">Overview</a>, use the goal line at the top to choose what comes first: profit after ads, revenue, ROAS or new customers. Add the floors that must hold, such as a lowest ROAS, then read the defaults on <a href="#screen-rules">Rules</a> and change any that don't match how you buy.</li>
+<li><strong>Every morning.</strong> Open the <a href="#screen-today">Overview</a>, read the three answers, open <a href="#screen-analysis">Analysis</a> for any campaign that looks off, and decide the proposals waiting on <a href="#screen-actions">Actions</a>. For most accounts this takes about ten minutes.</li>
+<li><strong>Every week.</strong> Use <a href="#screen-plan">Plan next</a> and <a href="#screen-experiments">Experiments</a> to decide what to launch and test, then check <a href="#screen-profit">Profit</a>, <a href="#screen-pacing">Pacing</a> and <a href="#screen-lessons">Lessons</a> to see whether the month is on track and what the account has learned.</li>
+</ol>
+<p>Behind all of this runs a loop that repeats every night. The top half runs by itself. The bottom half waits for you, because nothing changes in your Meta account until you click.</p>
+<figure><img src="/blog-assets/ai-media-buyer-every-screen/nightly-loop.svg" alt="A loop of eight boxes: pull new data, check it, work it out, propose, then you approve, apply in Meta, read it back, learn" width="720" height="330" loading="lazy" decoding="async"><figcaption>The nightly loop. Only the black box needs you.</figcaption></figure>
+
+<h2 id="desk">The desk: the screens you run the account from</h2>
+<p>These eight screens are where a media buyer spends most of the day. They answer whether the account is making money, what to change in each live campaign, what to launch next and what is waiting for your approval.</p>
+<h3 id="screen-today">Overview</h3>
+<p>The Overview is the screen you open first each morning, and it answers two questions at once: are the ads making money, and what should you do to each live sales campaign right now?</p>
+<figure><img src="/blog-assets/ai-media-buyer-for-meta-ads/morning-desk.svg" alt="A sketch of the Overview: money tiles at the top, one row per live campaign with its next step, and changes waiting for approval" width="720" height="520" loading="lazy" decoding="async"><figcaption>A sketch of the Overview. The numbers are examples.</figcaption></figure>
+<p><strong>What you see.</strong> The screen runs from the whole account down to each campaign:</p>
+<ul>
+<li><strong>The goal line</strong> says what the account is chasing, such as gross profit after ads. Change lets you set your first, second and third priority, plus three floors: the lowest ROAS you accept, the most you can lose in a day, and the largest budget step, which is never above 20%.</li>
+<li><strong>The headline tiles</strong> show revenue, ad spend, gross profit, profit after ads, orders and ROAS (return on ad spend, Meta's sales for each rupee of ads), each with a small trend line and an arrow against the period before.</li>
+<li><strong>The status line</strong> says how far you sit above or below break-even, with the estimated profit after ads for your dates. Once the console knows your costs, the ROAS tile turns into POAS: gross profit for each rupee of ads, where 1.00 is break-even.</li>
+<li><strong>Live campaigns</strong> get one card each when they are switched on in Meta, have an ad set and an ad on, and spent in the last 7 days.</li>
+<li><strong>Each card</strong> shows the funnel stage from the name (TOF, MOF or BOF), the budget type and daily budget, spend, revenue and your goal number against its target. CBO means one budget for the whole campaign, and ABO means a budget on each ad set.</li>
+<li><strong>The trend and the plan</strong> finish each card: a 14-day line with the target dashed, "Doing now" with the agent's stance (such as "Holding budget"), and "Next" with the top lever and its rupees a week.</li>
+<li><strong>Two short rows</strong> list campaigns that are on but have not spent in 7 days, and campaigns that don't aim at sales, such as traffic or awareness, which are kept out of the goal.</li>
+<li><strong>A quiet last line</strong> counts the approvals waiting and the money a month still on the table, and both link to <a href="#screen-actions">Actions</a>.</li>
+</ul>
+<p>Pick Today in the date menu and the tiles show the last 30 whole days, while a "Today so far" card reads today's spend, revenue, ROAS and orders live from Meta. That read is read only and never stored, and it needs a read-only Meta token or the Meta connector in your Claude. Today's store numbers show only if your store can be read during the day.</p>
+<p><strong>Why it matters.</strong> Meta can call a campaign active when it has spent nothing for weeks, so buyers lose time on idle campaigns while a real one drifts below break-even. This screen lists only what is live and spending, and judges each one against your goal and break-even.</p>
+<p><strong>How to use it.</strong></p>
+<ol>
+<li>Read the status line first, and if you are below break-even, start with the campaigns whose goal number shows a down arrow.</li>
+<li>On each card, read "Doing now" and "Next", then click Analyse for a brief of three to five lines on what works, what doesn't and what to do.</li>
+<li>Click Full analysis inside that brief to open <a href="#screen-analysis">Analysis</a>, or click Apply to open the <a href="#screen-levers">Levers</a> panel, where nothing changes until you confirm.</li>
+<li>For a campaign that is on but not delivering, click Pause it so it cannot start spending by surprise, or Ignore to hide it here for 30 days.</li>
+<li>For campaigns that don't aim at sales, type why they run and click Save, and they stay quiet after that.</li>
+<li>Click Edit tiles to add, remove or reorder up to eight tiles, such as store revenue, MER (all store sales divided by ad spend) or cost per order.</li>
+</ol>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Set the goal before you act, and if you chase revenue, set a ROAS floor too, so the levers never propose growth that turns into a loss.</li>
+<li>Trust the dashed target over a single day, because a campaign that sat under it for most of 14 days is a much stronger case for a cut than one bad day.</li>
+<li>Clear the "on but not delivering" row every week, because a forgotten campaign can wake up in a sale and spend, for example, ₹20,000 a day unchecked.</li>
+</ul>
+
+<h3 id="screen-analysis">Analysis</h3>
+<p>Analysis shows what is working inside one campaign, or across the whole account, section by section with the biggest money at stake first, to answer the question of where exactly the money is made and lost.</p>
+<p><strong>What you see.</strong> The screen has a scope row, a header and one card for each part of the campaign:</p>
+<ul>
+<li><strong>The scope row</strong> has a tab for the account and one for each live campaign, plus "All campaigns…" to search every campaign that spent in the last year, and an "Early findings" switch that shows weaker reads too.</li>
+<li><strong>The header</strong> shows spend, Meta revenue, your goal number (ROAS, POAS or cost per purchase) and purchases, and when your dates cover fewer than 7 days it uses the last 30 days instead.</li>
+<li><strong>The section cards</strong> cover placements, age and gender, regions and devices, audiences, structure, budget and pacing, creatives and copy. They are sorted by money at stake, so the order changes from one campaign to the next.</li>
+<li><strong>Each chart</strong> draws your goal number for every slice, with a line for the average and a thicker bar where more of the spend went, with one takeaway sentence and the top findings under it.</li>
+<li><strong>Each finding</strong> carries an up or down mark, a confidence label (Strong, Likely or Early), its estimated rupees a week, and the spend and purchases behind it.</li>
+<li><strong>The card tools</strong> are Detail for the full table, and "Sale vs non-sale" when your sales calendar splits the days.</li>
+<li><strong>Explain with AI</strong> asks Claude, on the owner's plan, to put the same numbers into sentences, and it drops any sentence with a number the data does not hold.</li>
+<li><strong>The levers</strong> for a campaign sit at the end in the <a href="#screen-levers">Levers</a> panel, but not on the account tab.</li>
+</ul>
+<p>The labels follow one fixed rule: Strong needs at least 30 purchases in the slice, spend of three times the account's cost per purchase, and a gap of 20% or more from the average, while Likely needs at least 10 purchases and a gap of 15%. Everything else is Early, and it stays hidden until you turn the switch on or open the Detail table.</p>
+<p>The creatives card needs tags before it can compare angles, hooks and shots, so until then it shows what Meta's own fields give: format, video length, button and copy. Tag creatives uses Google's Gemini and needs a GEMINI_API_KEY in the brand's settings file. It works only on ads whose image or video is saved on this computer, and it shows the rough cost before the owner starts it.</p>
+<p><strong>Why it matters.</strong> A campaign's average can hide a placement or an age band that loses money on a big share of spend. Buyers who read only the total keep feeding the weak slice and starving the strong one, and they never see it happen.</p>
+<p><strong>How to use it.</strong></p>
+<ol>
+<li>Pick the scope, starting with a live campaign from the Overview, or the account tab when you want the big picture.</li>
+<li>Read the first two cards closely, because they hold the most money, and look for a thick bar that falls short of the average line.</li>
+<li>Act on Strong findings, act on Likely ones when the move is small or easy to undo, and treat Early ones as ideas for <a href="#screen-experiments">Experiments</a>.</li>
+<li>Open Detail to check the numbers behind a finding before you trust it, then scroll to the levers at the end, tick the changes you agree with, and apply them.</li>
+</ol>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Rank your work by the rupees a week on each finding, not by the size of the ROAS gap, since a small gap on a big share of spend is often worth more.</li>
+<li>Check the sale vs non-sale split before you cut anything, because a placement that loses on normal days may win during a sale.</li>
+<li>Tag creatives once the key is set, so you know which angle or shot wins across many ads and the next brief is built on that.</li>
+</ul>
+
+<h3 id="screen-levers">Levers</h3>
+<p>Levers is the action plan for one campaign, opened from Apply on a campaign card on the <a href="#screen-today">Overview</a> or at the end of a campaign's <a href="#screen-analysis">Analysis</a>. It answers which changes to make today and what each is worth.</p>
+<figure><img src="/blog-assets/ai-media-buyer-every-screen/levers.svg" alt="The Levers panel: four proposed changes with their profit per week, a confidence label and a reason, two of them ticked, and Apply and Reject buttons" width="720" height="320" loading="lazy" decoding="async"><figcaption>A sketch of the Levers panel. Example numbers.</figcaption></figure>
+<p><strong>What you see.</strong> Up to 10 rows, ranked by the size of the effect on your goal. Each row has a tick box, the verb and target, now and proposed, the effect a week in your goal's unit (gross profit, revenue or spend saved), a confidence label, a reason, and Skip. The footer counts the ticked rows, shows the mode (Dry run, Draft or Live) and holds Skip all and Apply, and every row is one of these kinds:</p>
+<ul>
+<li><strong>Raise budget</strong> is one step of at most 20%, offered only when the goal number beat its target over the rule's window with ROAS at or above your floor.</li>
+<li><strong>Cut budget</strong> is one step down when ROAS over the window falls under your floor, and you can edit either amount within one step.</li>
+<li><strong>Pause or restart</strong> works on a campaign, ad set or ad, from the agent's pause rule or from the findings, such as a paused ad that earned well.</li>
+<li><strong>Exclude a placement</strong> stops the campaign showing in one placement on every live ad set.</li>
+<li><strong>Move budget</strong> shifts money a day on an ABO campaign, from the worst ad set under the floor to the best one above target.</li>
+<li><strong>Test idea</strong> saves an Early finding as a draft test on <a href="#screen-experiments">Experiments</a> and changes nothing in Meta.</li>
+<li><strong>Hide or show products</strong> appears on catalogue campaigns with the weekly spend on products that are sold out but still advertised, and needs your stock or product pages to be readable.</li>
+</ul>
+<p>Strong and Likely rows within your floors start ticked, a row that breaks a rule is greyed out with the reason, and a ticked campaign pause unticks the rows it makes pointless. A "Do this every night by itself" box on catalogue rows starts switched off, and only the owner can turn it on.</p>
+<p><strong>The confirm sheet.</strong> Apply opens one sheet listing every change as a plain sentence, such as "Raise the daily budget from ₹10,000 to ₹12,000", with its effect. In dry run nothing changes in Meta and each change is written down as a plan, while in draft, budget and placement changes are staged in Meta but not published, and pauses need Publish. In live the changes go to Meta one by one, and a cancel means nothing has happened.</p>
+<p><strong>Read-back.</strong> After you confirm, each line shows a tick, a cross with the reason, or a dot while a live change runs. Claude makes a live change through your Meta connector, using the Claude command-line tool on this computer, then reads the item back from Meta to prove it took. Without that tool the change waits for the agent's next run, and each lever is checked again 7 days later on the Experiments ledger.</p>
+<p><strong>Rejecting with a reason.</strong> Skip on a row, or Skip all, opens a box that asks why. The reason is optional but goes to the agent's memory, and the lever is not proposed again for 14 days.</p>
+<p><strong>Why it matters.</strong> Buyers often know what to change but lose the morning making each change by hand, or jump a budget so far that an ad set falls back into learning. Here each change is sized by the rules and checked against your floors, in one pass you read first.</p>
+<p><strong>How to use it.</strong> Read the top three rows and their reasons, untick and skip what you disagree with, and edit a budget for a smaller step. Then check the mode, click Apply, read the sheet and confirm; on the keyboard, space ticks a row and Enter applies.</p>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Give a short reason every time you skip, because "stock arrives Friday" teaches the agent something a blank skip never can.</li>
+<li>Read the confidence before the rupees, because a big effect on an Early row is still a guess, better saved as a test idea.</li>
+<li>Stay in dry run for the first week, compare the plans with what you would have done, and go live once they match your judgment.</li>
+</ul>
+
+<h3 id="screen-plan">Plan next</h3>
+<p>Plan next is a board of what to launch next, built from the last 365 days of the whole account, and it answers who the next campaign should aim at, where it should show, what to make and how to set it up.</p>
+<p><strong>What you see.</strong> The header shows spend, purchases and their cost, your goal number, and how many new creatives a month you need to replace winners as they fade, beside the Creative brief and Client brief buttons. A switch reads the board on all days, sale days or other days when your sales calendar has them, and four cards follow it.</p>
+<ul>
+<li><strong>Who</strong> ranks audience types, funnel stage, age, gender and regions by your goal number, so you know who buys best.</li>
+<li><strong>Where</strong> ranks placements and shows which ones to keep and which to leave out of the next campaign.</li>
+<li><strong>What</strong> ranks formats and video lengths and, once ads are tagged, angles, hooks, talent, shots and offers.</li>
+<li><strong>How</strong> ranks budget type, ads per ad set, launch budget and the budget step this account handles best.</li>
+</ul>
+<p>Each card shows bars against the account line, the confidence and spend behind each bar, and a short "Next" list. Two more cards show what was never tried, and how fast winners fade by week since launch.</p>
+<p><strong>Why it matters.</strong> New campaigns often copy the last one out of habit, but building from a year of your own results means the next launch starts from what this account has really sold with, and the fade chart shows how many new ads you need.</p>
+<p><strong>How to use it.</strong> Read each card's top bar and its "Next" list, and check whether it holds on sale days and other days. Then open the briefs, which you can copy, download as a .md file, or rewrite as prose with Write with AI, and build the campaign on <a href="#screen-launch">Launch</a>.</p>
+<p><strong>Better results.</strong> Brief the creative team with the monthly count from the header, so you are never left with only tired ads. Use the "Never tried" chips as your test list, and click Suggested tests to see them sized on <a href="#screen-experiments">Experiments</a>.</p>
+
+<h3 id="screen-experiments">Experiments</h3>
+<p>Experiments holds the tests worth running next, sized for this account, along with every change you made and what happened 7 days later, so it answers what to test, and whether your changes really worked.</p>
+<p><strong>What you see.</strong> The header counts suggested tests and drafts, changes read and how many worked, changes still waiting for 7 days of data, and the purchases each side of a test needs to see a 20% lift, and three columns sit below it.</p>
+<ul>
+<li><strong>Suggested</strong> tests come from gaps in the account's history, each with a hypothesis, a metric, the budget a day for each side, the days it needs and how to set it up.</li>
+<li><strong>Running</strong> tests show days done against days planned with purchases and ROAS so far, and <strong>finished</strong> tests show the verdict you gave.</li>
+</ul>
+<p>A ledger lists every applied change with the goal number in the 7 days before and after it and a result (worked, didn't work, too early or not applied), and a last card lists what the account's own history has taught so far.</p>
+<p><strong>Why it matters.</strong> A test that is too small never gives a clear answer, and a change nobody checks teaches nothing. This screen sizes each test at your real cost per purchase and reads every change against the week before it.</p>
+<p><strong>How to use it.</strong> Click Create draft on a suggestion, and since nothing here is sent to Meta, set the test up yourself (or on <a href="#screen-launch">Launch</a>) before you click Mark running, which starts the readout that day. When the planned days are up, click Mark finished, pick Worked, Didn't work or Unclear, and add a note for the agent's memory.</p>
+<p><strong>Better results.</strong> Don't stop a test on day 2 because one side leads, and wait for the planned length instead. Check the ledger each week, and if a kind of change keeps reading "didn't work", stop making it and write down why.</p>
+
+<h3 id="screen-launch">Launch</h3>
+<p>Launch is a fast campaign builder that starts every field from your own best settings, and it answers the question of how to get a new campaign into Meta quickly and safely, ready for a person to check.</p>
+<figure><img src="/blog-assets/ai-media-buyer-every-screen/launch-steps.svg" alt="Launch in four steps: campaign, ad sets, ads and review, ending with a button to create a paused draft" width="720" height="240" loading="lazy" decoding="async"><figcaption>The four steps of Launch.</figcaption></figure>
+<p><strong>What you see.</strong> The header shows the daily budget, ad sets, ads (each creative in each ad set), and purchases a week per ad set at your recent cost per purchase, since Meta's learning phase, when it is still finding buyers, wants about 50 a week per ad set. The header also names the mode (Dry run, Meta draft or Live account) and holds a menu of saved drafts, which save as you type. Many fields carry a "From your data" tag that says where the value came from and turns into Reset once you change it, and the work runs through four steps in order:</p>
+<ol>
+<li><strong>Campaign:</strong> pick the objective (Sales counts toward your goal), CBO or ABO, a daily budget of at least ₹100, the funnel stage and a short name. The full name is built from your naming pattern, and a side card shows the setup from your recent sales ad sets, such as attribution, pixel and Page.</li>
+<li><strong>Ad sets:</strong> add up to three, each with an audience (broad, lookalike or retargeting), ages, gender, Advantage+ or manual placements, and past buyers to leave out, while a "What your data says" card shows ROAS by age and by audience over 12 months.</li>
+<li><strong>Ads:</strong> add up to six, from past creatives sorted by spend, ROAS or date, or a new image or video up to 30 MB that stays on this computer until the create. Each text box counts what people see before "See more", and the preview is drawn here, not by Meta.</li>
+<li><strong>Review:</strong> one card lists everything, including the exact calls to Meta, and the Checks card shows red dots that stop the create, such as a missing link, and warnings worth a look, such as past buyers not left out, each with a Fix button.</li>
+</ol>
+<p>"Create in Meta as a draft" is an owner action that asks you to confirm first, and in dry run the plan is written down and nothing is sent. Otherwise Claude builds it through your Meta connector, which needs the Claude command-line tool on this computer, and a line under the button shows each step; without that tool, the create waits in a queue for the agent. Everything lands as an Ads Manager draft, or paused if the account has no draft mode, and nothing spends until a person publishes it there.</p>
+<p><strong>Why it matters.</strong> Building by hand is where costly slips happen: past buyers left in a prospecting ad set, a budget too thin to leave learning, or text cut off after one line, and starting from your history and checking before the create catches them before they cost money.</p>
+<p><strong>How to use it.</strong> Change only what you need on each step, move on with Next or Alt and the arrow keys, and press Ctrl+S to save at any time. On Review, fix every red dot, read each warning and create, then open Ads Manager from the link, check the campaign and publish it there.</p>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Watch "Purchases a week": for example, ₹3,000 a day at a ₹600 cost per purchase is about 35 a week, so one ad set will learn faster than three.</li>
+<li>Pick three to six creatives that differ in angle or format, because six near-copies give Meta no real choice to make.</li>
+<li>Put the hook and the offer in the first 125 characters of the primary text, since the counter shows most people never see the rest.</li>
+</ul>
+
+<h3 id="screen-manager">Ads Manager</h3>
+<p>Ads Manager is one fast table of every campaign, ad set and ad, laid out like Meta's own but simpler, with the agent's recommendation on each row, so it answers how each item is doing and what the agent suggests for it.</p>
+<p><strong>What you see.</strong> Tabs for campaigns, ad sets and ads sit beside a search box, a status filter and a breakdown menu (age, gender, placement, platform, format, device or region) that adds rows under each line. The Meta mode menu sets what a confirmed change may do: Read only records a preview, Draft stages changes in Meta, and Publish applies them, though only the owner can switch the mode. The table starts with the account total, then each row has an on or off switch, its daily budget, the recommendation, and columns from spend, ROAS and POAS to CPM, click rate and adds to cart.</p>
+<p><strong>Why it matters.</strong> You still need a full table for detail work, but most tables give numbers with no judgment. Here each row says what the rules suggest and why, so the next pause or raise stands out at once.</p>
+<p><strong>How to use it.</strong> Click a recommendation to see its evidence: spend and ROAS for the recent window and the one before, against break-even. Confirm it, or click Dismiss recommendation and pick a reason, which goes to the agent's memory and quiets the row for 14 days. Tick rows to pause, turn on or remove placements in bulk, and click a name for a read-only report on that item.</p>
+<p><strong>Better results.</strong> Sort by spend and check the ROAS mark against break-even on the top rows first, because that is where most of the money goes. Use the placement breakdown before you remove a placement, so you cut only places that really lose.</p>
+
+<h3 id="screen-actions">Actions</h3>
+<p>Actions is the agent's list of proposed changes, waiting ones first and biggest money first, and it answers which proposals deserve a yes first, and how much rides on each one.</p>
+<p><strong>What you see.</strong> The header shows how many proposals wait, the money at stake a month, the safety checks passed, and how many are overdue or decided. Each row shows the type, the name, a confidence meter (low means test first), dots for the safety checks, a bar with its rupees a month, and Approve and Reject. A "≈" marks an estimate: the daily budget change, times 30 days, times the profit per rupee at this ROAS. A row opens the full detail, including the reason, budget before and after, and a 12-month replay of the rule.</p>
+<p><strong>Why it matters.</strong> A long list of proposals with no price tends to get approved all at once or ignored. Sorting by money means your first few minutes go to the changes that are worth the most.</p>
+<p><strong>How to use it.</strong> Work down the waiting tab and approve what you agree with, knowing that each reject needs a one-line reason, which is logged as your override so the agent learns from it. Approving records your yes, and the agent acts on it afterwards, but with dry run on the change is only logged and checked; on the keyboard, J and K move, A approves and R rejects.</p>
+<p><strong>Better results.</strong> Open the detail before you approve anything with a failed check or low confidence, and check the overdue count every day, because a pause left waiting for three days costs three more days of spend at a loss.</p>
+
+<h2 id="performance">Performance: money, pacing and what Meta rewards</h2>
+<p>These screens go one level deeper than the desk. They show profit by campaign, how the month is pacing, where the next rupee should go, whether your tracking can be trusted and what the account has learned over time.</p>
+<h3 id="screen-ads">Ads</h3>
+<p>Ads is where you check every campaign, ad set and ad over the last 7 days and switch them on or off, so it answers the first question of the buyer's day: what should be running right now?</p>
+<p><strong>What you see.</strong> The cards come in this order, starting with a summary line that says how much of this week's spend went to campaigns under break-even ROAS, which is sales divided by ad spend at the point where gross profit only just covers the ads.</p>
+<ul>
+<li>Key numbers show 7-day spend with a daily line, purchases and the cost of each, ROAS against break-even, POAS (gross profit for each ₹1 of ad spend, where above 1× pays for itself) and what is on now.</li>
+<li>"Where this week's spend went" draws one bar per campaign, sized by spend, green when it earned at or above break-even and red when it fell below.</li>
+<li>"ROAS distribution" counts how many campaigns, ad sets or ads land at each 7-day return, and "On and off" counts what is delivering, paused, waiting on Meta's review or archived.</li>
+<li>"Every ad" is the full tree of campaign, ad set and ad, with status, last-day and 7-day spend, spend by day, purchases, ROAS and POAS, plus a search box and status filters.</li>
+<li>"Your recent changes" lists each press you made with its status and its ticket number.</li>
+</ul>
+<p><strong>Why it matters.</strong> Spend under break-even loses money on every sale, and it hides easily inside an account that looks fine on average, so the red share in the summary line tells you in one number how much of this week's money is leaking.</p>
+<p><strong>How to use it.</strong> Start from the summary line and work your way down to single ads.</p>
+<ol>
+<li>Press Biggest drag to jump to the campaign with the most spend under break-even, then open it in the tree to see which ad sets and ads carry the weak ROAS.</li>
+<li>Press Pause or Turn on for a row, and a confirm box shows the status change and the 7-day numbers first, with a warning that pausing a campaign also stops everything under it.</li>
+<li>Use the three-dot menu on a row to change a daily budget, remove placements such as Audience Network, or launch a copy of an ad into the same ad set.</li>
+<li>Press Refresh data to read the newest days, or Check Meta to test your Meta connection without changing anything at all.</li>
+</ol>
+<p>Every press becomes a ticket in the decision ledger and shows on the <a href="#screen-log">Log</a>. With dry run on, which is the default, a press only records what would change, and with dry run off, Claude makes the change through your Meta connection and reads it back, which takes about a minute.</p>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Deal with the biggest red bars first, because they are the quickest way to stop this week's waste without touching the campaigns that pay.</li>
+<li>Judge on POAS when it shows, since a campaign can post a ROAS that looks good and still lose money if it mostly sells low-margin products.</li>
+<li>Keep each budget change to 20% or less, because the budget box shows your step as a percentage and bigger jumps can restart Meta's learning.</li>
+</ul>
+
+<h3 id="screen-approvals">Approvals</h3>
+<p>Approvals is where you choose how the agent asks for your yes, by email, Slack, WhatsApp or Teams, and where you see exactly what each message will look like before anything is sent.</p>
+<p><strong>What you see.</strong> The top numbers show the changes waiting on you, the channel in use, how many of its keys are set, the setup steps done and your decisions so far.</p>
+<ul>
+<li>"What you would get" previews every waiting change as it would arrive: one numbered email for all of them, or buttons in Slack, WhatsApp and Teams, with WhatsApp's approved template outside its 24-hour reply window.</li>
+<li>"Channel readiness" and "Set up a channel" show the keys and the exact setup steps for each channel, ticked when the brand's files already show a step done.</li>
+<li>"Who may approve" lists the allowed addresses, masked, and anyone else is refused and logged, while "Filled in .env" shows only whether each key is set, never its value.</li>
+<li>The outbox and a table of every decision, with the reason you gave, come last.</li>
+</ul>
+<p><strong>Why it matters.</strong> A good proposal that waits three days for a yes still costs money, because the weak ad keeps spending while it waits, and every decision you make is also saved as a test case that grades the agent on what you would have done.</p>
+<p><strong>How to use it.</strong> Set up one channel, since only one channel is used at a time.</p>
+<ol>
+<li>Start with email if you are unsure, because it is free and works today.</li>
+<li>Follow its setup steps and add its keys to the brand's .env file until the screen shows nothing missing.</li>
+<li>Press Send a test email, which writes the email to the outbox and shows it to you while sending is off, so nothing leaves your computer.</li>
+<li>To approve a change, reply to the email with YES, YES 1 3 or NO 2, or tap a button in the other channels.</li>
+</ol>
+<p>Sending stays off until you switch it on in the Switches card on the <a href="#screen-agent">Agent</a> screen, and while dry run is on, an approved change is recorded but not made in Meta.</p>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Give a short reason when you say no, because a reason such as "stock arrives Friday" is kept with the decision and teaches the agent far more than a plain no.</li>
+<li>On busy days, one reply to the numbered email can approve several changes at once, so cuts to losing ads go through the same morning.</li>
+</ul>
+
+<h3 id="screen-agent">Agent</h3>
+<p>Agent shows the always-on agent at work, including where it is in its daily loop, what wakes it next and what it has learned, so you can tell at a glance whether it is running and whether the next move is yours.</p>
+<p><strong>What you see.</strong> A status word of Working, Your move or Asleep sits at the top, beside the changes waiting on you, the next wake-up, wake-ups today, AI questions used against the daily cap and things learned.</p>
+<ul>
+<li>"The loop" has five stations: Pull brings in new days from Meta and the store, Check runs hard rules such as the budget step, Propose lists ideas, You is your yes, and Act records or sends the change.</li>
+<li>"Switches" shows whether the agent is on, whether sending is on and whether dry run is on, which is set in the brand's settings file and only shown here.</li>
+<li>"Talk to it" is a thread for questions and facts to keep, and "Wakes next" lists the timers, such as the daily run, which you can cancel or add a follow-up to.</li>
+<li>Charts of wake-ups, a "Learned" list, your standing instructions under "Memory" and a table of every run come last.</li>
+</ul>
+<p><strong>Why it matters.</strong> An agent you cannot see is one you stop trusting, and then its proposals sit unread while bad ads keep spending, so this screen proves that the data is fresh and the rules ran.</p>
+<p><strong>How to use it.</strong> Check the status word first, because Your move means changes are waiting for you on Actions or in your approval channel.</p>
+<ol>
+<li>Ask a question, such as which ad set lost the most this week, and the answer comes from your own data, the brand's files and the playbook cards.</li>
+<li>Switch to Remember to save a fact, such as a sale date or a product you push, which uses no AI at all.</li>
+<li>Add a follow-up, such as "How did the new reels do?" in three days, and the agent asks itself when that timer fires.</li>
+<li>Press Run a pass when you want a run now instead of waiting for the next timer.</li>
+</ol>
+<p>Nothing on this screen changes the ad account, and questions run read-only on your Claude plan.</p>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Put your sale dates, stock arrivals and margin rules into Memory, because the agent reads them before every answer and its advice then fits what only you know.</li>
+<li>Check the Learned list for past calls marked wrong, since they show where the rules missed on your own account and where your judgment matters most.</li>
+</ul>
+
+<h3 id="screen-profit">Profit</h3>
+<p>Profit shows which campaigns make money after ads and which lose it over the dates you pick, which is the one question that ROAS alone cannot answer.</p>
+<figure><img src="/blog-assets/ai-media-buyer-for-meta-ads/roas-vs-break-even.svg" alt="Bar chart of three campaigns against a break-even ROAS of 2.22: one above it in green, two below it in red" width="720" height="360" loading="lazy" decoding="async"><figcaption>ROAS only means something next to your break-even line. Example numbers.</figcaption></figure>
+<p><strong>What you see.</strong> The top numbers show profit after ads (gross profit minus ad spend), ROAS against break-even, spend, gross profit and what the losing campaigns lost, with a label saying whether costs are exact, estimated or missing.</p>
+<ul>
+<li>"Profit and loss by size" plots one bubble per campaign, with spend across and ROAS up, where a bigger bubble made or lost more and big bubbles at the bottom right are where money leaks.</li>
+<li>"ROAS distribution", "Daily profit by weekday" and "Daily profit spread" show how returns and daily profit vary, with red for the days and campaigns that lose.</li>
+<li>"Where the spend went" splits spend between campaigns that made money, lost money or sold nothing, and "Profit build-up" walks from Meta's sales down to profit after ads.</li>
+<li>"Campaigns" lists every campaign with spend, ROAS against break-even, profit after ads and a column for each of the last 30 days, with views for losing money, best ROAS and live now.</li>
+<li>"Meta says vs store" and a funnel for all campaigns together come last.</li>
+</ul>
+<p><strong>Why it matters.</strong> Two campaigns with the same ROAS can sit on opposite sides of break-even once product, shipping and returns come off, so buyers who judge on ROAS alone keep funding campaigns that lose money on every order.</p>
+<p><strong>How to use it.</strong> Pick the date range and read the status label, which says how far the account sits above or below break-even.</p>
+<ol>
+<li>Press Biggest drag to open the campaign that lost the most, and read how much more sales per ₹1 it needs to break even.</li>
+<li>Check the cost of each step in its detail, from CPM and click rate through to cost per add to cart and cost per sale.</li>
+<li>Look at its funnel, which flags the step that converts worst compared with the whole account.</li>
+<li>Switch the list between Sale and Non-sale days to see whether a campaign only pays during sales.</li>
+</ol>
+<p>Profit only reads data, so act on what you find on <a href="#screen-ads">Ads</a> or through the agent's proposals.</p>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Add the real cost of each product on Costs, because until you do, every profit number here is an estimate and the label says so.</li>
+<li>Read the flagged funnel step before you pause, since a flag on add to cart or later means the ad brings people and the leak is on the site.</li>
+<li>Cut the "no sale" slice of the spend ring first, because that money bought nothing at all.</li>
+</ul>
+
+<h3 id="screen-mix">Channels mix</h3>
+<p>Channels mix puts every store and ad channel together, so you can see what the whole business earns for each rupee of ad spend instead of only what Meta reports.</p>
+<p><strong>What you see.</strong> Each top number has a 90-day line and an arrow that compares the last 7 days with the last 30.</p>
+<ul>
+<li>The numbers are MER (everything the store sold divided by everything spent on ads), total ad spend, store sales, blended CAC (all ad spend divided by new buyers) and Meta's claim against store sales.</li>
+<li>"Blended MER" shows MER daily, on 7-day totals or as sales against spend, and "Spend share" rings the last 30 days of spend by connected channel.</li>
+<li>"Meta says vs the store" sets Meta's claimed sales against the store's real sales, and "Claim ratio" divides one by the other, with a table that includes sales no channel claims.</li>
+<li>A dot beside the claim ratio checks that the stored Meta days still match Meta's own totals, and "Sources" shows each source's state and its setup steps.</li>
+</ul>
+<p><strong>Why it matters.</strong> Every channel takes credit for the same sale, so channel numbers added together can come to more than the store sold, while MER cannot double count because it only uses the till and the total spend.</p>
+<p><strong>How to use it.</strong> Watch MER week to week, because it is the number that actually pays the bills.</p>
+<ol>
+<li>Check the status label, which flags it when Meta's 7-day claim ratio moves 25% or more away from its 30-day level.</li>
+<li>If the ratio jumps while the Meta totals dot shows a gap, treat it as a data problem rather than over-claiming and fix the data first.</li>
+<li>Connect other channels under Sources: Google Ads from its API or a CSV, and TikTok, Snapchat, affiliates and influencers from a channel CSV.</li>
+</ol>
+<p>Until you connect other channels, only Meta counts and the screen says so, and this screen only reads data.</p>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Scale Meta only while MER holds, and stop raising when more Meta spend lifts the sales Meta claims but not the store's own sales.</li>
+<li>Put UTM tags on your ad links so the store can mark the orders that came from Meta, which gives the claim ratio a fairer base than all sales.</li>
+</ul>
+
+<h3 id="screen-goals">Goals</h3>
+<p>Goals is where you tell the agent what to aim for and which lines it must never cross, and where you test that goal on your past year before you use it.</p>
+<p><strong>What you see.</strong> Before any test, the top shows the goal in force, which is either yours or the pack default of profit first and then revenue, along with how many floors are on.</p>
+<ul>
+<li>After a test, the top numbers compare your first two metrics with what really happened, show goal points against today's rules, and count the floors held and the replayed pauses that were right.</li>
+<li>"Trade-off" draws every preset goal as a dot, with revenue change across and gross profit change up, and clicking a dot loads that goal.</li>
+<li>"Next month" lists the pause settings the agent would use from its next run, such as the days it judges on, each marked "same" or with its old value.</li>
+<li>"Build a goal" holds presets, up to four ranked metrics (revenue, gross profit, ROAS and orders), weights that add up to 100%, three floors and a choice for freed budget.</li>
+<li>Results by metric, how the score works, a month-by-month strip and a record of the biggest pauses, each judged on the real days after it, come last.</li>
+</ul>
+<p><strong>Why it matters.</strong> An agent that chases revenue will happily buy sales at a loss, while one that only protects profit can starve growth, so floors stop the trade going too far and the test shows you the rupee effect first.</p>
+<p><strong>How to use it.</strong> Build the goal, test it on the past year, and adopt it only when the numbers hold up.</p>
+<ol>
+<li>Start from a preset and drag the metrics into order, since rank 1 weighs the most.</li>
+<li>Turn on the floors you need, which are an account ROAS floor set against break-even and the most gross profit or revenue may drop, because a result that crosses one scores nothing.</li>
+<li>Choose whether freed budget moves to other campaigns, goes unspent, or follows whichever choice scored higher.</li>
+<li>Press Test on past year, which replays 12 months in about 10 seconds and picks each month's settings only from the months before it.</li>
+<li>If the goal beats today's rules and holds every floor, press Use this goal and say why in a few words.</li>
+</ol>
+<p>Setting a goal only changes the agent's own settings and logs your reason, so nothing changes in Meta and you still approve every change.</p>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Keep a ROAS floor on whenever you chase revenue, so that growth does not quietly turn into loss.</li>
+<li>If many replayed pauses were judged wrong, compare other presets before you adopt one, and test again before a big sale season.</li>
+</ul>
+
+<h3 id="screen-pacing">Pacing</h3>
+<p>Pacing tells you early in the month whether spend and sales will land on target, and it lays out what each coming sale needs, phase by phase.</p>
+<p><strong>What you see.</strong> The top numbers show spend to date against the target, projected month-end spend, what each day left would need to spend, store sales to date and profit after ads.</p>
+<ul>
+<li>The spend chart draws spend to date, the pace line to the target and the projection to month-end, with a shaded likely range that widens as more days are left.</li>
+<li>"Month-end vs target" shows bars for spend and sales with days done, days left and sale days, and "Store sales pace" repeats the chart for sales.</li>
+<li>"Alert" says over pace, under pace or on pace, with a budget proposal that would land the month, capped at one 20% step.</li>
+<li>"Sale playbooks" lays each coming sale on a timeline of phases from prep to cool-down, with a budget for each phase and dated steps.</li>
+<li>"Weekday weights" shows how much your brand usually spends on each weekday, and "Templates" lists generic sale plans you can pick.</li>
+</ul>
+<p>The target comes from your pacing file or business tracker, or from the average of your last 3 full months when none is set, and the projection runs at the last 7 days' rate, weighted by your weekday pattern and sale days.</p>
+<p><strong>Why it matters.</strong> If you find out on the 25th that you are well under target, the only fix left is a big budget jump that can reset learning, while seeing it in the first week lets you close the gap in small steps.</p>
+<p><strong>How to use it.</strong> Set the month's spend and sales targets, and a profit target if you want one, in inputs/pacing.yaml.</p>
+<ol>
+<li>Read the alert, which appears when the projection is more than 10% off target, and press Save as tickets to keep the proposal without sending anything to Meta.</li>
+<li>Open a sale playbook for its phase budgets, rules and steps, which come from your own past sales where you have them.</li>
+<li>Tick the templates for sales your brand runs, then set your own dates in inputs/sale_playbooks.yaml.</li>
+</ol>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Act in the first half of the month, so each correction stays inside the 20% step instead of needing one big jump at the end.</li>
+<li>Work through each playbook's prep steps early, so the creative and offers are ready before the peak budget starts.</li>
+</ul>
+
+<h3 id="screen-budget">Budget</h3>
+<p>Budget shows where today's daily budget should go, by moving money from the campaign whose next rupee earns the least to the one whose next rupee earns the most.</p>
+<p><strong>What you see.</strong> The top numbers show what the plan does to profit after ads over a month, spend, ROAS and revenue a day against today, and how far the curves miss, beside a plain sentence that states the plan.</p>
+<ul>
+<li>"Plan by campaign" has a slider for the total daily budget and, for each campaign, today's spend, the planned spend, the move and its effect on monthly profit, with buttons to lock or pause it.</li>
+<li>"Curve accuracy" compares how far the curves' 30-day revenue forecast missed on held-out days with a simple guess of last month repeated.</li>
+<li>"Next ₹ earns" ranks what the next rupee earns in each campaign against break-even, and "Budget split" compares today with the plan.</li>
+<li>"Step down or pause" gives the monthly profit at each choice for the campaigns that should shrink.</li>
+<li>"Response curves" draws how each live campaign's ROAS falls as daily spend grows, fitted on its own non-sale days, with untried spend hatched.</li>
+</ul>
+<p><strong>Why it matters.</strong> A campaign's average ROAS is not what its next rupee earns, since a campaign at 3× on average may earn only 1.5× on extra spend, so buyers who scale on average ROAS put new money where it earns the least.</p>
+<p><strong>How to use it.</strong> Leave the slider at zero first to see the best split of the money you already spend.</p>
+<ol>
+<li>Drag the slider to add or cut money, knowing that no campaign goes above 2× today or 1.25× its own record and that spend past its record is marked as a guess.</li>
+<li>Lock a campaign to keep it as it is, or pause one to free its money for the others, and the plan redraws.</li>
+<li>Click a campaign for its curve, its suggested spend, where its profit peaks and its best past level.</li>
+<li>If the label says Low confidence, read the direction rather than the rupees and run the suggested step test: one steady campaign up 20% for 14 days, with no sale and the same ads.</li>
+</ol>
+<p>This screen only works things out and sends nothing to Meta, so make the moves on <a href="#screen-ads">Ads</a> or approve them as the agent's proposals.</p>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Cut first from campaigns whose next rupee sits under break-even, because that money loses on every extra sale.</li>
+<li>When every campaign loses money on extra spend, the plan says to bank the cut, so lower the total budget instead of spreading the loss around.</li>
+</ul>
+
+<h3 id="screen-stock">Stock</h3>
+<p>Stock finds ad money spent on products that are sold out, running low or slow to sell, and it says where that money should go instead.</p>
+<figure><img src="/blog-assets/ai-media-buyer-for-meta-ads/sold-out-check.svg" alt="Flow diagram: your stock file, then the product page, then Meta decide if a product is sold out; a sold-out product Meta still shows goes on the list to hide" width="720" height="300" loading="lazy" decoding="async"><figcaption>How the sold-out check decides, in order.</figcaption></figure>
+<p><strong>What you see.</strong> A new card, "Sold out but still advertised", always comes first and lists catalogue products that are sold out while Meta still shows them as in stock, plus ads whose link goes to a sold-out page.</p>
+<ul>
+<li>Its numbers show how many products, the spend on them a week and a day, ads to sold-out pages and products back in stock, and its table says which source decided each product was sold out.</li>
+<li>Once a stock source is connected, the top numbers show spend on sold-out products and how many products are sold out, running low (under 14 days of cover by default) or slow (over 120 days).</li>
+<li>Days of cover is stock on hand, plus stock arriving in time, divided by the units sold a day.</li>
+<li>"Spend by stock status" splits each ad set's spend by the stock status of what its ads sell, with red for sold out, and "Margin by cover" plots each product's margin against its cover.</li>
+<li>"Proposals" suggests pausing an ad, cutting an ad set's budget, moving budget to in-stock ad sets or pushing slow stock.</li>
+<li>"Products" lists stock, sales a day, cover, status and margin, and "Product sets" splits in-stock products into your own margin thirds as a CSV download.</li>
+</ul>
+<p><strong>Why it matters.</strong> Money spent showing a product nobody can buy is pure waste, and catalogue ads keep doing it when the feed is slow, while scaling a product that runs out next week buys clicks you cannot fill.</p>
+<p><strong>How to use it.</strong> A product counts as sold out by the first source that knows, which is your own stock, then the product page's stock mark, then Meta's catalogue.</p>
+<ol>
+<li>Press Hide to take sold-out products out of the catalogue after a confirm box lists them, which in dry run only writes the plan and when live runs in batches of 25, each read back from Meta.</li>
+<li>Remember that a hidden product is not deleted, and that hiding needs Publish mode because a catalogue change cannot be staged as a draft.</li>
+<li>Press Show again when products are back, which only restores products the agent hid and never touches ones you hid by hand in Commerce Manager.</li>
+<li>Press Pause ad for an ad that links to a sold-out page, and if Meta warns that your feed may undo a hide, mark the product out of stock in your store or feed too.</li>
+<li>Leave "Do this every night by itself" off, as it starts, until the list has looked right for a few days, and once on it makes the same changes at most twice a day with a ticket for each.</li>
+<li>The sold-out card is new and has passed its own tests, but it has not yet hidden a product in a live catalogue, so check the first few hides in Meta Commerce Manager yourself.</li>
+<li>Connect your stock by uploading a CSV or Excel file with any column names, linking a shared file such as a Google Sheet that is read every night, or connecting Shopify or WooCommerce read-only with keys in the brand's .env file.</li>
+<li>Read the proposals and press Save as tickets, which keeps them as dry run so nothing goes to Meta.</li>
+</ol>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Hide sold-out products before you raise a catalogue campaign's budget, so the extra money goes to things people can actually buy.</li>
+<li>Point catalogue ads at your high-margin product set first, and run slow stock in its own set with a ROAS goal at its break-even, so each sale clears stock without losing money.</li>
+</ul>
+
+<h3 id="screen-simulator">Simulator</h3>
+<p>Simulator lets you try a change before you make it for real, and it shows what the agent's rules would have earned on your own past year, with everything worked out in code and nothing sent to Meta.</p>
+<p><strong>What you see.</strong> The top numbers show the extra gross profit the recommended rules would have made together over 12 months, how many rules are recommended or to avoid, what they would pause today and break-even ROAS.</p>
+<ul>
+<li>"Spend what-if" lets you pick a campaign and drag its daily budget to see profit after ads or ROAS at that spend, with a likely range band and untried spend hatched.</li>
+<li>"Rules" scores each pause rule, such as spend with no purchase, and each check one level down, such as weak placements, as Recommend, Not yet or Avoid, by what it would have added over 12 months.</li>
+<li>"Replay" runs any period one day at a time, deciding with only what was known that day, then counts what really happened and opens every decision in a drawer.</li>
+<li>"Drivers" runs a regression on your own past to show which levers, funnel steps, creative and context move with an outcome.</li>
+</ul>
+<p><strong>Why it matters.</strong> A rule that sounds right can still cost money on your account, and replaying it on your own days shows the rupee result before it touches a single live ad.</p>
+<p><strong>How to use it.</strong> Pick a view from the tabs that sit just under the top numbers.</p>
+<ol>
+<li>Before a budget raise, open Spend what-if and drag to the new spend, and treat the number as a guess if the dot lands in hatched spend.</li>
+<li>Open Rules, click a rule to see why it scored as it did, and drag its settings under "Try other knobs", which the agent never changes until you adopt them.</li>
+<li>Run a Replay with paused money "Moved elsewhere" and again with "Not spent", and read the second as the ceiling, because cutting spend under break-even nearly always looks good.</li>
+<li>In Drivers, press Track on a firm driver so the agent watches it every day, or Make a rule to write one in your own words.</li>
+</ol>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Only adopt rules marked Recommend, because a rule marked Avoid would have cost money on your own history.</li>
+<li>Once one campaign's what-if looks right, press Split the whole budget to see the full plan on <a href="#screen-budget">Budget</a>.</li>
+</ul>
+
+<h3 id="screen-signals">Signals</h3>
+<p>Signals checks whether you can trust the numbers Meta spends your money on, because Meta finds buyers through what its tracking sees and broken tracking teaches it the wrong people.</p>
+<p><strong>What you see.</strong> A status label at the top works as the scaling gate and reads Scaling allowed, Scale with care or Scaling blocked.</p>
+<ul>
+<li>The top numbers show a tracking score out of 100, checks failing, fixes open, server events per browser event, and purchase match quality, which is how well Meta can tie a purchase to a real person on a 0 to 10 scale.</li>
+<li>"Checks" lists the pixel, server events, duplicates, match quality, test sites, Meta against the store, reconciled totals and freshness, failing first, each worth points by its weight.</li>
+<li>"What rides on it" shows spend in the last 30 days, the rupees Meta credited above what the store sold and spend on ads the ad check blocks.</li>
+<li>"Fix list" ranks each problem worst first with who fixes it, its steps and a ticket you can copy.</li>
+<li>"Ad checks" runs every ad that spent in the last 7 days past Meta's standards, the brand's banned claims, the sales calendar and the landing page.</li>
+<li>Further cards show match quality per event, browser against server purchases, Meta's share of store sales by month and where purchases fire.</li>
+</ul>
+<p>The Conversions API sends purchases from your server as well as from the browser pixel, so with duplicates removed there should be about one server event for each browser event, and 2× means Meta sees every purchase twice.</p>
+<p><strong>Why it matters.</strong> If purchases count twice or test orders count as real, Meta's ROAS looks better than it is and Meta goes hunting for the wrong buyers with every rupee you give it.</p>
+<p><strong>How to use it.</strong> Read the gate first, and if it says Scaling blocked, fix tracking before you raise any budget.</p>
+<ol>
+<li>Press Top fix to open the worst problem along with its steps.</li>
+<li>Copy the ticket and hand it to whoever owns the fix, since the agent never changes tracking settings itself.</li>
+<li>Open Ad checks and fix or pause flagged ads, such as an offer running with no live sale or a link that is not https.</li>
+</ol>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Bring server per browser close to 1× and remove test-site purchases, so that Meta optimises on real buyers only.</li>
+<li>Aim for purchase match quality of 8 or more, since under 6 is weak, and hover a row to see which customer keys each event sends.</li>
+</ul>
+
+<h3 id="screen-lift">Lift</h3>
+<p>Lift asks how many store sales Meta's ads really cause rather than how many Meta takes credit for, and it sets that number, called incremental ROAS, against Meta's claim and break-even.</p>
+<p>Meta counts every buyer who saw or clicked an ad, including people who would have bought anyway. A holdout test is the fair way to check: you keep the ads away from one group on purpose, such as a few regions or a random share of people, and compare what that group buys with everyone else, and the gap is what the ads really caused.</p>
+<p><strong>What you see.</strong> A status label reads Pays back, Too close to call or Under break-even, with notes such as "From history, not a test".</p>
+<ul>
+<li>The top numbers show incremental ROAS with its 90% likely range, Meta's 30-day ROAS, break-even, the share of orders that would come with Meta at zero and Meta spend a day.</li>
+<li>"Incremental ROAS by method" draws Meta's claim, natural experiments, a regression and any finished tests as ranges against the break-even line.</li>
+<li>"True ROAS" multiplies Meta's ROAS by an incrementality factor, which stays at 1.0, meaning off, until you confirm one.</li>
+<li>"Natural experiments" looks at days when Meta spend fell by 40% or more and counts the store orders lost against matched normal days.</li>
+<li>"Test designer" sizes three tests: a geo holdout with Meta off in matched regions, Meta Conversion Lift where Meta holds back a random share of people, and an on/off time split.</li>
+<li>For each test it shows the smallest effect it can see by length and its cost in spend not spent and sales given up, and "Your tests" and "Record a test" come last.</li>
+</ul>
+<p><strong>Why it matters.</strong> If the ads only cause half of what Meta claims, an account that looks healthy at 3× may really sit under break-even, and scaling on Meta's number then grows the loss.</p>
+<p><strong>How to use it.</strong> Read the status and notes, and if the estimate comes from history rather than a test, press Plan a test.</p>
+<ol>
+<li>In the test designer, pick a test, set the share of regions off, the days and the holdout share, and press Size the tests, which saves nothing.</li>
+<li>Set the test up yourself, because the agent changes nothing in Meta, keeping in mind that a geo holdout needs each order's state or pincode and not every account can start a Conversion Lift study.</li>
+<li>Write the test down in Record a test, and the read-out runs once the end date is in the data.</li>
+<li>When you trust a read-out, press Use factor and say why, so other screens that read the factor show true ROAS until you turn it off.</li>
+</ol>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>If incremental ROAS sits far below Meta's ROAS, judge the account on store numbers and <a href="#screen-mix">MER</a> rather than on Meta's claim.</li>
+<li>Let a test run its planned length, because stopping early when one side leads after two days gives you a number you cannot trust.</li>
+</ul>
+
+<h3 id="screen-lessons">Lessons</h3>
+<p>Lessons shows what your own account's history has proven about which ads to kill or scale, how big a budget step holds ROAS, which audiences were never tried and which creative elements earn more for whom.</p>
+<p><strong>What you see.</strong> The top numbers show the share of prospecting spend in the Kill and Scale zones, the scale step the agent uses, audience types never tried and firm creative cells, beside a Recompute button.</p>
+<ul>
+<li>"Kill or scale" draws each prospecting ad as a bubble, with spend across and CPA (cost per purchase) up the side, and a cut line and a scale line that split it into Kill, Test and Scale.</li>
+<li>"Spend by zone" shows the same split as a ring, with the target CPA and the spend at which an ad with no sale is cut.</li>
+<li>"Effect sizes" shows budget steps, audiences and creative as bars with likely ranges, and a lesson is firm when its whole range clears zero.</li>
+<li>"Audience coverage" marks each audience type as scaled, tested, under-tested or never tried, with a test idea when you hover.</li>
+<li>"Budget steps" plots every past budget change against what ROAS did in the 3 days after, net of the rest of the account.</li>
+<li>"ROAS as spend grows" and "Creative elements by who saw them", a grid of elements against age and gender groups, come last.</li>
+</ul>
+<p>The cut line is the CPA at which an ad that was truly at target would be very unlikely to have so few purchases, so an ad between the lines is not proven either way and keeps spending.</p>
+<p><strong>Why it matters.</strong> Rules of thumb come from other people's accounts, while this screen tells you what has worked on yours, so you stop paying for the same lesson twice.</p>
+<p><strong>How to use it.</strong> Press Recompute after new data comes in, then work through the cards in order.</p>
+<ol>
+<li>Find the ads in the Kill zone and pause them on <a href="#screen-ads">Ads</a>, and give the ads in the Test zone more time.</li>
+<li>Use the learned scale step when you raise budgets, and hover a never-tried audience square for the test to run next.</li>
+<li>Use firm creative cells in your next brief, noting that elements beyond format and length need creative tagging with a Gemini key in the brand's .env file.</li>
+</ol>
+<p><strong>Better results.</strong></p>
+<ul>
+<li>Keep the Kill share small, because a large one means money is going to ads your own data has already ruled out.</li>
+<li>Trust only outlined, firm cells, and test a faded cell, which is only a hunch, before you build a campaign on it.</li>
+</ul>
+
+<h2 id="data">Data: where the numbers come from</h2>
+<p>Every number on the other screens rests on these six. They hold your sources, your costs and your delivery losses, so a few minutes here in the first week makes every profit figure elsewhere more accurate.</p>
+<h3 id="screen-data">Data</h3>
+<p>Data is where you check that the numbers behind every other screen are fresh, and it answers one question before you trust any report: has yesterday's data actually arrived?</p>
+<p><strong>What you see.</strong> The header shows how many sources are fresh, the newest day loaded, the number of tables, the total rows and the time of the last sync, and below it sit these cards:</p>
+<ul>
+<li><strong>Freshness, last 14 days</strong> has one row per source and one column per day, so an empty cell on the right is a day that has not been loaded yet.</li>
+<li><strong>Age vs limit</strong> shows how old each source is as a share of the age at which it counts as behind. Daily sources like ads and orders are behind after two days, and slower ones like a cost sheet get longer.</li>
+<li><strong>Largest tables</strong>, <strong>Table age</strong> and <strong>Tables by schema</strong> show which tables hold the most rows, how old their newest rows are, and how they split into clean tables, totals, raw loads and the loader's scratch copy.</li>
+<li><strong>Tables</strong> lists every table with its row count and newest day, and <strong>Rows</strong> shows the first 200 rows of the one you pick, with a column filter, sorting and a CSV download.</li>
+</ul>
+<p><strong>Why it matters.</strong> A ROAS figure built on a sync that stopped three days ago can make a campaign look like it collapsed or like it is flying, so buyers who skip this check end up pausing good ads or scaling bad ones on numbers that were simply missing.</p>
+<p><strong>How to use it.</strong> Start with the status label, and if it says some sources are behind, press Open Sources to find the one that broke. Look for red bars in Age vs limit and choose one to open that source's table straight away. When a number on another screen looks odd, find its table here, sort by the date column and read the last few rows yourself. The screen is read only and never changes the warehouse, and if the owner has hidden costs and profit from you on <a href="#screen-people">People</a>, the money tables and columns are left out for you.</p>
+<p><strong>Better results.</strong> Make this your first click on Monday before you judge last week's ads, because a missing weekend of orders drags down every store number you read. Before you act on a big drop in sales, confirm the newest day here so that you react to real results and not to a late sync.</p>
+
+<h3 id="screen-sources">Sources</h3>
+<p>Sources shows where every number comes from and how it reaches the console, so it answers whether each feed is working, and it is also the place where you add a new one.</p>
+<p><strong>What you see.</strong> The header counts the sources that work, the checks that pass, the apps linked in Claude, the rows loaded and the newest day, and these cards follow it:</p>
+<ul>
+<li><strong>How your data flows</strong> gives each source one lane, read left to right: where it comes from, how it gets here, the file it lands in, the warehouse table, the checks each sync runs and the screens that show it.</li>
+<li>In the flow map, green works, red is missing or broken and grey is not used, and you can choose any box to open the full detail for that source.</li>
+<li><strong>Status</strong>, <strong>Rows per source</strong> and <strong>Checks per source</strong> show a donut of working, broken and unused sources, the rows each one holds, and how many of its checks pass or fail.</li>
+<li>The <strong>Sources</strong> table lists status, name, how it comes, last good day, rows and a link out, with anything that needs you at the top.</li>
+<li><strong>Apps linked to Claude</strong> lists the connectors in your Claude account that a source uses, with a Check again button that can take up to a minute to finish.</li>
+<li><strong>Admin</strong> shows which keys are set in the brand's .env file (never their values), who gets messages with the addresses partly hidden, the daily run time and timers, and the people with access.</li>
+<li><strong>Add a source</strong> lets you pick what to add, such as product costs, a market price, messages, store orders, shipping, stock or Meta ads, and how it comes, and then lists exactly what you need to give.</li>
+</ul>
+<p><strong>Why it matters.</strong> The sync checks catch quiet errors that change decisions, such as campaign days that do not add up to the account total, duplicate rows, or store revenue that does not match your own report. A buyer who never looks here can spend a whole week trusting a feed that broke on Monday.</p>
+<p><strong>How to use it.</strong> Read the status label first, and if a source needs you, choose its row to see the failing step, the file it expects and any key that is not set. Put keys in the brand's .env file, because the screen never asks you to type a key into the page. To add a source, fill in Add a source until the list shows nothing still needed, then press Save, which writes it to connections.yaml and keeps a copy of the old file first.</p>
+<p><strong>Better results.</strong> Connect store orders and product costs before anything else, because without them the agent can only judge ads on what Meta claims and not on profit. Keep every check green, and treat a failed check on revenue against your own report as a reason to hold big budget moves until it passes again.</p>
+
+<h3 id="screen-inputs">Input costs</h3>
+<p>Input costs is for brands whose product cost follows a raw material such as gold, silver or cotton. It answers how much a price move in that input changes your gross profit and the ROAS you need to break even.</p>
+<p><strong>What you see.</strong> Until you list your materials in the brand's input_materials.yaml file, the screen shows only a setup card and a list of common ways to hedge. Once it is set up, the header shows each input's price with its 30-day change, the part of 30 days of profit after ads that came from input prices, break-even ROAS now against 30 days ago, and the gross profit a 1% rise would cost in a month. The status label is the media buyer's signal, which reads Room to scale, Hold, Tighten, No change or Not enough data, and these cards sit below it:</p>
+<ul>
+<li><strong>Price trend</strong> draws the input's price with a rolling average over either 60 days or a full year, one input at a time.</li>
+<li><strong>Gross profit per price move</strong> shows what a move of 1%, 5% or 10% in either direction would do to the next 30 days of gross profit.</li>
+<li><strong>Daily profit swing</strong> compares each day's profit after ads with its 28-day average, and <strong>Where the swing came from</strong> splits 30 days of change into sales mix, ad spend and input prices.</li>
+<li><strong>Break-even ROAS vs ROAS</strong> puts break-even a month ago and today next to your ROAS over the last 7 days, and lists the campaigns that sit near the line.</li>
+<li><strong>Exposure</strong> shows how much input the next 30, 60 and 90 days of sales will need, split into the part a hedge covers and the part still open to the market price.</li>
+<li>The <strong>Inputs</strong> table, <strong>Record a hedge</strong> and <strong>Ways to hedge</strong> close the screen with each input's trends, a form and an explainer of the common options.</li>
+</ul>
+<p><strong>Why it matters.</strong> When an input price jumps, your break-even ROAS rises with it, so a campaign that made money last month can lose money today at exactly the same ROAS. Buyers who watch only ROAS will keep scaling those campaigns without ever noticing the change.</p>
+<p><strong>How to use it.</strong> Read the signal first, because Tighten means input costs rose by 1% of gross profit or more, so you should review campaigns under the new break-even and hold any budget increases. Open Campaigns near the line to see which ones now fall between the old and the new break-even. Room to scale appears only when costs fell and ROAS is holding above the new break-even, and even then the advice is to raise budgets by no more than 20% at a time and check ROAS after three days. Every signal is a proposal and the agent changes nothing from this screen, while Record a hedge only writes down one you already have, so nothing is ever bought or traded here.</p>
+<p><strong>Better results.</strong> Check break-even here after any sharp move in your input price, and move the ROAS line where you cut campaigns along with it. Record your hedges so that the break-even reflects what you really pay for your inputs, not just today's market price.</p>
+
+<h3 id="screen-shipping">Shipping</h3>
+<p>Shipping shows where orders fail after the sale: returns to origin (RTO, a parcel that comes back undelivered), returns and chargebacks. It answers which regions, couriers and campaigns bring orders that never turn into money.</p>
+<p><strong>What you see.</strong> Without shipping data the screen shows one button, Add a shipping source, and the ways to connect it: a CSV file, a courier's export or connection, or your store's own order addresses. Names, phones and street addresses are dropped before the file lands. With data in place, the header shows the RTO rate, the RTO rate on cash on delivery (COD) orders, returns, chargebacks, the money lost after the sale and the finished orders, followed by these cards:</p>
+<ul>
+<li><strong>RTO by state</strong> (or by postcode area) ranks each region against the account rate, where red bars are clearly above it and grey bars have too few finished orders to judge, which is 30 by default.</li>
+<li><strong>RTO by state and payment</strong> is a heatmap that splits each state into COD and prepaid orders, so you can see whether the problem is the region or the payment mode.</li>
+<li><strong>Where orders fail</strong> is a table by state, city, postcode area, courier, payment, product or campaign, with a 95% range for each rate and a flag of Higher, In line, Lower or Too few.</li>
+<li><strong>By courier</strong>, <strong>Campaigns into flagged areas</strong> (matched from each order's utm_campaign) and <strong>Money lost by state</strong> show who delivers worst, which campaigns sell into bad regions and where the money goes.</li>
+<li><strong>To Meta</strong>, <strong>To the store</strong> and <strong>To the media buyers</strong> hold proposals to exclude or bid down a region, a list of pincodes to switch COD off on with a CSV, and short lines for the daily report.</li>
+</ul>
+<p><strong>Why it matters.</strong> Every RTO costs you shipping both ways and the sale itself, so a region with a high rate makes its ad sales worth far less than Meta reports. If you skip this screen, you can end up scaling a campaign whose orders mostly come back.</p>
+<p><strong>How to use it.</strong> Find the red bars first and confirm in the table that the flag says Higher, which means the whole 95% range sits above your account rate and the gap is not just noise. Then switch the table to Campaign to see which campaigns send the most orders into those areas. Open Actions to approve or reject the location proposals, knowing that nothing changes in Meta until you say yes and that the agent never uploads a list itself.</p>
+<p><strong>Better results.</strong> Download the COD-off pincode list and switch cash on delivery off for those pincodes in your store, which cuts RTO without touching your ads at all. Judge each campaign on the orders that were delivered, not the orders that were placed, before you give it more budget.</p>
+
+<h3 id="screen-costs">Costs</h3>
+<p>Costs shows where ₹100 of sales goes, from tax and product cost down to what is left after ads. Every profit number in the console uses these costs, so it answers whether those numbers can be trusted.</p>
+<p><strong>What you see.</strong> The header shows store gross profit a month, what the store keeps per ₹100, what products cost per ₹100, what is left after ads and how many losses after the sale are counted, with a note naming any cost that is still a guess. These cards follow:</p>
+<ul>
+<li><strong>Where ₹100 of sales goes</strong> is a waterfall from the sale through tax in the price, product cost, shipping and packing, the gateway fee and the losses that are on, down to what the store keeps.</li>
+<li>Under the store's share, the same waterfall takes off the ads at your current ROAS and ends with what is left, and you can hover any row to see its rupees a month.</li>
+<li><strong>Cost mix</strong> shows the same ₹100 as a donut of product, tax, delivery and fees, losses and the part the store keeps.</li>
+<li><strong>Losses after the sale</strong> gives each loss its own switch: COD orders that come back, returns, chargebacks and refunds where the customer keeps the item. It can also load defaults for a mostly COD, mostly prepaid or global prepaid market.</li>
+<li><strong>What feeds the split</strong> has three tabs. Products lists each product with its sales and unit cost, Per order holds sliders for shipping, packaging, fees and failed deliveries, and Margins shows gross margin by category.</li>
+</ul>
+<p><strong>Why it matters.</strong> If the product cost or the COD failure rate is wrong, every break-even ROAS and every profit figure in the console is wrong as well. A buyer working from a guessed margin can happily scale ads that lose money on every single order.</p>
+<p><strong>How to use it.</strong> Clear the guesses first, since each one carries a Guess tag and the header lists them by name. Click a unit cost or move a slider, and the waterfall and the monthly gross profit move before you save, so you see the effect in rupees. When you press Save, the change applies from today unless you choose Restate from a date and give a reason, which rewrites past profit from that day onward. Open Edit log at any time to see every change, who made it and why, and remember that a loss switched off counts as zero everywhere, including the profit sent through <a href="#screen-capi">Profit to Meta</a>.</p>
+<p><strong>Better results.</strong> Turn on the losses your market really has, because a brand selling mostly on cash on delivery that ignores failed deliveries overstates its profit on every order. Recheck the Left after ads row whenever ROAS moves, since it shows in plain rupees whether each ₹100 that Meta sells still pays for itself.</p>
+
+<h3 id="screen-capi">Profit to Meta</h3>
+<p>Profit to Meta lets you send Meta each paid order's real profit as its own event, so that Meta can learn to find the orders that make you money. It answers what that value would be today and whether it is safe to switch on.</p>
+<p>Meta learns from the value you send it, and your store's Purchase event sends revenue, which teaches Meta to chase big baskets even when a big basket barely covers its own costs. This screen builds a second event called AIB_GrossProfit, whose value is the price paid minus the tax in the price, the product cost, shipping and packing, the payment fee and the expected losses switched on in <a href="#screen-costs">Costs</a>. An order sold at a loss sends a value of 0, a first order from a new customer also sends AIB_GrossProfit_NewCustomer, and your store's own Purchase event is never sent or changed.</p>
+<p>The switch is <strong>off by default</strong>, because the master setting, capi.send in the brand's tuning.yaml, starts as false, which means nothing is ever sent. Only the owner can turn it on, only after four safety checks pass, and the console logs who turned it on and when. Once it is on, it sends orders from that day forward and never older ones, and you can turn it off again at any time.</p>
+<p><strong>What you see.</strong> The header shows the value that would be sent for the last 7 days, that value as a share of revenue, how many orders have a product cost, the safety checks passed and the route, and these cards follow:</p>
+<ul>
+<li><strong>Safety checks</strong> lists four steps: the dataset id and Conversions API token in the brand's .env file, a passing dry run on the last 7 days, the Purchase event untouched, and a test event seen in Meta's Test events tab.</li>
+<li>A dry run or test event older than 7 days has to be done again, and the <strong>Switch</strong> card stays locked until every check is green.</li>
+<li><strong>What one order sends</strong> is a waterfall for one recent order from the price paid to the value sent, with the exact event behind a button, and customer data is only ever sent hashed.</li>
+<li><strong>Value vs revenue</strong> charts the daily profit value against revenue. <strong>Orders by cost</strong> shows how many orders have an exact cost, an estimated cost or none, and an order with no cost is not sent.</li>
+<li><strong>Losses counted</strong>, <strong>Route</strong> and <strong>Using the events in Meta</strong> show which losses come off the value, how events will travel, and what to do in Meta once they arrive.</li>
+</ul>
+<p><strong>Why it matters.</strong> When Meta optimises for revenue, it can fill your account with orders that look good on ROAS but leave very little profit after costs. A profit signal points Meta's learning at the orders you actually want more of.</p>
+<p><strong>How to use it.</strong> Add the two keys to .env, press Run the dry run, and then send a test event using the code from Events Manager's Test events tab. Pick one route: This computer sends on each always-on tick, at the interval you chose during setup, while the Cloudflare worker sends from live store webhooks and matches customers better. Never use both at once, and when every check is green, the owner turns the switch on.</p>
+<p><strong>Better results.</strong> The agent does none of the work inside Meta, so all five steps on the last card are yours to take. First report on the profit event as a custom conversion for two weeks, then test it in a separate campaign set to value optimisation with at least about 50 conversions a week. Move budget over in steps only if the test beats your Purchase campaign on profit after ads for two to three weeks. Switching the event restarts Meta's learning, so never do it to a scaling campaign or in the middle of a sale.</p>
+
+<h2 id="agent-screens">Agent: memory, rules and learning</h2>
+<p>These screens show what the agent knows, which rules it follows and how well its past calls turned out. They are how you check its reasoning and correct it when it is wrong.</p>
+<h3 id="screen-memory">Memory</h3>
+<p>Memory shows what the agent remembers about your brand and how its past changes turned out, and it answers what the agent will believe the next time it makes a call, so you can correct it first.</p>
+<p><strong>What you see.</strong> The header counts the facts that are true now, the guesses waiting for you, the events recorded, the share of recent changes that did their job at 7 days, and the old facts that were replaced, and these cards follow:</p>
+<ul>
+<li><strong>Waiting for you</strong> lists things the agent thinks it learned, each with its evidence, a confidence bar and Confirm, Edit and Reject buttons. It uses none of them until you confirm, and a guess nobody confirms retires after 30 days.</li>
+<li><strong>Effect of changes on ROAS</strong> is a chart of how ROAS moved 1, 3 or 7 days after each change, against the same number of days before it.</li>
+<li><strong>Verdicts at 7 days</strong> says a cut or pause did its job if ROAS fell no more than 5% and spend came down, and a raise or launch did its job if purchases rose with ROAS within 10%.</li>
+<li><strong>Facts by kind</strong>, <strong>Facts by source</strong> and <strong>Changes per week</strong> show what it holds, where each fact came from, and how often the account changes.</li>
+<li><strong>Facts the agent knows</strong> is a searchable table with Edit, Retire and History on each fact, a flag when the data disagrees with a fact, and an Add a fact button.</li>
+<li><strong>Things that happened</strong> lists changes, proposals and your decisions, and <strong>What the agent will read</strong> takes a campaign id and a situation and shows the exact memory block it will get.</li>
+</ul>
+<p><strong>Why it matters.</strong> A wrong fact, such as an old break-even ROAS or a rule you dropped months ago, quietly bends every proposal that comes after it. Buyers who never review memory end up arguing with advice that was built on stale beliefs.</p>
+<p><strong>How to use it.</strong> Clear Waiting for you each week by opening the evidence and then confirming it, rejecting it, or editing the line into your own words. Add the facts that the data cannot know, for example "never raise a budget on a Friday" or the dates of a coming sale. Before a big move on one campaign, type its id and the move into What the agent will read to check exactly what the agent knows about it.</p>
+<p><strong>Better results.</strong> Watch the verdicts chart, because if most budget raises did not do their job, your steps are too big or too frequent for this account. Retire any fact that the data flags as wrong, so that later proposals stop leaning on it.</p>
+
+<h3 id="screen-learn">Learning</h3>
+<p>Learning shows whether the agent is getting better over time and whether a new version can be trusted before it runs your account, and it answers how often its past calls turned out to be right.</p>
+<p><strong>What you see.</strong> The header shows the version running, the golden suite score, the share of past calls that were right, the drafts waiting for you and the versions installed, and these cards follow:</p>
+<ul>
+<li><strong>Drafts from your no's</strong> appear when you turn down a proposal, because the agent reads your reason and drafts one change, which is either a setting, a rule for this brand or a fact.</li>
+<li>A setting draft also shows its 12-month replay in goal points, and nothing changes until you press Accept on the draft.</li>
+<li><strong>Replay score by version</strong> shows each version replayed on your last 10 decision days beside the version running then, scored on golden cases passed, gross profit or goal points.</li>
+<li>The <strong>Golden suite</strong> holds fixed test cases in three groups, which are hard rules that must all pass, the money maths, and past decision days from your own account.</li>
+<li><strong>Versions</strong> lists each frozen copy of the agent's rules and skills, with Stage, Replay, Promote and Scorecard buttons on each row.</li>
+<li><strong>Past calls</strong> and <strong>Checked after 7, 14, 30 days</strong> judge each pause or raise later: a pause was right if the campaign kept losing money, and a raise was right if it made gross profit after ads.</li>
+</ul>
+<p><strong>Why it matters.</strong> An agent that is never scored can repeat the same bad call for months without anyone noticing. This screen ties each kind of call to what happened next, so you know how much weight to give its advice.</p>
+<p><strong>How to use it.</strong> Read each draft and its replay result, then accept it or decline it with a short note. To try a new version, stage it and replay it, and promote it only if the replay does not say hold, giving your reason in the box. If results slip after a promotion, press Roll back in the header, which moves only the version pointer and changes no brand data.</p>
+<p><strong>Better results.</strong> Always write a clear reason when you reject a proposal, since that reason is what the agent turns into a better rule for your brand. Check the 30-day verdicts before you let any action run on its own in <a href="#screen-settings">Settings</a>.</p>
+
+<h3 id="screen-rules">Rules</h3>
+<p>Rules lists every rule the agent follows, filled in with your brand's own numbers, and it answers why the agent proposed something, or why it refused to propose it at all.</p>
+<p><strong>What you see.</strong> The header counts the rules and how many of them are checked in code, the rules that fired in the last 30 days, the changes that rules stopped, and whether dry run and sending are on, and these cards follow:</p>
+<ul>
+<li><strong>Rules by section</strong> shows how many rules guard each part of the work, split into rules that are checked in code and rules that are guides.</li>
+<li><strong>Most fired</strong> shows the rules that showed up at work most often in the decision record, for example by checking or stopping a change.</li>
+<li><strong>The rules now</strong> lists every rule with this brand's numbers, how often it fired and when it last fired, and you can choose a row for the full text and the file each number comes from.</li>
+<li><strong>From your account</strong> shows how many prospecting ads the history says to cut, test or scale, and the budget step it learned, or the default if there were too few clean changes to learn from.</li>
+<li><strong>Brand brain</strong>, <strong>Changes you accepted</strong> and <strong>Always-on memory</strong> show what the agent learned from past work, the drafts you said yes to, and your standing instructions.</li>
+</ul>
+<p><strong>Why it matters.</strong> A rule checked in code runs before every change and can never be overridden, for example the 20% limit on a single budget step. Guides only shape the agent's calls, and you can override one on a proposal as long as you give a reason. Once you know which kind of rule is which, a surprising proposal stops being a mystery.</p>
+<p><strong>How to use it.</strong> When a proposal surprises you, search for its rule id or the number it used and read the full rule in the drawer. Check that the brand numbers, like break-even ROAS, match your current costs, and if they do not, fix them at the source on a screen like <a href="#screen-costs">Costs</a>. If the header shows a refused setting, the brand's value was out of range, so the pack default is used until you correct it, and nothing on this screen writes.</p>
+<p><strong>Better results.</strong> Look at Changes stopped, because a high count of blocked budget raises means someone keeps pushing past the safe step and the pace should slow down. Use the learned budget step once it says learned, since it comes from your own account's history rather than a general rule.</p>
+
+<h3 id="screen-log">Log</h3>
+<p>Log is one feed of every move the agent and you made, plus the changes made in Ads Manager, and it answers what changed just before your results jumped or dropped.</p>
+<p><strong>What you see.</strong> The header counts the moves over the last 30 days with a daily sparkline, the gross profit a month at stake in the agent's proposals, the amount you approved, the proposals that hard rules stopped, and the Ads Manager changes from Meta's activity log. These cards follow:</p>
+<ul>
+<li><strong>Activity</strong> has one column per day, stacked by kind of move: pull and run, check, propose, your call, act and measure, and settings.</li>
+<li>You can choose any day in Activity to read only that day in the feed below, and choose it again to clear the filter.</li>
+<li><strong>By kind</strong>, <strong>When</strong> and <strong>By who</strong> show a donut of moves by kind, a heatmap by weekday and time of day, and bars for the agent, you, auto, people in Ads Manager and Meta itself.</li>
+<li><strong>Every move</strong> is the full feed grouped by day, which you can filter by kind, by who made the move, by dates or by typing, and a row with detail opens in place.</li>
+</ul>
+<p><strong>Why it matters.</strong> Most sudden swings follow a change that someone made, often in Ads Manager outside the agent's view. Without one timeline, buyers blame the algorithm for a drop that a teammate's budget edit actually caused.</p>
+<p><strong>How to use it.</strong> When results move, choose that day in Activity and read what happened on it and on the day before. Filter the feed to Ads Manager to see the changes made by people or by Meta that the agent did not propose. Search a campaign name or a ticket number to follow one idea from proposal to approval to its measured outcome, and keep in mind that nothing on this screen writes.</p>
+<p><strong>Better results.</strong> Compare Proposed with Approved each week, because a large gap means money the agent found is sitting unused, so it is worth reviewing those proposals in Actions. Keep budget edits inside the agent's flow where you can, so that every change is logged and measured.</p>
+
+<h3 id="screen-traces">Traces</h3>
+<p>Traces shows what the agent ran, step by step, and what each run cost, so it answers why the agent said what it said and whether its runs are healthy.</p>
+<p><strong>What you see.</strong> The screen has four tabs, and each one opens with its own header and cards:</p>
+<ul>
+<li><strong>Runs</strong> shows runs in the last 30 days, failures, the Claude cost (notional when you run on a subscription plan), the median run time and the last daily run.</li>
+<li>Below that header come runs per day, runs by kind, a run time chart, the slowest runs, a table of every run, and a Run a dry run now button that sends nothing to Meta.</li>
+<li><strong>Overview</strong> covers today, 7 or 30 days with the runs, the error rate, Claude spend against the day's cap, memory calls, calls per tool, models and the run checks that failed.</li>
+<li><strong>History</strong> is one timeline of the agent's proposals, your approvals and rejections, people's instructions and Meta's own changes in Ads Manager.</li>
+<li><strong>Evals</strong> re-checks saved cases from past days that have a known right answer against the rules running now, and no model grades anything.</li>
+<li>The release gate on Evals needs unit tests, the saved cases and 7 days of run checks to pass before any new version can be promoted.</li>
+</ul>
+<p>Choose any run to open it, and you will see its inputs, a timeline of its steps, its run checks, every tool call with its arguments and result, each rule check marked passed or blocked, and each proposal. An owner can also ask Claude to review a run, but that is off unless a setting allows it, and it is labelled as only a model's view.</p>
+<p><strong>Why it matters.</strong> When a proposal looks wrong, the trace shows which data it read and which rule it applied, so you can fix the cause instead of arguing with the result. A failed run means a missed day of advice, and it is easy to miss without this screen.</p>
+<p><strong>How to use it.</strong> Check the Runs header for failures each morning and open any failed run to read the step that broke. For a puzzling proposal, find it on History, open its run and read the tool results it used to reach its answer. On Evals, look at Newly failing after any rule change and make sure each one is on purpose.</p>
+<p><strong>Better results.</strong> Watch Run checks that failed, since one failed check on numbers from the data can flag a bad input before it reaches a budget. Keep the release gate green, so that only versions that pass your own past cases ever run your account.</p>
+
+<h2 id="workspace">Workspace: settings, people and setup</h2>
+<p>The last three screens control what the agent may do, who can open the console and how a new brand gets set up from the first step to a working agent.</p>
+<h3 id="screen-settings">Settings</h3>
+<p>Settings decides how far the agent may go and whether anything can reach Meta or anyone else. It answers the one question every owner should know by heart: what can happen without me?</p>
+<p><strong>What you see.</strong> The header shows dry run, sending, the control mode, how many actions run alone and the setup steps done, with a status that reads either Nothing reaches Meta or Live. These cards follow:</p>
+<ul>
+<li><strong>Control mode</strong> has three steps: View only watches and reports, Drafts, paused builds new things paused for you to switch on, and Owner approves acts after your yes.</li>
+<li><strong>Set up</strong> lists four things to check once, which are the control mode, what the agent may do alone, the approval channel and the launch defaults.</li>
+<li><strong>What it may do alone</strong> has a row per action, such as pausing losers, restarting paused ads, changing budgets or launching new ads, and each is set to Never, Ask or Auto.</li>
+<li>Auto shows its limits, for example at most 20% for each budget step, a lock means the action always asks, and each row shows the money the agent estimates it moves a month.</li>
+<li><strong>Channels</strong> and <strong>Models</strong> set where the agent writes to you and which AI model does each of its jobs.</li>
+<li><strong>Meta's creative extras</strong>, <strong>Placements</strong> and <strong>Tracking tags</strong> control whether Meta may change new ads on its own, where new ads may show, and the UTM tags added to every ad link.</li>
+<li><strong>Appearance</strong> holds your own theme, number style and layout, and it is saved only for you.</li>
+</ul>
+<p>The defaults are safe: a new brand starts in View only with every action set to Ask, and dry run is on, so approved changes are written out and nothing is sent to Meta. Dry run is not switched on this screen, and only the owner can change the control mode or set an action to Auto.</p>
+<p><strong>Why it matters.</strong> A loose setting can let budgets move faster than your margins can handle. A tight one can leave a losing ad running all weekend while it waits for you to come back.</p>
+<p><strong>How to use it.</strong> Work through the Set up card first, then leave every action on Ask until you trust its record on <a href="#screen-learn">Learning</a>. When you are ready, move one low-risk action, such as pausing losers, to Auto, and read its limits in the box before you confirm.</p>
+<p><strong>Better results.</strong> Turn Meta's creative extras off if you want each ad to run exactly as made, so that your creative tests tell you the truth. Keep tracking tags on every link so store sales can be matched to ads, because every profit view in the console depends on that match.</p>
+
+<h3 id="screen-people">People</h3>
+<p>People controls who can open the console, with which role, and who may see costs and profit, so it answers the question of who could change something in your ad account.</p>
+<p><strong>What you see.</strong> The owner sees a header with the number of people and owners, whether editors may pause ads, whether this computer needs a link, and who sees costs and profit, and these cards follow:</p>
+<ul>
+<li><strong>People and access</strong> lists each person's email, role and cost visibility with New link and Remove buttons, and below it you add an email with a role to get their personal link.</li>
+<li><strong>Switches</strong> set who can see costs and profit (everyone, editors and up, guides and owners, or owners only), whether editors may pause ads, and whether this computer needs a link.</li>
+<li><strong>Roles</strong> is a ladder of viewer, editor, guide and owner, where each role can do everything the one before it can and a little more.</li>
+<li><strong>What each change needs</strong> shows the lowest role that is allowed to make each kind of change in the console.</li>
+</ul>
+<p>A viewer sees every screen and can try what-ifs that save nothing, while an editor can also change costs, rules, sources and goals and approve proposals. A guide can also give the agent instructions that are saved to its memory with their email. The owner can do everything, including real ad changes and the sending switches, and anyone who is not the owner sees only their own role on this screen.</p>
+<p><strong>Why it matters.</strong> An agency or a freelancer may need to see results without seeing your margins or being able to move budgets. One shared login makes it impossible to know who changed what, or when they changed it.</p>
+<p><strong>How to use it.</strong> Add each person with the lowest role that does the job, then copy their link, which is shown only once because only its hash is kept. Hide costs and profit from people who do not need them, and they will still see spend, sales and ROAS. Remove a person, or make them a new link, to end their old access at once. By default anyone at this computer is the owner, so make yourself an owner link before you turn on the switch that requires one here.</p>
+<p><strong>Better results.</strong> Give outside media buyers the editor role so they can approve proposals while the owner keeps control of real ad changes. Every change a person makes is logged with their email, so a surprise in <a href="#screen-log">Log</a> always has a name attached to it.</p>
+
+<h3 id="screen-setup">Setup</h3>
+<p>Setup shows how far a brand is from a working agent, step by step, with the exact command for the next step, so it answers what to do next on the first day with a new brand.</p>
+<p><strong>What you see.</strong> The header shows the steps done, the next step, the optional steps left and, for an agency, how many brands are ready, with a Copy the next command button beside it. These cards follow:</p>
+<ul>
+<li><strong>The path</strong> shows every step as a dot on one line, where filled is done, ringed is next and dashed is optional, and you can choose a dot to see its command.</li>
+<li><strong>Next step</strong> says what that step gives you and holds its command ready to copy, while the <strong>Checklist</strong> shows every step in order with its status.</li>
+<li><strong>Brands</strong> appears for an agency and shows each brand's progress, with one click to switch the console to that brand for everyone.</li>
+</ul>
+<p>For a new brand, the first run follows ten needed steps in this order:</p>
+<ol>
+<li>Create the brand folder, which gives the brand a private home for its data, and then give the agent read-only access to Meta with a token in the brand's .env file or through Claude's Meta Ads connector.</li>
+<li>Pull the ad history so the agent has every campaign, ad set and ad by day, and bring in store orders so it sees real sales and not just what Meta claims.</li>
+<li>Add product costs so it can judge profit after ads and not just ROAS, then run the first sync, which builds the one warehouse that every screen reads.</li>
+<li>Set margins and targets, which give the break-even and target ROAS, and run the first history review, which shows what made money, what wasted it and a plan for the week.</li>
+<li>Start the always-on agent, which syncs each morning and tells you when to act, and let it wake on its own every 5, 15, 30 or 60 minutes with a command it prints for you to run yourself.</li>
+</ol>
+<p>Three optional steps add losses after the sale, shipping data and an approvals channel, and the agent works without them.</p>
+<p><strong>Why it matters.</strong> If you skip orders or costs, the agent is left judging ads on Meta's numbers alone, which is the main thing it exists to fix.</p>
+<p><strong>How to use it.</strong> Copy the next command, run it in a terminal in the brand's folder, and reload the screen to see the step ticked off. If you would rather be walked through it, open Claude Code in that folder and type /setup, which goes step by step and stops before anything that needs your key or your yes.</p>
+<p><strong>Better results.</strong> Do the optional losses step if you sell with cash on delivery, because failed deliveries change your true break-even ROAS. Finish the history review before you approve any change, so your first decisions rest on the account's own record.</p>
+<h2 id="playbooks">Playbooks: better ROAS, fewer bad ads, less waste</h2>
+<p>Each screen above does one job. Most results, though, come from using three or four of them together in the right order. These five playbooks are the combinations that matter most, and each one links back to the screens it uses.</p>
+<h3 id="playbook-cut">Cut the ads that lose money</h3>
+<ol>
+<li>On the <a href="#screen-today">Overview</a>, look for live campaigns with a red profit number or a "Pause" stance, and for the "on but not delivering" line.</li>
+<li>Open <a href="#screen-analysis">Analysis</a> for that campaign and check the confidence label before you act, because an "Early" finding can still change once more data arrives.</li>
+<li>In <a href="#screen-levers">Levers</a>, tick the pause for the ads below break-even and apply it. If you reject a pause, give the reason, so the agent doesn't propose it again tomorrow.</li>
+<li>A week later, check <a href="#screen-lessons">Lessons</a> and <a href="#screen-experiments">Experiments</a> to see whether the pause raised profit, so your rules on <a href="#screen-rules">Rules</a> get sharper over time.</li>
+</ol>
+<h3 id="playbook-roas">Raise ROAS without losing sales</h3>
+<ol>
+<li>On <a href="#screen-analysis">Analysis</a>, start with placements and audiences, because they usually hold the biggest gaps between what spends and what earns.</li>
+<li>Leave out the weakest placement as a draft change from <a href="#screen-levers">Levers</a>, rather than cutting the whole campaign.</li>
+<li>Use <a href="#screen-signals">Signals</a> and the creative findings to see which formats and hooks Meta rewards right now, and brief more of those through <a href="#screen-plan">Plan next</a>.</li>
+<li>Keep a ROAS floor in the goal line, so chasing volume never pushes the account below break-even.</li>
+</ol>
+<h3 id="playbook-scale">Scale winners without breaking them</h3>
+<ol>
+<li>Raise budgets in steps of about 20 percent, which is the step the agent's levers use by default, because bigger jumps often send an ad set back into Meta's learning phase.</li>
+<li>Before a big raise, try it on the <a href="#screen-simulator">Simulator</a> and check the month on <a href="#screen-pacing">Pacing</a> and <a href="#screen-budget">Budget</a>.</li>
+<li>After the raise, watch the campaign's trend on the <a href="#screen-today">Overview</a> for a few days before the next step.</li>
+</ol>
+<h3 id="playbook-waste">Stop paying for nothing</h3>
+<ul>
+<li>Pause campaigns that are switched on but have not spent in a week, from the line on the <a href="#screen-today">Overview</a>.</li>
+<li>Hide sold-out products from catalogue ads on <a href="#screen-stock">Stock</a>, so you stop paying for clicks to pages nobody can buy from.</li>
+<li>Ask why each campaign that doesn't aim at sales is running. The Overview lists them in one line, and you can record the reason so they stay quiet.</li>
+</ul>
+<h3 id="playbook-truth">Find out what your ads really cause</h3>
+<p>Meta's numbers include sales that would have happened anyway, so a campaign can look better in Ads Manager than it really is. The only way to measure that is a holdout test, which you can plan on <a href="#screen-lift">Lift</a>. Until you have one, treat findings that only work if every Meta-claimed sale is real as fragile, and compare Meta's revenue with your store's on <a href="#screen-data">Data</a> and <a href="#screen-mix">Channels mix</a>.</p>
+
+<h2 id="prompts">Two prompts to try the same method today</h2>
+<p>You don't need the console to start working this way. These prompts follow the same steps the agent takes, and they work in Claude, ChatGPT or Gemini with your own exports.</p>
+<div class="prompt-box"><p class="prompt-label">Prompt: rank your levers for one campaign</p><pre id="prompt-1">You are a careful Meta ads media buyer. Help me decide what to change in ONE campaign.
+
+I'll paste a 14-day export for this campaign by ad set and by ad: name, status, daily budget, amount spent, purchases, purchase value, and placement if I have it.
+My break-even ROAS is: [number]
+My goal, in order: [for example: profit after ads first, then revenue]
+
+1. For each ad set and ad, say whether it is above or below break-even, and how much it made or lost.
+2. List up to five changes (raise budget by up to 20%, hold, pause, restart, leave out a placement). For each one give the expected effect on weekly profit, show the sum, and label it Strong, Likely or Early based on how much spend and how many purchases it rests on.
+3. Put them in order of money at stake, and say which ONE you would do first.
+
+Rules: use only my numbers. If the data is too thin, say "Early, wait for more data" instead of guessing.
+
+[paste export]</pre><button type="button" class="copy-btn" data-copy="prompt-1">Copy prompt</button></div>
+<div class="prompt-box"><p class="prompt-label">Prompt: plan a weekly review of your account</p><pre id="prompt-2">Act as my media buyer and run a weekly review of my Meta account with me.
+
+I'll give you: last week's campaign export (spend, purchases, purchase value by day), my store's orders for the same week, my break-even ROAS, and this month's budget and revenue target.
+
+Work through these in order and keep each answer to three lines:
+1. Profit: what did Meta's campaigns make after ad spend, and how far apart are Meta's revenue and my store's revenue?
+2. Pacing: at this rate, where will the month end against the budget and the target?
+3. Cuts: which ads or ad sets lost money all week, and what did they cost?
+4. Winners: which ones beat break-even with enough purchases to trust, and how much could they grow in 20% steps?
+5. Tests: one test for next week, with its hypothesis, the metric and the budget it needs.
+
+Rules: no number that is not in my data. Mark anything you had to assume.
+
+[paste exports]</pre><button type="button" class="copy-btn" data-copy="prompt-2">Copy prompt</button></div>
+
+<h2 id="faq">Questions people ask</h2>
+<h3>Do I need to use every screen?</h3>
+<p>No. Most buyers live on the first group of screens, from the Overview to Actions, and open the others once a week or when something looks wrong. The setup screens matter most in the first week, because the profit numbers everywhere else depend on the costs you enter there.</p>
+<h3>Can the agent change my ads without asking?</h3>
+<p>No. Every change waits for your click and shows what will change first. Some kinds of change can later be set to happen automatically within limits, but every one of those settings starts switched off, and you choose them one kind at a time.</p>
+<h3>Where do the numbers come from?</h3>
+<p>From your Meta account, through Meta's official Ads connector, and from your store's own orders and costs. All the sums are done by code, so the same data always gives the same answer. AI only writes the plain sentences that explain them.</p>
+<h3>Will the screens change?</h3>
+<p>Yes, as the product improves. We are simplifying the menu so the screens you use daily sit at the top and the setup screens move under Settings. The jobs described here stay the same, and this guide will be updated when the names move.</p>
+<h3>Can I try it?</h3>
+<p>Not yet. We are testing it with a small number of media buyers first. Until then, the two prompts above give you the same first steps with your own exports.</p>

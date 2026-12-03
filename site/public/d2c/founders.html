@@ -1,328 +1,368 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>D2C OS: the operating system your D2C business runs on | AI Blocks</title>
-  <meta name="description" content="More profit from the same ad money, less waste and your hours back. D2C OS checks your ads, orders, costs and stock by 7am and lines up the moves. You approve every one." />
+  <title>Atlas AI for D2C founders: grow profit, not ROAS | AI Blocks</title>
+  <meta name="description" content="Atlas AI shows the real profit on every order, ad and product of your D2C brand, does the groundwork on ads, email and stock, and brings you the big calls." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://useaiblocks.com/d2c/founders" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AI Blocks" />
   <meta property="og:url" content="https://useaiblocks.com/d2c/founders" />
-  <meta property="og:title" content="D2C OS: the operating system your D2C business runs on | AI Blocks" />
-  <meta property="og:description" content="More profit from the same ad money, less waste and your hours back. D2C OS checks your ads, orders, costs and stock by 7am and lines up the moves. You approve every one." />
+  <meta property="og:title" content="Atlas AI for D2C founders: grow profit, not ROAS | AI Blocks" />
+  <meta property="og:description" content="Atlas AI shows the real profit on every order, ad and product of your D2C brand, does the groundwork on ads, email and stock, and brings you the big calls." />
   <meta property="og:image" content="https://useaiblocks.com/d2c/atlas-img/og-meadow.jpg" />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A marble Atlas, free of the world, in a meadow of flowers" />
+  <meta property="og:image:height" content="800" />
+  <meta property="og:image:alt" content="A marble statue with open arms in a meadow of wildflowers under clouds" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="D2C OS: the operating system your D2C business runs on | AI Blocks" />
-  <meta name="twitter:description" content="More profit from the same ad money, less waste and your hours back. D2C OS checks your ads, orders, costs and stock by 7am and lines up the moves. You approve every one." />
+  <meta name="twitter:title" content="Atlas AI for D2C founders: grow profit, not ROAS | AI Blocks" />
+  <meta name="twitter:description" content="Atlas AI shows the real profit on every order, ad and product of your D2C brand, does the groundwork on ads, email and stock, and brings you the big calls." />
   <meta name="twitter:image" content="https://useaiblocks.com/d2c/atlas-img/og-meadow.jpg" />
-  <meta name="theme-color" content="#0b0a09" />
+  <meta name="theme-color" content="#070707" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://useaiblocks.com/#organization","name":"AI Blocks","url":"https://useaiblocks.com/","logo":"https://useaiblocks.com/og/logo.png"},{"@type":"WebSite","@id":"https://useaiblocks.com/#website","url":"https://useaiblocks.com/","name":"AI Blocks","publisher":{"@id":"https://useaiblocks.com/#organization"}},{"@type":"WebPage","@id":"https://useaiblocks.com/d2c/founders#page","url":"https://useaiblocks.com/d2c/founders","name":"Atlas AI for D2C founders: grow profit, not ROAS | AI Blocks","description":"Atlas AI shows the real profit on every order, ad and product of your D2C brand, does the groundwork on ads, email and stock, and brings you the big calls.","isPartOf":{"@id":"https://useaiblocks.com/#website"},"breadcrumb":{"@id":"https://useaiblocks.com/d2c/founders#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://useaiblocks.com/d2c/founders#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://useaiblocks.com/"},{"@type":"ListItem","position":2,"name":"Atlas AI for D2C founders","item":"https://useaiblocks.com/d2c/founders"}]}]}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/d2c/atlas-img/chained.webp" as="image" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/d2c/os.css" />
-  <script defer src="/d2c/os.js"></script>
+  <link rel="preload" href="/fonts/italiana.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/d2c/atlas-img/hero.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="/d2c/atlas.css" />
+  <script defer src="/d2c/atlas.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="hd"><div class="wrap hd-in">
-  <a class="brand" href="/d2c"><img src="/favicon.svg" alt="" width="22" height="22" />AI Blocks <span>D2C OS</span></a>
-  <nav class="who" aria-label="Who it is for"><a href="/d2c/founders" aria-current="page">Founders</a><a href="/d2c/agencies">Agencies</a></nav>
-  <span class="sp"></span>
-  <a class="nav-l" href="#layers">How it works</a>
-  <a class="nav-l" href="#deal">The deal</a>
-  <a class="btn btn-gold btn-sm" href="mailto:hello@useaiblocks.com?subject=D2C%20OS%20call">Book a call</a>
-</div></header>
-<main id="main">
+<script src="/d2c/atlas-theme.js"></script>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="fallback" aria-hidden="true"><img src="/d2c/atlas-img/hero.webp" alt="" width="768" height="1152" /></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<header class="hd">
+  <a href="/d2c/founders" class="brand" aria-label="Atlas AI by AI Blocks, for D2C founders"><img src="/favicon.svg" alt="" width="20" height="20" />ATLAS AI <span>by AI Blocks</span></a>
+  <nav class="deep" aria-label="On this page"><a href="#profit">Profit</a><a href="#handle">What we handle</a><a href="#start">How we start</a><a href="#questions">Questions</a></nav>
+  <button type="button" class="theme" aria-label="Switch to light mode" title="Light or dark">
+    <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  <a class="btn btn-m btn-sm" href="mailto:hello@useaiblocks.com?subject=Atlas%20AI%20call%20(D2C%20founder)">Book a call</a>
+</header>
+
+<main id="main" data-prerendered>
+  <!-- Hero -->
   <section class="hero" id="top">
-    <div class="hero-art"><img src="/d2c/atlas-img/chained.webp" alt="" width="900" height="1350" fetchpriority="high" decoding="async" /></div>
-    <div class="dust" aria-hidden="true"></div>
-    <div class="hero-in">
-      <div class="kick mono rv"><span>AI Blocks D2C OS</span><span>For D2C founders on Meta, Google and Shopify</span></div>
-      <h1 class="cap split"><span class="ln"><span>The operating system</span></span><span class="ln"><span>your whole D2C business</span></span><span class="ln"><span class="gold">runs on.</span></span></h1>
-      <ul class="three rv"><li><b><i>↑</i>More profit</b><span>Your ad money moves to the ads that make you the most after every cost. Not the ones that only look good in Meta.</span></li><li><b><i>↓</i>Lower costs</b><span>It catches the waste you can't see: ads that lose money, ads for sold-out products, searches that never buy.</span></li><li><b><i>◷</i>Hours back</b><span>The checking and reporting are done by 7am. Briefs, emails and pages are drafted for you. You make the big calls.</span></li></ul>
-      <div class="rv">
-        <div class="ctas"><a class="btn btn-gold" data-short="Where's my money going?" href="mailto:hello@useaiblocks.com?subject=Show%20me%20where%20my%20money%20goes">Show me where my money goes <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-ghost" href="#layers">Watch the weight come off <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-      </div>
-      <div class="promise rv"><span>A 30-minute call on your real numbers</span><span>Fixed price after week one</span><span>Nothing changes without your yes</span></div>
+    <div class="kick mono"><i></i>AI-native services for D2C e-commerce brands</div>
+    <h1 class="cap">We help D2C founders build <em>the brand of their dreams.</em></h1>
+    <p class="deck">Atlas AI shows the real profit on every order, ad and product. We do the groundwork across ads, creatives, email, pages and stock. You make the big calls.</p>
+    <div class="ctas">
+      <a class="btn btn-m" href="mailto:hello@useaiblocks.com?subject=Atlas%20AI%20call%20(D2C%20founder)">Book a call <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <div class="cue mono" aria-hidden="true">Scroll to lift the weight<i></i></div>
+    <aside class="scroll s-glass g-orn" aria-label="Example: what one order really earns">
+      <div class="rod" aria-hidden="true"></div>
+      <div class="sheet">
+        <div class="sheet-in"><div class="leaf">
+          <p class="sc-ex">Example</p>
+          <b class="sc-title">Order 4127</b>
+          <small class="sc-sub">1 serum &middot; paid by card</small>
+          <ul class="rc">
+            <li><span>Sale</span><span>$48.00</span></li>
+            <li class="minus"><span>Product cost</span><span>&minus;$13.00</span></li>
+            <li class="minus"><span>Shipping</span><span>&minus;$6.00</span></li>
+            <li class="minus"><span>Payment fees</span><span>&minus;$1.70</span></li>
+            <li class="minus"><span>Returns, expected</span><span>&minus;$2.30</span></li>
+            <li class="minus"><span>Ad spend</span><span>&minus;$17.00</span></li>
+            <li class="keep"><span>You keep</span><span>$8.00</span></li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="rod rod-b" aria-hidden="true"></div>
+    </aside>
+    <div class="cue mono" aria-hidden="true"><i></i>Scroll</div>
   </section>
 
-  <section class="weight" id="weight">
-    <div class="wrap weight-grid">
-      <div class="weight-txt">
-        <span class="label mono rv">Where you are now</span>
-        <h2 class="cap cap-l rv">You started this to give your family a better life. <span class="dim">Now the business runs your life.</span></h2>
-        <p class="lede rv">You're on Meta, Google, email, influencers and marketplaces. Money goes out on every channel. Meta says ROAS is up. Your bank account doesn't agree.</p>
-        <p class="lede rv"><b>Nobody can tell you which rupee is actually working.</b> So you check it all yourself. At night. On Sundays. And the world on your shoulders gets heavier every month.</p>
-        <div class="night rv"><b>11:47 pm</b>and still in Ads Manager</div>
+  <!-- The weight, then the lift -->
+  <section class="weight b-inscr" id="weight" aria-label="From too many tools to one clear number">
+    <div class="pin">
+      <div class="frags" aria-hidden="true">
+        <span class="frag" style="left:79%;top:10%">Meta says ROAS is up</span>
+        <span class="frag" style="left:84%;top:28%">Shopify says another number</span>
+        <span class="frag sheet" style="left:57%;top:14%">COGS_final_v7.xlsx</span>
+        <span class="frag" style="left:52%;top:33%">returns piling up</span>
+        <span class="frag" style="left:88%;top:47%">new creatives due Friday</span>
+        <span class="frag sheet" style="left:55%;top:55%">stock_count_FINAL.xlsx</span>
+        <span class="frag" style="left:80%;top:63%"><b>&#9679;</b> hero SKU sold out</span>
+        <span class="frag" style="left:61%;top:75%">ads still running on it</span>
+        <span class="frag" style="left:85%;top:82%">sales tax due on the 20th</span>
+        <span class="frag" style="left:50%;top:89%">Did yesterday make money?</span>
+        <span class="frag" style="left:70%;top:20%">is the 3PL bill right?</span>
+        <span class="frag" style="left:66%;top:42%">agency report: all green</span>
+        <span class="frag" style="left:74%;top:91%">welcome email, fix someday</span>
+        <span class="frag" style="left:90%;top:70%">cash for the next PO?</span>
       </div>
-      <div class="thoughts" aria-label="What runs through your head"><p class="rv" style="left:2%;top:2%">Is this ad actually making money?</p><p class="rv t-hi" style="left:30%;top:13%">Why is ROAS up but the bank isn't?</p><p class="rv" style="left:4%;top:26%">Did we just run out of the best seller?</p><p class="rv" style="left:38%;top:38%">Who's writing this week's emails?</p><p class="rv" style="left:6%;top:50%">We need new creatives by Monday.</p><p class="rv" style="left:34%;top:62%">What is Google even spending on?</p><p class="rv" style="left:10%;top:74%">SEO. Someday.</p><p class="rv" style="left:44%;top:82%">Which numbers do I trust?</p><p class="rv t-hi" style="left:14%;top:92%">Can I take a week off?</p></div>
-    </div>
-  </section>
-
-  <section class="lift" id="layers" data-lift aria-label="How D2C OS takes the weight off, one layer at a time">
-    <div class="lift-pin">
-      <div class="lift-bg"><i class="dawn"></i><i class="bloom"></i><i class="grain"></i></div>
-      <svg class="vines l" viewBox="0 0 140 900" preserveAspectRatio="none" aria-hidden="true"><path d="M30 900C90 800 10 720 50 620S100 440 40 340 10 140 60 0"/><g transform="translate(40 820) rotate(-30)"><ellipse class="lf" data-at="0.05" cx="12" rx="12" ry="5"/></g><g transform="translate(52 700) rotate(210)"><ellipse class="lf" data-at="0.15" cx="12" rx="12" ry="5"/></g><g transform="translate(30 610) rotate(-40)"><ellipse class="lf" data-at="0.25" cx="12" rx="12" ry="5"/></g><g transform="translate(70 520) rotate(200)"><ellipse class="lf" data-at="0.35" cx="12" rx="12" ry="5"/></g><g transform="translate(44 430) rotate(-20)"><ellipse class="lf" data-at="0.45" cx="12" rx="12" ry="5"/></g><g transform="translate(36 330) rotate(210)"><ellipse class="lf" data-at="0.55" cx="12" rx="12" ry="5"/></g><g transform="translate(60 230) rotate(-35)"><ellipse class="lf" data-at="0.65" cx="12" rx="12" ry="5"/></g><g transform="translate(50 120) rotate(200)"><ellipse class="lf" data-at="0.75" cx="12" rx="12" ry="5"/></g><g transform="translate(48 760)"><g class="fl" data-at="0.3"><ellipse rx="7" ry="4" cx="7" transform="rotate(0)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(72)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(144)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(216)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(288)" fill="var(--rose)"/><circle r="3" fill="#fff3c4"/></g></g><g transform="translate(64 560)"><g class="fl" data-at="0.5"><ellipse rx="7" ry="4" cx="7" transform="rotate(0)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(72)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(144)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(216)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(288)" fill="var(--gold-2)"/><circle r="3" fill="#fff3c4"/></g></g><g transform="translate(36 380)"><g class="fl" data-at="0.65"><ellipse rx="7" ry="4" cx="7" transform="rotate(0)" fill="var(--petal)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(72)" fill="var(--petal)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(144)" fill="var(--petal)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(216)" fill="var(--petal)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(288)" fill="var(--petal)"/><circle r="3" fill="#fff3c4"/></g></g><g transform="translate(58 260)"><g class="fl" data-at="0.8"><ellipse rx="7" ry="4" cx="7" transform="rotate(0)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(72)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(144)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(216)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(288)" fill="var(--rose)"/><circle r="3" fill="#fff3c4"/></g></g><g transform="translate(44 90)"><g class="fl" data-at="0.92"><ellipse rx="7" ry="4" cx="7" transform="rotate(0)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(72)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(144)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(216)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(288)" fill="var(--gold-2)"/><circle r="3" fill="#fff3c4"/></g></g></svg><svg class="vines r" viewBox="0 0 140 900" preserveAspectRatio="none" aria-hidden="true"><path d="M30 900C90 800 10 720 50 620S100 440 40 340 10 140 60 0"/><g transform="translate(40 820) rotate(-30)"><ellipse class="lf" data-at="0.05" cx="12" rx="12" ry="5"/></g><g transform="translate(52 700) rotate(210)"><ellipse class="lf" data-at="0.15" cx="12" rx="12" ry="5"/></g><g transform="translate(30 610) rotate(-40)"><ellipse class="lf" data-at="0.25" cx="12" rx="12" ry="5"/></g><g transform="translate(70 520) rotate(200)"><ellipse class="lf" data-at="0.35" cx="12" rx="12" ry="5"/></g><g transform="translate(44 430) rotate(-20)"><ellipse class="lf" data-at="0.45" cx="12" rx="12" ry="5"/></g><g transform="translate(36 330) rotate(210)"><ellipse class="lf" data-at="0.55" cx="12" rx="12" ry="5"/></g><g transform="translate(60 230) rotate(-35)"><ellipse class="lf" data-at="0.65" cx="12" rx="12" ry="5"/></g><g transform="translate(50 120) rotate(200)"><ellipse class="lf" data-at="0.75" cx="12" rx="12" ry="5"/></g><g transform="translate(48 760)"><g class="fl" data-at="0.3"><ellipse rx="7" ry="4" cx="7" transform="rotate(0)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(72)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(144)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(216)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(288)" fill="var(--rose)"/><circle r="3" fill="#fff3c4"/></g></g><g transform="translate(64 560)"><g class="fl" data-at="0.5"><ellipse rx="7" ry="4" cx="7" transform="rotate(0)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(72)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(144)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(216)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(288)" fill="var(--gold-2)"/><circle r="3" fill="#fff3c4"/></g></g><g transform="translate(36 380)"><g class="fl" data-at="0.65"><ellipse rx="7" ry="4" cx="7" transform="rotate(0)" fill="var(--petal)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(72)" fill="var(--petal)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(144)" fill="var(--petal)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(216)" fill="var(--petal)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(288)" fill="var(--petal)"/><circle r="3" fill="#fff3c4"/></g></g><g transform="translate(58 260)"><g class="fl" data-at="0.8"><ellipse rx="7" ry="4" cx="7" transform="rotate(0)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(72)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(144)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(216)" fill="var(--rose)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(288)" fill="var(--rose)"/><circle r="3" fill="#fff3c4"/></g></g><g transform="translate(44 90)"><g class="fl" data-at="0.92"><ellipse rx="7" ry="4" cx="7" transform="rotate(0)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(72)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(144)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(216)" fill="var(--gold-2)"/><ellipse rx="7" ry="4" cx="7" transform="rotate(288)" fill="var(--gold-2)"/><circle r="3" fill="#fff3c4"/></g></g></svg>
-      <div class="wrap lift-top">
-        <h2 class="cap cap-m">D2C OS takes the weight off. <span class="dim">One layer at a time.</span></h2>
-        <div class="lift-count mono"><b data-k>0</b>of 13 layers lifted</div>
-      </div>
-      <div class="lift-stage">
-        <div class="atlas-col">
-          <div class="atlas">
-            <img class="a-chain" src="/d2c/atlas-img/chained.webp" alt="A marble Atlas in chains, kneeling under a heavy stone world" width="900" height="1350" loading="lazy" decoding="async" />
-            <img class="a-break" src="/d2c/atlas-img/break.webp" alt="The chains burst and the stone world cracks open with light" width="900" height="1350" loading="lazy" decoding="async" />
-            <img class="a-free" src="/d2c/atlas-img/free.webp" alt="Atlas stands free, arms open, in the sunlight" width="768" height="1152" loading="lazy" decoding="async" />
-            <svg class="rings" viewBox="0 0 1000 1000" aria-hidden="true"><g class="r" style="--c:var(--gold)"><g class="spin"><path id="rp0" d="M500 500m-542 0a542 542 0 1 1 1084 0a542 542 0 1 1 -1084 0" fill="none"/><circle cx="500" cy="500" r="542"/><text><textPath href="#rp0" startOffset="0%">Six tabs before breakfast  ✦  </textPath></text><text><textPath href="#rp0" startOffset="50%">Six tabs before breakfast  ✦  </textPath></text></g></g><g class="r" style="--c:var(--rose)"><g class="spin"><path id="rp1" d="M500 500m-521 0a521 521 0 1 1 1042 0a521 521 0 1 1 -1042 0" fill="none"/><circle cx="500" cy="500" r="521"/><text><textPath href="#rp1" startOffset="7%">Is this ad making money?  ✦  </textPath></text><text><textPath href="#rp1" startOffset="57%">Is this ad making money?  ✦  </textPath></text></g></g><g class="r" style="--c:var(--sea)"><g class="spin"><path id="rp2" d="M500 500m-500 0a500 500 0 1 1 1000 0a500 500 0 1 1 -1000 0" fill="none"/><circle cx="500" cy="500" r="500"/><text><textPath href="#rp2" startOffset="14%">ROAS is up. The bank isn't.  ✦  </textPath></text><text><textPath href="#rp2" startOffset="64%">ROAS is up. The bank isn't.  ✦  </textPath></text></g></g><g class="r" style="--c:var(--leaf)"><g class="spin"><path id="rp3" d="M500 500m-479 0a479 479 0 1 1 958 0a479 479 0 1 1 -958 0" fill="none"/><circle cx="500" cy="500" r="479"/><text><textPath href="#rp3" startOffset="21%">Where should the next lakh go?  ✦  </textPath></text><text><textPath href="#rp3" startOffset="71%">Where should the next lakh go?  ✦  </textPath></text></g></g><g class="r" style="--c:var(--sky)"><g class="spin"><path id="rp4" d="M500 500m-458 0a458 458 0 1 1 916 0a458 458 0 1 1 -916 0" fill="none"/><circle cx="500" cy="500" r="458"/><text><textPath href="#rp4" startOffset="28%">Meta keeps finding cheap buyers  ✦  </textPath></text><text><textPath href="#rp4" startOffset="78%">Meta keeps finding cheap buyers  ✦  </textPath></text></g></g><g class="r" style="--c:var(--petal)"><g class="spin"><path id="rp5" d="M500 500m-437 0a437 437 0 1 1 874 0a437 437 0 1 1 -874 0" fill="none"/><circle cx="500" cy="500" r="437"/><text><textPath href="#rp5" startOffset="35%">The best seller ran out. The ads didn't.  ✦  </textPath></text><text><textPath href="#rp5" startOffset="85%">The best seller ran out. The ads didn't.  ✦  </textPath></text></g></g><g class="r" style="--c:var(--gold)"><g class="spin"><path id="rp6" d="M500 500m-416 0a416 416 0 1 1 832 0a416 416 0 1 1 -832 0" fill="none"/><circle cx="500" cy="500" r="416"/><text><textPath href="#rp6" startOffset="42%">What is Google spending on?  ✦  </textPath></text><text><textPath href="#rp6" startOffset="92%">What is Google spending on?  ✦  </textPath></text></g></g><g class="r" style="--c:var(--rose)"><g class="spin"><path id="rp7" d="M500 500m-395 0a395 395 0 1 1 790 0a395 395 0 1 1 -790 0" fill="none"/><circle cx="500" cy="500" r="395"/><text><textPath href="#rp7" startOffset="49%">New creatives by Monday  ✦  </textPath></text><text><textPath href="#rp7" startOffset="99%">New creatives by Monday  ✦  </textPath></text></g></g><g class="r" style="--c:var(--sea)"><g class="spin"><path id="rp8" d="M500 500m-374 0a374 374 0 1 1 748 0a374 374 0 1 1 -748 0" fill="none"/><circle cx="500" cy="500" r="374"/><text><textPath href="#rp8" startOffset="6%">Clicks, but no orders  ✦  </textPath></text><text><textPath href="#rp8" startOffset="56%">Clicks, but no orders  ✦  </textPath></text></g></g><g class="r" style="--c:var(--leaf)"><g class="spin"><path id="rp9" d="M500 500m-353 0a353 353 0 1 1 706 0a353 353 0 1 1 -706 0" fill="none"/><circle cx="500" cy="500" r="353"/><text><textPath href="#rp9" startOffset="13%">Who's writing the emails?  ✦  </textPath></text><text><textPath href="#rp9" startOffset="63%">Who's writing the emails?  ✦  </textPath></text></g></g><g class="r" style="--c:var(--sky)"><g class="spin"><path id="rp10" d="M500 500m-332 0a332 332 0 1 1 664 0a332 332 0 1 1 -664 0" fill="none"/><circle cx="500" cy="500" r="332"/><text><textPath href="#rp10" startOffset="20%">SEO. Someday.  ✦  </textPath></text><text><textPath href="#rp10" startOffset="70%">SEO. Someday.  ✦  </textPath></text></g></g><g class="r" style="--c:var(--petal)"><g class="spin"><path id="rp11" d="M500 500m-311 0a311 311 0 1 1 622 0a311 311 0 1 1 -622 0" fill="none"/><circle cx="500" cy="500" r="311"/><text><textPath href="#rp11" startOffset="27%">What have we even tried?  ✦  </textPath></text><text><textPath href="#rp11" startOffset="77%">What have we even tried?  ✦  </textPath></text></g></g><g class="r" style="--c:var(--gold)"><g class="spin"><path id="rp12" d="M500 500m-290 0a290 290 0 1 1 580 0a290 290 0 1 1 -580 0" fill="none"/><circle cx="500" cy="500" r="290"/><text><textPath href="#rp12" startOffset="34%">What if the AI blows the budget?  ✦  </textPath></text><text><textPath href="#rp12" startOffset="84%">What if the AI blows the budget?  ✦  </textPath></text></g></g></svg>
-            <i class="flash"></i>
-            <div class="links"></div>
-          </div>
+      <div class="ring" aria-hidden="true" data-sources="Meta Ads,Google Ads,Shopify,GA4,Shipping,Klaviyo,SMS,Stock,Product costs,Sale calendar"><div class="orbit"></div></div>
+      <div class="beats">
+        <div class="beat" data-at="0">
+          <span class="mono">01 &middot; The boulder</span>
+          <h2 class="cap cap-l">Did yesterday make money?</h2>
+          <p class="lede">You push the same question up the hill every morning. Your tools can't answer it.</p>
         </div>
-        <div class="helix-col">
-          <div class="helix">
-        <article class="mod" data-lever="hours" style="--c:var(--gold)">
-          <div class="mod-n mono"><span>01 / 13</span><b>Your morning</b></div>
-          <h3>Wake up to your whole business on one screen.</h3>
-          <p>By 7am it has pulled yesterday's ads, orders, costs and stock, checked them, and ranked what needs you. One screen instead of six tabs.</p>
-          <div class="levers"><span class="up">Hours back</span></div>
-          <div class="lifts mono">Lifts: <s>Six tabs before breakfast</s></div>
-        </article>
-        <article class="mod" data-lever="profit" style="--c:var(--rose)">
-          <div class="mod-n mono"><span>02 / 13</span><b>True profit</b></div>
-          <h3>See what every ad really puts in your pocket.</h3>
-          <p>It joins Meta and Google to your orders, product costs, shipping, returns, fees and tax. ROAS shows what an ad sold. This shows what you kept.</p>
-          <div class="levers"><span class="up">Profit</span></div>
-          <div class="lifts mono">Lifts: <s>Is this ad making money?</s></div>
-        </article>
-        <article class="mod" data-lever="profit costs" style="--c:var(--sea)">
-          <div class="mod-n mono"><span>03 / 13</span><b>Media buyer</b></div>
-          <h3>Cut the ads that lose money. Feed the ones that make it.</h3>
-          <p>Every morning it ranks what to pause, scale or fix by the money at stake, with the proof and a way to undo it. You tap yes or no.</p>
-          <div class="levers"><span class="up">Profit</span><span class="dn">Costs</span></div>
-          <div class="lifts mono">Lifts: <s>ROAS is up. The bank isn't.</s></div>
-        </article>
-        <article class="mod" data-lever="sales profit" style="--c:var(--leaf)">
-          <div class="mod-n mono"><span>04 / 13</span><b>Budget</b></div>
-          <h3>Every next rupee goes where it earns the most.</h3>
-          <p>It learns where each campaign starts to tire as spend grows, then moves money from the weakest next rupee to the strongest. It paces the month and plans each sale.</p>
-          <div class="levers"><span class="up">Sales</span><span class="up">Profit</span></div>
-          <div class="lifts mono">Lifts: <s>Where should the next lakh go?</s></div>
-        </article>
-        <article class="mod" data-lever="profit" style="--c:var(--sky)">
-          <div class="mod-n mono"><span>05 / 13</span><b>Profit signal</b></div>
-          <h3>Teach Meta to chase profit, not just sales.</h3>
-          <p>It can send each order's profit to Meta, so the algorithm learns which buyers are worth more. Your purchase tracking stays as it is. It's off until you switch it on.</p>
-          <div class="levers"><span class="up">Profit</span></div>
-          <div class="lifts mono">Lifts: <s>Meta keeps finding cheap buyers</s></div>
-        </article>
-        <article class="mod" data-lever="costs sales" style="--c:var(--petal)">
-          <div class="mod-n mono"><span>06 / 13</span><b>Stock</b></div>
-          <h3>Stop paying to advertise products you can't ship.</h3>
-          <p>It flags ads for products that are sold out or nearly gone and says where that money should go. Order-by dates and amounts keep best sellers in stock.</p>
-          <div class="levers"><span class="dn">Costs</span><span class="up">Sales</span></div>
-          <div class="lifts mono">Lifts: <s>The best seller ran out. The ads didn't.</s></div>
-        </article>
-        <article class="mod" data-lever="costs" style="--c:var(--gold)">
-          <div class="mod-n mono"><span>07 / 13</span><b>Google Ads</b></div>
-          <h3>Stop paying for searches that never buy.</h3>
-          <p>It sorts every search term by intent, finds the ones eating budget with no sales, and hands you the negative keywords as a file for Google Ads Editor.</p>
-          <div class="levers"><span class="dn">Costs</span></div>
-          <div class="lifts mono">Lifts: <s>What is Google spending on?</s></div>
-        </article>
-        <article class="mod" data-lever="sales hours" style="--c:var(--rose)">
-          <div class="mod-n mono"><span>08 / 13</span><b>Creative</b></div>
-          <h3>Your next ads are ready before the old ones tire.</h3>
-          <p>It learns which hooks, angles and formats sold for you, spots what you've never tried, and drafts new image and video ads checked against your brand facts.</p>
-          <div class="levers"><span class="up">Sales</span><span class="up">Hours back</span></div>
-          <div class="lifts mono">Lifts: <s>New creatives by Monday</s></div>
-        </article>
-        <article class="mod" data-lever="sales" style="--c:var(--sea)">
-          <div class="mod-n mono"><span>09 / 13</span><b>Pages</b></div>
-          <h3>Turn more of your clicks into orders.</h3>
-          <p>It writes and designs product pages, advertorials and quizzes in your brand, checks the ad matches the page, and ranks the fixes most likely to lift sales.</p>
-          <div class="levers"><span class="up">Sales</span></div>
-          <div class="lifts mono">Lifts: <s>Clicks, but no orders</s></div>
-        </article>
-        <article class="mod" data-lever="sales hours" style="--c:var(--leaf)">
-          <div class="mod-n mono"><span>10 / 13</span><b>Email and SMS</b></div>
-          <h3>Sell again to people who already bought.</h3>
-          <p>It plans your welcome, abandoned cart, post-purchase and win-back flows, writes every message in your voice, and saves them as drafts in Klaviyo for you to switch on.</p>
-          <div class="levers"><span class="up">Sales</span><span class="up">Hours back</span></div>
-          <div class="lifts mono">Lifts: <s>Who's writing the emails?</s></div>
-        </article>
-        <article class="mod" data-lever="sales costs" style="--c:var(--sky)">
-          <div class="mod-n mono"><span>11 / 13</span><b>Search and AI answers</b></div>
-          <h3>Get found on Google and in AI answers, without paying per click.</h3>
-          <p>It tracks how often ChatGPT, Gemini and Claude mention you, fixes what stops search engines reading your site, and drafts the guides and comparison pages buyers look for.</p>
-          <div class="levers"><span class="up">Sales</span><span class="dn">Costs</span></div>
-          <div class="lifts mono">Lifts: <s>SEO. Someday.</s></div>
-        </article>
-        <article class="mod" data-lever="hours" style="--c:var(--petal)">
-          <div class="mod-n mono"><span>12 / 13</span><b>Account history</b></div>
-          <h3>Know everything your ad account has ever tried.</h3>
-          <p>On day one it reads your account's past: spend at each funnel stage, the formats, audiences and messages that worked, and what to do better. All in one PDF.</p>
-          <div class="levers"><span class="up">Hours back</span></div>
-          <div class="lifts mono">Lifts: <s>What have we even tried?</s></div>
-        </article>
-        <article class="mod" data-lever="risk" style="--c:var(--gold)">
-          <div class="mod-n mono"><span>13 / 13</span><b>Your yes</b></div>
-          <h3>Nothing moves without your yes.</h3>
-          <p>Every change shows the money at stake, the evidence and the undo. Hard limits live in code: no budget jump over 20% in two days, no spend past your ceiling.</p>
-          <div class="levers"><span class="ok">Peace of mind</span></div>
-          <div class="lifts mono">Lifts: <s>What if the AI blows the budget?</s></div>
-        </article>
-        <article class="mod fin" data-lever="">
-          <div class="mod-n mono"><span>The weight is off</span><b>13 of 13</b></div>
-          <h3>Put the world down. Keep the business.</h3>
-          <p>The checking, the guessing and the busywork are carried for you. What's left is the work only you can do: the big calls, the next product, and the people you did this for.</p>
-          <a class="btn btn-dark btn-sm" href="#rupee">See what you keep <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        </article>
-          </div>
+        <div class="beat" data-at="0.24">
+          <span class="mono">02 &middot; The noise</span>
+          <h2 class="cap cap-l">Meta, Google and Shopify disagree.</h2>
+          <p class="lede">Each shows one slice. None of them knows your product cost, your returns or your shipping bill.</p>
         </div>
-      </div>
-      <div class="tally" aria-hidden="true"><div data-lever="profit" style="--c:var(--gold)"><i></i><span class="mono">Profit ↑</span></div><div data-lever="sales" style="--c:var(--rose)"><i></i><span class="mono">Sales ↑</span></div><div data-lever="costs" style="--c:var(--sea)"><i></i><span class="mono">Costs ↓</span></div><div data-lever="hours" style="--c:var(--leaf)"><i></i><span class="mono">Hours back ↑</span></div><div data-lever="risk" style="--c:var(--sky)"><i></i><span class="mono">Peace of mind ✓</span></div></div>
-    </div>
-  </section>
-
-  <div class="dawnband" aria-hidden="true"></div>
-  
-  <section class="sec lw" id="rupee">
-    <div class="wrap rupee" data-rupee>
-      <div class="sh" style="margin:0">
-        <span class="label mono rv">Where every rupee goes</span>
-        <h2 class="cap cap-l rv">ROAS tells you what an ad sold. <span class="dim">Not what you kept.</span></h2>
-        <p class="lede rv">Two campaigns with the same ₹10,000 budget. One looks like a winner. Flip the switch to see them the way D2C OS does.</p>
-        <div class="rv"><div class="switch" role="group" aria-label="Choose a view"><i class="pill"></i><button type="button" data-mode="meta" aria-pressed="true">What Meta sees</button><button type="button" data-mode="keep" aria-pressed="false">What you keep</button></div></div>
-        <p class="verdict rv" aria-live="polite" data-meta="Meta's view: Campaign A wins at 4.0x. Most people would move more money into it." data-keep="Your bank's view: Campaign A <b>lost ₹4,000</b>. Campaign B <b>made ₹4,000</b>. D2C OS checks this every morning and lines up the move.">Meta's view: Campaign A wins at 4.0x. Most people would move more money into it.</p>
-        <p class="note rv">A worked example with made-up numbers. D2C OS runs the same sums on your real orders and costs.</p>
-      </div>
-      <div class="camps rv">
-          <div class="camp" data-roas="4" data-profit="-4000">
-            <span class="crown">Winner</span>
-            <h3>Campaign A</h3><div class="sub">Best-seller combo, thin margin</div>
-            <div class="big">4.0x<small>ROAS in Meta</small></div>
-            <div class="bar"><i></i></div>
-            <div class="rows">
-              <div><span>Ad spend</span><b>₹10,000</b></div>
-              <div><span>Sales</span><b>₹40,000</b></div>
-              <div class="cost"><span>Product cost</span><b>−₹22,000</b></div>
-              <div class="cost"><span>Shipping</span><b>−₹6,000</b></div>
-              <div class="cost"><span>Returns</span><b>−₹4,000</b></div>
-              <div class="cost"><span>Payment fees</span><b>−₹2,000</b></div>
-            </div>
-          </div>
-          <div class="camp" data-roas="2.8" data-profit="4000">
-            <span class="crown">Winner</span>
-            <h3>Campaign B</h3><div class="sub">Premium gift set, fat margin</div>
-            <div class="big">2.8x<small>ROAS in Meta</small></div>
-            <div class="bar"><i></i></div>
-            <div class="rows">
-              <div><span>Ad spend</span><b>₹10,000</b></div>
-              <div><span>Sales</span><b>₹28,000</b></div>
-              <div class="cost"><span>Product cost</span><b>−₹10,000</b></div>
-              <div class="cost"><span>Shipping</span><b>−₹1,400</b></div>
-              <div class="cost"><span>Returns</span><b>−₹1,600</b></div>
-              <div class="cost"><span>Payment fees</span><b>−₹1,000</b></div>
-            </div>
-          </div>
-      </div>
-    </div>
-  </section>
-  <section class="sec lw" id="day" style="padding-top:0">
-    <div class="wrap">
-      <div class="sh c"><span class="label mono rv">Your day</span><h2 class="cap cap-l rv">Same business. <span class="dim">A different life.</span></h2></div>
-      <div class="day rv" data-day>
-        <div class="day-side day-before"><h3>Before</h3><ol><li><time>06:40</time><span>Open Ads Manager in bed.</span></li><li><time>09:30</time><span>Export orders. Fix the spreadsheet. Again.</span></li><li><time>12:00</time><span>A best seller sold out. The ads are still running.</span></li><li><time>15:00</time><span>Chase the designer for Monday's ads.</span></li><li><time>18:30</time><span>Start this week's email. Don't send it.</span></li><li><time>23:50</time><span>Back in Ads Manager.</span></li></ol></div>
-        <div class="day-side day-after"><h3>With D2C OS</h3><ol><li><time>07:00</time><span>One screen: what changed, what needs you, the money at stake.</span></li><li><time>07:15</time><span>Say yes to three moves. Done.</span></li><li><time>10:00</time><span>Work on the next product.</span></li><li><time>13:00</time><span>Lunch with the laptop closed.</span></li><li><time>16:00</time><span>Review next week's ads and emails. Approve.</span></li><li><time>19:00</time><span>Home. Phone down.</span></li></ol></div>
-        <div class="handle" aria-hidden="true"><span>&#8249;&#8250;</span></div>
-        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the day before and after" />
-      </div>
-      <p class="note day-cap">An example day. Drag the line to compare.</p>
-    </div>
-  </section>
-  <section class="sec lw" id="screens" style="padding-top:0">
-    <div class="wrap"><div class="sh"><span class="label mono rv">It's a real app</span><h2 class="cap cap-l rv">Here's what you'd open tomorrow morning.</h2><p class="lede rv">Screens from the D2C OS app, running on a demo store with made-up numbers. Scroll sideways.</p></div></div>
-    <div class="screens" tabindex="0" aria-label="App screens"><figure><img src="/d2c/shots/today.webp" alt="Meta overview: Today so far, every live campaign, and the top move for each." width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Meta overview</b>Today so far, every live campaign, and the top move for each.</figcaption></figure><figure><img src="/d2c/shots/profit.webp" alt="Profit: Gross profit after ads by campaign, ad set and ad, against break-even." width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Profit</b>Gross profit after ads by campaign, ad set and ad, against break-even.</figcaption></figure><figure><img src="/d2c/shots/actions.webp" alt="Actions: Proposals ranked by money a month, each with evidence, risk and undo." width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Actions</b>Proposals ranked by money a month, each with evidence, risk and undo.</figcaption></figure><figure><img src="/d2c/shots/plan.webp" alt="Plan next: Who, where, what and how to run next, from your own last 365 days." width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Plan next</b>Who, where, what and how to run next, from your own last 365 days.</figcaption></figure><figure><img src="/d2c/shots/founder.webp" alt="Founder: Profit after every cost, cash flow and unit economics." width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Founder</b>Profit after every cost, cash flow and unit economics.</figcaption></figure><figure><img src="/d2c/shots/founder-stock.webp" alt="Stock and reorder: What to order, how many, by when, and the cash it needs." width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Stock and reorder</b>What to order, how many, by when, and the cash it needs.</figcaption></figure><figure><img src="/d2c/shots/google-keywords.webp" alt="Keywords and negatives: Search terms by intent, and the negatives to add." width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Keywords and negatives</b>Search terms by intent, and the negatives to add.</figcaption></figure><figure><img src="/d2c/shots/ret-flows.webp" alt="Email flows: The core flows for your stage, written and saved as drafts." width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Email flows</b>The core flows for your stage, written and saved as drafts.</figcaption></figure><figure><img src="/d2c/shots/lessons.webp" alt="Lessons: Kill and scale lines and budget steps, from your own history." width="1600" height="1000" loading="lazy" decoding="async" /><figcaption><b>Lessons</b>Kill and scale lines and budget steps, from your own history.</figcaption></figure></div>
-  </section>
-  <section class="sec lw" id="deal">
-    <div class="wrap">
-      <div class="sh c"><span class="label mono rv">The deal</span><h2 class="cap cap-l rv">More value in. <span class="dim">Less waiting and work.</span></h2></div>
-      <div class="val">
-        <div class="rv up"><span class="mono">What you get<b>↑</b></span><h3>More profit from the ads you already pay for</h3><p>Money moves from ads that lose after costs to the ones that pay. Stock, email, creative and search run in the same app.</p><div class="meter"><i></i></div></div>
-        <div class="rv up"><span class="mono">How sure you can be<b>↑</b></span><h3>Your numbers, your rules, your yes</h3><p>Every number comes from your own orders and costs, and you can run it again. Code checks every change before you see it.</p><div class="meter"><i></i></div></div>
-        <div class="rv dn"><span class="mono">How long it takes<b>↓</b></span><h3>The first read-out in week one</h3><p>In week one we find where your money leaks, from your own data. Then the check runs at 7 every morning.</p><div class="meter"><i></i></div></div>
-        <div class="rv dn"><span class="mono">How much work it is<b>↓</b></span><h3>We set it up. You say yes or no.</h3><p>We connect your ads, store and costs with you. Each morning you read one screen and approve the moves you like.</p><div class="meter"><i></i></div></div>
-        <p class="eq rv">Value = (what you get × how sure you can be) ÷ (how long it takes × how much work it is)</p>
-      </div>
-    </div>
-  </section>
-  <section class="sec lw" id="calc" style="padding-top:0">
-    <div class="wrap">
-      <div class="sh"><span class="label mono rv">Your numbers</span><h2 class="cap cap-l rv">What is the leak costing you?</h2><p class="lede rv">A rough guide built on the guesses written under it. In week one we work out the real figure from your data.</p></div>
-      <div class="calc rv" data-calc>
-        <div>
-          <div class="cur" role="group" aria-label="Currency"><button type="button" data-cur="inr" aria-pressed="true">₹ INR</button><button type="button" data-cur="usd" aria-pressed="false">$ USD</button></div>
-          <div class="field"><label for="c-spend">Ad spend a month <output for="c-spend"></output></label><input type="range" id="c-spend" min="100000" max="10000000" step="100000" value="1500000" data-kind="money" /><small>Meta and Google together.</small></div>
-          <div class="field"><label for="c-share">Share of spend on ads that lose money after costs <output for="c-share"></output></label><input type="range" id="c-share" min="5" max="40" step="1" value="15" data-unit="%" /><small>Your guess. Most owners don't know this number yet. That's the point.</small></div>
-          <div class="field"><label for="c-hours">Hours a week on reports and checks <output for="c-hours"></output></label><input type="range" id="c-hours" min="5" max="80" step="1" value="20" data-unit=" h" /><small>Pulling numbers, building sheets, checking ads, writing updates.</small></div>
+        <div class="beat" data-at="0.47">
+          <span class="mono">03 &middot; The lift</span>
+          <h2 class="cap cap-l">Atlas AI takes the weight.</h2>
+          <p class="lede">Every order, ad and product in one place, checked in code. The boulder stays at the top.</p>
         </div>
-        <div class="res">
-          <div><span>Ad money on losing ads, a month</span><b data-out="lost">-</b></div>
-          <div><span>Saved if half of it is stopped or moved</span><b data-out="saved">-</b></div>
-          <div><span>Team hours back, a month</span><b data-out="hours">-</b></div>
-          <div><span>What those hours are worth</span><b data-out="hval">-</b></div>
-          <div class="total"><span>Rough yearly value</span><b data-out="year">-</b></div>
-          <div class="guess">Guesses used: half of the money on losing ads is stopped or moved; 60% of report and check time moves to the agents; an hour of team time is worth ₹1,000 ($12.50). It leaves out the extra sales from better ads, pages and emails.</div>
+        <div class="beat" data-at="0.74">
+          <span class="mono">04 &middot; The calls</span>
+          <h2 class="cap cap-l">You make the big calls.</h2>
+          <p class="lede">We do the groundwork. <b>Nothing goes live without your yes.</b></p>
         </div>
       </div>
     </div>
   </section>
-  <section class="sec lw" id="ways" style="padding-top:0">
-    <div class="wrap">
-      <div class="sh c"><span class="label mono rv">How we work</span><h2 class="cap cap-l rv">Pick how much we do. <span class="dim">The agents do the daily work either way.</span></h2></div>
-      <div class="ways"><div class="rv pick"><span class="tag mono">Most picked</span><h3>Done for you</h3><p>We set up your AI team and run it with you. You read the summary and approve.</p><ul><li>Your ads, store and costs connected</li><li>Your Brand Brain built from your facts</li><li>The 7am check and proposals, every day</li><li>A weekly review of the work with us</li></ul></div><div class="rv"><span class="tag mono">Option 02</span><h3>Done with you</h3><p>We set it up and train your marketer to run it. They get an AI team.</p><ul><li>Full setup on your data</li><li>Training for your marketer</li><li>We stay on call for fixes</li><li>New agents when you need them</li></ul></div><div class="rv"><span class="tag mono">Option 03</span><h3>Do it yourself</h3><p>Get the software pack and run it yourself on your own computer or server.</p><ul><li>The D2C OS software pack</li><li>The setup guide</li><li>Two Claude skills</li></ul></div></div>
-    </div>
-  </section>
-  <section class="sec lw" id="rules" style="padding-top:0">
-    <div class="wrap">
-      <div class="sh c"><span class="label mono rv">The rules it runs by</span><h2 class="cap cap-l rv">You stay in charge. <span class="dim">The rules live in code.</span></h2></div>
-      <div class="rules rv">
-        <div><b>No change without a yes</b><span>Nothing in an ad account is created, changed or paused unless a person approved that exact change.</span></div>
-        <div><b>Dry run first</b><span>Approved changes are only logged until you switch dry runs off.</span></div>
-        <div><b>Hard limits</b><span>No budget rise over 20% in 48 hours. No spend past your ceiling. No scaling while tracking is in doubt.</span></div>
-        <div><b>Drafts only to customers</b><span>Emails, messages, pages and theme changes are drafts. A person sends and publishes them.</span></div>
-        <div><b>Read-only sources</b><span>Every pull from Meta, Google, your store and your courier only reads.</span></div>
-        <div><b>Your machine, your folder</b><span>It runs on a computer or server you control. Each brand's data and keys live in its own folder.</span></div>
-        <div><b>Your own Claude plan</b><span>The AI runs on your Claude Pro or Max plan, never an API key that bills per word.</span></div>
-        <div><b>No personal data</b><span>Names, emails, phones and addresses are refused at the door. Each customer becomes a one-way code.</span></div>
+
+  <!-- Profit: the one number -->
+  <section class="sec" id="profit" data-dim>
+    <header class="sh reveal">
+      <span class="mono">The real number</span>
+      <h2 class="cap cap-l">See what you keep <em>from every $100.</em></h2>
+      <p class="lede">Meta counts sales. Atlas AI counts what is left after product cost, shipping, returns, payment fees, discounts and ads.</p>
+    </header>
+    <div class="money">
+      <div class="panel reveal">
+        <header><div><h3>Where $100 of sales goes</h3><p>Filled in from your own orders, every day.</p></div><span class="ex">Example</span></header>
+        <ul class="wf">
+          <li class="sale" style="--a:0;--w:100;--i:0"><span>Sales</span><span class="tr"><i></i></span><b>$100</b></li>
+          <li style="--a:70;--w:30;--i:1"><span>Product cost</span><span class="tr"><i></i></span><b>&minus;30</b></li>
+          <li style="--a:58;--w:12;--i:2"><span>Shipping</span><span class="tr"><i></i></span><b>&minus;12</b></li>
+          <li style="--a:50;--w:8;--i:3"><span>Returns</span><span class="tr"><i></i></span><b>&minus;8</b></li>
+          <li style="--a:47;--w:3;--i:4"><span>Payment fees</span><span class="tr"><i></i></span><b>&minus;3</b></li>
+          <li style="--a:37;--w:10;--i:5"><span>Discounts</span><span class="tr"><i></i></span><b>&minus;10</b></li>
+          <li style="--a:11;--w:26;--i:6"><span>Ads</span><span class="tr"><i></i></span><b>&minus;26</b></li>
+          <li class="keep" style="--a:0;--w:11;--i:8"><span>Left after ads</span><span class="tr"><i></i></span><b>$11</b></li>
+        </ul>
+        <p class="foot">Before ads, you keep <b>$37 of every $100</b>. So every ad needs a ROAS above <b>2.7</b> just to break even.</p>
+      </div>
+      <div class="panel reveal">
+        <header><div><h3>Every campaign, judged on profit</h3><p>Pause or scale, with the money at stake.</p></div><span class="ex">Example</span></header>
+        <div class="be"><span class="num">2.7</span><span>Your break-even ROAS<small>Measured from your own orders, not a rule of thumb.</small></span></div>
+        <table class="vt">
+          <thead><tr><th>Campaign</th><th class="roas">ROAS</th><th>Profit a week</th><th>Call</th></tr></thead>
+          <tbody>
+            <tr><td>Broad<small>Hero SKU</small></td><td class="n roas">3.6</td><td class="n up">+$2,200</td><td><span class="chip scale">Scale</span></td></tr>
+            <tr><td>Retargeting<small>7 days</small></td><td class="n roas">4.8</td><td class="n up">+$830</td><td><span class="chip">Hold</span></td></tr>
+            <tr><td>Advantage+<small>Catalogue</small></td><td class="n roas">3.0</td><td class="n up">+$490</td><td><span class="chip">Hold</span></td></tr>
+            <tr><td>Interest<small>Gifting</small></td><td class="n roas">2.3</td><td class="n dn">&minus;$1,150</td><td><span class="chip pause">Pause</span></td></tr>
+          </tbody>
+        </table>
+        <p class="foot">A 2.3 ROAS looks fine in Ads Manager. <b>Below your break-even, every order loses money.</b></p>
       </div>
     </div>
   </section>
-  <section class="sec lw" id="faq" style="padding-top:0">
-    <div class="wrap">
-      <div class="sh c"><span class="label mono rv">Straight answers</span><h2 class="cap cap-l rv">Questions people ask first.</h2></div>
-      <div class="faq"><details class="rv"><summary>I already have a dashboard. Why switch?</summary><p>A dashboard shows you numbers and leaves the work to you. D2C OS does the work too. It ranks the changes worth making, shows the money at stake and the risk, and carries out the ones you approve. It drafts the ads, emails and pages, and tells you what to reorder.</p></details><details class="rv"><summary>Can it change my ads on its own?</summary><p>Only if you allow it, and only the exact change you approved. Until then it proposes, with the money at stake, the evidence, the risk and how to undo it. Safety checks in code also block risky moves, like raising a budget while tracking is broken.</p></details><details class="rv"><summary>Do I need to be technical?</summary><p>No. We set it up with you. Open it, read the morning summary, and say yes or no to each change. You can also ask questions in plain words and get answers that show the numbers behind them.</p></details><details class="rv"><summary>Where does my data go?</summary><p>It stays on a computer or server you control, in your brand's own folder. The AI runs through your own Claude plan. We never move one brand's data into another's.</p></details><details class="rv"><summary>Will it replace my team or my agency?</summary><p>It takes the repeat work off their desks: reports, checks, first drafts and research. Your people keep the decisions, the ideas and the relationships. Many founders keep their agency and give it this to work faster.</p></details><details class="rv"><summary>What does it connect to?</summary><p>Meta and Google ads, Shopify or your store's order export, Google Analytics, Klaviyo, WhatsApp, OneSignal and your courier's data. If you use something else, we can usually connect it.</p></details><details class="rv"><summary>Does it work outside India?</summary><p>Yes. It uses your brand's currency and your own costs and taxes. The calculator works in rupees and dollars.</p></details><details class="rv"><summary>What does it cost?</summary><p>It depends on how many areas you want us to set up and run. Book a call and we'll give you a fixed price after the first week's read-out.</p></details></div>
+
+  <!-- What we handle -->
+  <section class="sec" id="handle">
+    <header class="sh reveal">
+      <span class="mono">What we handle</span>
+      <h2 class="cap cap-l">We hold up your brand. <em>You decide where it goes.</em></h2>
+      <p class="lede">Three pillars of groundwork: execution, new ideas and testing. Your team sees clear numbers and makes the calls.</p>
+    </header>
+    <div class="temple">
+      <div class="roof reveal">
+        <svg class="pediment" viewBox="0 0 1200 96" preserveAspectRatio="none" aria-hidden="true"><path d="M4 94 L600 4 L1196 94 Z"/><path d="M60 88 L600 16 L1140 88"/></svg>
+        <div class="frieze"><span class="cap">You decide</span><ul><li>The goal</li><li>The big bets</li><li>Yes or no on every change</li><li>Where the money goes</li></ul></div>
+      </div>
+      <div class="cols">
+        <div class="col reveal">
+          <svg class="capital" viewBox="0 0 400 74" aria-hidden="true"><rect x="6" y="2" width="388" height="11"/><path d="M40 17 H360"/><path d="M40.0 17.0 L33.6 18.2 L27.9 21.0 L23.2 25.2 L19.7 30.3 L17.8 36.0 L17.4 42.0 L18.5 47.7 L21.1 52.9 L24.9 57.1 L29.5 60.2 L34.7 61.9 L40.0 62.2 L45.1 61.1 L49.7 58.8 L53.5 55.5 L56.1 51.3 L57.6 46.7 L57.8 42.0 L56.8 37.5 L54.8 33.5 L51.8 30.2 L48.1 27.9 L44.1 26.7 L40.0 26.6 L36.1 27.5 L32.7 29.3 L29.9 31.9 L28.0 35.1 L27.0 38.5 L26.9 42.0 L27.8 45.3 L29.4 48.1 L31.6 50.4 L34.3 51.9 L37.1 52.7 L40.0 52.7 L42.7 51.9 L44.9 50.5 L46.7 48.7 L47.9 46.5 L48.4 44.2 L48.3 42.0 L47.6 40.0 L46.5 38.3 L45.0 37.0 L43.3 36.2 L41.6 35.9 L40.0 36.1 L38.6 36.7 L37.5 37.6 L36.7 38.7 L36.3 39.9 L36.2 41.0 L36.5 42.0"/><path d="M360.0 17.0 L366.4 18.2 L372.1 21.0 L376.8 25.2 L380.3 30.3 L382.2 36.0 L382.6 42.0 L381.5 47.7 L378.9 52.9 L375.1 57.1 L370.5 60.2 L365.3 61.9 L360.0 62.2 L354.9 61.1 L350.3 58.8 L346.5 55.5 L343.9 51.3 L342.4 46.7 L342.2 42.0 L343.2 37.5 L345.2 33.5 L348.2 30.2 L351.9 27.9 L355.9 26.7 L360.0 26.6 L363.9 27.5 L367.3 29.3 L370.1 31.9 L372.0 35.1 L373.0 38.5 L373.1 42.0 L372.2 45.3 L370.6 48.1 L368.4 50.4 L365.7 51.9 L362.9 52.7 L360.0 52.7 L357.3 51.9 L355.1 50.5 L353.3 48.7 L352.1 46.5 L351.6 44.2 L351.7 42.0 L352.4 40.0 L353.5 38.3 L355.0 37.0 L356.7 36.2 L358.4 35.9 L360.0 36.1 L361.4 36.7 L362.5 37.6 L363.3 38.7 L363.7 39.9 L363.8 41.0 L363.5 42.0"/><path d="M66 18 Q200 52 334 18"/><path d="M92 25 q8 10 16 0 M136 30 q8 10 16 0 M184 33 q8 10 16 0 M232 30 q8 10 16 0 M276 25 q8 10 16 0"/><path d="M40 66 H360 M40 72 H360"/></svg>
+          <div class="shaft">
+            <span class="k mono">Pillar I</span>
+            <h3 class="cap">Grow</h3>
+            <p class="cg">More buyers, on profit</p>
+            <ul>
+              <li><h4>Ads</h4><p>Every Meta campaign judged on profit, with pause or scale calls each week. Google, read and checked.</p></li>
+              <li><h4>Creatives</h4><p>Your next ads, briefed from the angles and hooks that sold.</p></li>
+              <li><h4>Landing pages</h4><p>Pages that match the ad, plus a checkout audit.</p></li>
+              <li><h4>SEO and AI search</h4><p>Found on Google, and named by ChatGPT, Gemini and Claude.</p></li>
+            </ul>
+          </div>
+          <svg class="base" viewBox="0 0 400 44" aria-hidden="true"><path d="M40 2 H360"/><rect x="28" y="6" width="344" height="13" rx="6.5"/><rect x="18" y="22" width="364" height="9" rx="4.5"/><rect x="6" y="34" width="388" height="9"/></svg>
+        </div>
+        <div class="col reveal">
+          <svg class="capital" viewBox="0 0 400 74" aria-hidden="true"><rect x="6" y="2" width="388" height="11"/><path d="M40 17 H360"/><path d="M40.0 17.0 L33.6 18.2 L27.9 21.0 L23.2 25.2 L19.7 30.3 L17.8 36.0 L17.4 42.0 L18.5 47.7 L21.1 52.9 L24.9 57.1 L29.5 60.2 L34.7 61.9 L40.0 62.2 L45.1 61.1 L49.7 58.8 L53.5 55.5 L56.1 51.3 L57.6 46.7 L57.8 42.0 L56.8 37.5 L54.8 33.5 L51.8 30.2 L48.1 27.9 L44.1 26.7 L40.0 26.6 L36.1 27.5 L32.7 29.3 L29.9 31.9 L28.0 35.1 L27.0 38.5 L26.9 42.0 L27.8 45.3 L29.4 48.1 L31.6 50.4 L34.3 51.9 L37.1 52.7 L40.0 52.7 L42.7 51.9 L44.9 50.5 L46.7 48.7 L47.9 46.5 L48.4 44.2 L48.3 42.0 L47.6 40.0 L46.5 38.3 L45.0 37.0 L43.3 36.2 L41.6 35.9 L40.0 36.1 L38.6 36.7 L37.5 37.6 L36.7 38.7 L36.3 39.9 L36.2 41.0 L36.5 42.0"/><path d="M360.0 17.0 L366.4 18.2 L372.1 21.0 L376.8 25.2 L380.3 30.3 L382.2 36.0 L382.6 42.0 L381.5 47.7 L378.9 52.9 L375.1 57.1 L370.5 60.2 L365.3 61.9 L360.0 62.2 L354.9 61.1 L350.3 58.8 L346.5 55.5 L343.9 51.3 L342.4 46.7 L342.2 42.0 L343.2 37.5 L345.2 33.5 L348.2 30.2 L351.9 27.9 L355.9 26.7 L360.0 26.6 L363.9 27.5 L367.3 29.3 L370.1 31.9 L372.0 35.1 L373.0 38.5 L373.1 42.0 L372.2 45.3 L370.6 48.1 L368.4 50.4 L365.7 51.9 L362.9 52.7 L360.0 52.7 L357.3 51.9 L355.1 50.5 L353.3 48.7 L352.1 46.5 L351.6 44.2 L351.7 42.0 L352.4 40.0 L353.5 38.3 L355.0 37.0 L356.7 36.2 L358.4 35.9 L360.0 36.1 L361.4 36.7 L362.5 37.6 L363.3 38.7 L363.7 39.9 L363.8 41.0 L363.5 42.0"/><path d="M66 18 Q200 52 334 18"/><path d="M92 25 q8 10 16 0 M136 30 q8 10 16 0 M184 33 q8 10 16 0 M232 30 q8 10 16 0 M276 25 q8 10 16 0"/><path d="M40 66 H360 M40 72 H360"/></svg>
+          <div class="shaft">
+            <span class="k mono">Pillar II</span>
+            <h3 class="cap">Keep</h3>
+            <p class="cg">Repeat orders, stock and cash</p>
+            <ul>
+              <li><h4>Email, SMS and WhatsApp</h4><p>The ten flows that earn repeat orders, timed from your real reorder gaps.</p></li>
+              <li><h4>Profit and cash</h4><p>P&amp;L, cash flow and sales tax, from your own orders.</p></li>
+              <li><h4>Stock</h4><p>An order-by date for every product. Ads on sold-out products, flagged.</p></li>
+              <li><h4>Returns and shipping</h4><p>Which products, carriers and campaigns bring returns.</p></li>
+            </ul>
+          </div>
+          <svg class="base" viewBox="0 0 400 44" aria-hidden="true"><path d="M40 2 H360"/><rect x="28" y="6" width="344" height="13" rx="6.5"/><rect x="18" y="22" width="364" height="9" rx="4.5"/><rect x="6" y="34" width="388" height="9"/></svg>
+        </div>
+        <div class="col reveal">
+          <svg class="capital" viewBox="0 0 400 74" aria-hidden="true"><rect x="6" y="2" width="388" height="11"/><path d="M40 17 H360"/><path d="M40.0 17.0 L33.6 18.2 L27.9 21.0 L23.2 25.2 L19.7 30.3 L17.8 36.0 L17.4 42.0 L18.5 47.7 L21.1 52.9 L24.9 57.1 L29.5 60.2 L34.7 61.9 L40.0 62.2 L45.1 61.1 L49.7 58.8 L53.5 55.5 L56.1 51.3 L57.6 46.7 L57.8 42.0 L56.8 37.5 L54.8 33.5 L51.8 30.2 L48.1 27.9 L44.1 26.7 L40.0 26.6 L36.1 27.5 L32.7 29.3 L29.9 31.9 L28.0 35.1 L27.0 38.5 L26.9 42.0 L27.8 45.3 L29.4 48.1 L31.6 50.4 L34.3 51.9 L37.1 52.7 L40.0 52.7 L42.7 51.9 L44.9 50.5 L46.7 48.7 L47.9 46.5 L48.4 44.2 L48.3 42.0 L47.6 40.0 L46.5 38.3 L45.0 37.0 L43.3 36.2 L41.6 35.9 L40.0 36.1 L38.6 36.7 L37.5 37.6 L36.7 38.7 L36.3 39.9 L36.2 41.0 L36.5 42.0"/><path d="M360.0 17.0 L366.4 18.2 L372.1 21.0 L376.8 25.2 L380.3 30.3 L382.2 36.0 L382.6 42.0 L381.5 47.7 L378.9 52.9 L375.1 57.1 L370.5 60.2 L365.3 61.9 L360.0 62.2 L354.9 61.1 L350.3 58.8 L346.5 55.5 L343.9 51.3 L342.4 46.7 L342.2 42.0 L343.2 37.5 L345.2 33.5 L348.2 30.2 L351.9 27.9 L355.9 26.7 L360.0 26.6 L363.9 27.5 L367.3 29.3 L370.1 31.9 L372.0 35.1 L373.0 38.5 L373.1 42.0 L372.2 45.3 L370.6 48.1 L368.4 50.4 L365.7 51.9 L362.9 52.7 L360.0 52.7 L357.3 51.9 L355.1 50.5 L353.3 48.7 L352.1 46.5 L351.6 44.2 L351.7 42.0 L352.4 40.0 L353.5 38.3 L355.0 37.0 L356.7 36.2 L358.4 35.9 L360.0 36.1 L361.4 36.7 L362.5 37.6 L363.3 38.7 L363.7 39.9 L363.8 41.0 L363.5 42.0"/><path d="M66 18 Q200 52 334 18"/><path d="M92 25 q8 10 16 0 M136 30 q8 10 16 0 M184 33 q8 10 16 0 M232 30 q8 10 16 0 M276 25 q8 10 16 0"/><path d="M40 66 H360 M40 72 H360"/></svg>
+          <div class="shaft">
+            <span class="k mono">Pillar III</span>
+            <h3 class="cap">Check</h3>
+            <p class="cg">Every word true, every idea tested</p>
+            <ul>
+              <li><h4>Brand Brain</h4><p>Every price, offer and claim checked before you see it.</p></li>
+              <li><h4>Tests</h4><p>New ideas, one change at a time, read again 7 days later.</p></li>
+              <li><h4>Your yes</h4><p>Nothing goes live without it.</p></li>
+            </ul>
+          </div>
+          <svg class="base" viewBox="0 0 400 44" aria-hidden="true"><path d="M40 2 H360"/><rect x="28" y="6" width="344" height="13" rx="6.5"/><rect x="18" y="22" width="364" height="9" rx="4.5"/><rect x="6" y="34" width="388" height="9"/></svg>
+        </div>
+      </div>
+      <div class="stylobate" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
   </section>
 
-  <section class="free" id="free">
-    <div class="free-art"><img src="/d2c/atlas-img/meadow.webp" alt="Atlas, free of the world, stands in a meadow of flowers by a lake" width="1600" height="1067" loading="lazy" decoding="async" /></div>
-    <div class="wrap"><div class="free-in">
-      <span class="label mono rv">The other side</span>
-      <h2 class="cap cap-xl split"><span class="ln"><span>Put the world down.</span></span><span class="ln"><span>Keep the business.</span></span></h2>
-      <p class="lede rv">You built this to give your family a better life. Let D2C OS carry the daily weight, so you can get back to the big calls, and to the people you did it for.</p>
-      <div class="ctas rv"><a class="btn btn-gold" href="mailto:hello@useaiblocks.com?subject=Show%20me%20where%20my%20money%20goes">Book my 30-minute call <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-ghost" href="/d2c/agencies">Run an agency? See that page</a></div>
-      <div class="promise rv"><span>A 30-minute call on your real numbers</span><span>Fixed price after week one</span><span>Nothing changes without your yes</span></div>
-    </div></div>
+  <!-- How we start -->
+  <section class="sec" id="start">
+    <header class="sh reveal">
+      <span class="mono">How we start</span>
+      <h2 class="cap cap-l">From one call <em>to a clear morning.</em></h2>
+      <p class="lede">We set it up and run it with you. You don't learn a new tool.</p>
+    </header>
+    <ol class="steps">
+      <li class="step reveal">
+        <div class="viz viz-call" aria-hidden="true"><div class="clock"></div><span>30</span><small>minutes</small></div>
+        <span class="n mono">Step 1</span>
+        <h3>We map your brand</h3>
+        <p>A call on your numbers, your team and where the money leaks.</p>
+      </li>
+      <li class="step reveal">
+        <div class="viz viz-connect" aria-hidden="true"><span>Shopify</span><span>Meta</span><span>Google</span><span>Shipping</span><span>Costs</span><b class="node">ATLAS</b></div>
+        <span class="n mono">Step 2</span>
+        <h3>We connect, read-only</h3>
+        <p>Your store, ad accounts, shipping data and cost sheet. We build your Brand Brain with you.</p>
+      </li>
+      <li class="step reveal">
+        <div class="viz viz-pdf" aria-hidden="true"><div class="doc"><b>Five things to know on day one</b><i></i><i></i><i class="r"></i><i></i></div></div>
+        <span class="n mono">Step 3</span>
+        <h3>Day one: your account's history</h3>
+        <p>Everything your ad account has done, what lost money and the single biggest fix.</p>
+      </li>
+      <li class="step reveal">
+        <div class="viz viz-ok" aria-hidden="true"><div class="card"><span>Pause Interest &middot; Gifting</span><small><i></i>Saves $1,150 a week (example)</small><div class="yn"><b>Yes</b><s>No</s></div></div></div>
+        <span class="n mono">Step 4</span>
+        <h3>Then, every morning</h3>
+        <p>Profit, checks and proposals by 7. You approve in one tap.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Your morning -->
+  <section class="sec" id="day">
+    <header class="sh reveal">
+      <span class="mono">Your morning</span>
+      <h2 class="cap cap-l">A quiet morning, <em>unless you're needed.</em></h2>
+      <p class="lede">What Atlas AI runs once it's set up. The times are yours to change.</p>
+    </header>
+    <ol class="tl reveal">
+      <li><time>07:00</time><div><b>Sync and checks</b><span>New orders, spend, stock and shipping data, pulled and checked against each other.</span></div></li>
+      <li><time>07:05</time><div><b>Profit on every ad</b><span>Pause or scale calls, ranked by money at stake. Sold-out products that still have ads running, flagged.</span></div></li>
+      <li class="you"><time>08:00</time><div><b>One message, only if needed</b><span>On WhatsApp, Slack or email. Approve or reject each change in one tap.</span></div></li>
+      <li><time>Monday</time><div><b>This week, in short</b><span>The few moves that matter, ranked by profit at stake. About 15 minutes to read.</span></div></li>
+    </ol>
+  </section>
+
+  <!-- Real screens -->
+  <section class="sec" id="screens">
+    <header class="sh reveal">
+      <span class="mono">Real screens</span>
+      <h2 class="cap cap-l">Open one screen. <em>Know what to do.</em></h2>
+      <p class="note">Real screens from the app, on a demo store with made-up numbers.</p>
+    </header>
+    <div class="bento">
+      <article class="tile w7 reveal">
+        <h3>Your brand, line by line</h3>
+        <p>Sales, profit after ads, cash and costs, from your own orders.</p>
+        <div class="shot frame"><img src="/d2c/shots/founder-zoom.webp" alt="Founder screen: business ledger with net revenue, gross profit, profit after ads and cash" width="1400" height="700" loading="lazy" decoding="async" /></div>
+      </article>
+      <article class="tile w5 reveal">
+        <h3>Approve the day's work in one tap</h3>
+        <p>Each change shows the money at stake and how to undo it.</p>
+        <div class="shot frame"><img src="/d2c/shots/actions-zoom.webp" alt="Actions screen: a list of proposed changes with checks passed and money at stake" width="1400" height="686" loading="lazy" decoding="async" /></div>
+      </article>
+      <article class="tile reveal">
+        <h3>What every ad really earns</h3>
+        <p>Profit after product, shipping and returns.</p>
+        <div class="shot frame"><img src="/d2c/shots/profit-zoom.webp" alt="Profit screen: profit and loss by campaign, and the spread of return on ad spend" width="1400" height="715" loading="lazy" decoding="async" /></div>
+      </article>
+      <article class="tile reveal">
+        <h3>Reorder before you run out</h3>
+        <p>What to order, how many, by when.</p>
+        <div class="shot frame"><img src="/d2c/shots/stock-zoom.webp" alt="Stock and reorder screen: items to order now with days of cover and order-by dates" width="1400" height="659" loading="lazy" decoding="async" /></div>
+      </article>
+      <article class="tile reveal">
+        <h3>Flows that bring buyers back</h3>
+        <p>The core flows, written in your voice.</p>
+        <div class="shot frame"><img src="/d2c/shots/flows-zoom.webp" alt="Email and SMS flows: build order on the left and the welcome series timeline on the right" width="1400" height="783" loading="lazy" decoding="async" /></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Rules -->
+  <section class="sec" id="rules">
+    <header class="sh reveal">
+      <span class="mono">Your rules</span>
+      <h2 class="cap cap-l">Your brand. <em>Your yes.</em></h2>
+      <p class="lede">Six rules written in code. The AI can't override them.</p>
+    </header>
+    <ol class="laws">
+      <li class="reveal"><span class="num">I</span><b>Read-only to start</b><span>It reads your store and ad accounts. It can't change them on its own.</span></li>
+      <li class="reveal"><span class="num">II</span><b>Nothing changes without your yes</b><span>Every change shows the money at stake and how to undo it.</span></li>
+      <li class="reveal"><span class="num">III</span><b>No budget jumps</b><span>Never more than 20% in 48 hours, and never past your daily cap.</span></li>
+      <li class="reveal"><span class="num">IV</span><b>No scaling on broken tracking</b><span>If your pixel or Conversions API is off, budget rises wait.</span></li>
+      <li class="reveal"><span class="num">V</span><b>Never messages your customers</b><span>Emails, texts and pages stay drafts until you send them.</span></li>
+      <li class="reveal"><span class="num">VI</span><b>Your data stays yours</b><span>In your brand's own folder, on your computer or your server.</span></li>
+    </ol>
+  </section>
+
+  <!-- Questions -->
+  <section class="sec faq" id="questions">
+    <header class="sh reveal">
+      <span class="mono">Questions</span>
+      <h2 class="cap cap-l">What founders ask <em>before the call.</em></h2>
+    </header>
+    <div class="qa reveal">
+      <details><summary>Does it replace my team or my agency?</summary><p>No. It makes them sharper. Atlas AI does the groundwork, the drafts and the tests. Your team and your agency get clear numbers and make the calls. If an agency runs your ads, they can use <a href="/d2c/agencies">Atlas AI for agencies</a> with you.</p></details>
+      <details><summary>Will it change my ads on its own?</summary><p>No. It starts read-only. Every change is a proposal with the money at stake and how to undo it, and nothing happens until you say yes.</p></details>
+      <details><summary>Do I have to change my tools?</summary><p>No. It reads Shopify, Meta, Google, your shipping data and your cost sheet. Emails and WhatsApp messages land in your own tools as drafts.</p></details>
+      <details><summary>Which currency does it use?</summary><p>Yours. The examples on this page are in dollars. Rupees and other currencies work too.</p></details>
+      <details><summary>Where does my data live?</summary><p>In your brand's own folder, on your computer or your server. Your keys stay with you, and it runs on your own Claude plan.</p></details>
+      <details><summary>How soon will I see something?</summary><p>After the first sync you get your ad account's full history and the profit on every ad. The daily checks start from there.</p></details>
+      <details><summary>What does it cost?</summary><p>We'll price it on the call, once we know your brand's size and what you need.</p></details>
+    </div>
+  </section>
+
+  <!-- Arcadia -->
+  <section class="arcadia" id="arcadia">
+    <div class="pin">
+      <div class="free">
+        <span class="mono">Your next step</span>
+        <h2 class="cap">Build the brand <em>you set out to build.</em></h2>
+        <p class="lede">More profit from every rupee you spend, and your days back for the work only you can do. On a 30-minute call, we'll look at your numbers and show you what Atlas AI would show you each morning.</p>
+        <div class="ctas">
+          <a class="btn btn-m" href="mailto:hello@useaiblocks.com?subject=Atlas%20AI%20call%20(D2C%20founder)">Book a call <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="veil"></div>
+    </div>
   </section>
 </main>
-<footer class="ft"><div class="wrap ft-in"><a href="/" class="brand"><img src="/favicon.svg" alt="" width="22" height="22" />AI Blocks</a><nav aria-label="Footer"><a href="/d2c/founders">For founders</a><a href="/d2c/agencies">For agencies</a><a href="/d2c/atlas">Atlas</a><a href="/about">About</a><a href="/support">Help and contact</a></nav></div></footer>
+
+<footer class="ft">
+  <div class="ft-in">
+    <div><a href="/d2c/founders" class="brand">ATLAS AI <span>by AI Blocks</span></a><small>AI Blocks is an AI-native services firm for D2C e-commerce. Example numbers on this page are made up. The statue and meadow images were made with AI for this page.</small></div>
+    <nav aria-label="Footer"><a href="/d2c/agencies">For agencies</a><a href="/about">About</a><a href="/support">Help and contact</a></nav>
+  </div>
+</footer>
 </body>
 </html>

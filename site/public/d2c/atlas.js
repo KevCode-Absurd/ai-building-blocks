@@ -1,4 +1,4 @@
-// Atlas page. One WebGL canvas draws the whole story behind the text:
+// Atlas AI pages (/d2c/founders and /d2c/agencies). One WebGL canvas draws the whole story behind the text:
 //  - the burdened statue, ordered-dithered to black and marble;
 //  - the globe lifting off his shoulders, gaining a gold grid (Atlas AI holding the world);
 //  - the statue dissolving, cell by cell, into the freed statue;
@@ -9,23 +9,12 @@
   doc.classList.remove("no-js");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const SNAP = new URLSearchParams(location.search).has("snap"); // test switch: no easing, for screenshots
+  if (SNAP) doc.classList.add("snap");
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const mix = (a, b, t) => a + (b - a) * t;
-
-  // ---------- Brand or agency ----------
-  const body = document.body;
-  const setWho = (w) => {
-    body.dataset.who = w;
-    $$(".who button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === w)));
-    $$("[data-deep]").forEach((a) => (a.href = w === "a" ? "/d2c/agencies" : "/d2c/founders"));
-    try { localStorage.setItem("aib-who", w); } catch {}
-  };
-  $$(".who button").forEach((b) => b.addEventListener("click", () => setWho(b.dataset.set)));
-  let saved = null; try { saved = localStorage.getItem("aib-who"); } catch {}
-  setWho(new URLSearchParams(location.search).get("for") === "agency" ? "a" : saved === "a" ? "a" : "f");
 
   // ---------- Header ----------
   const hd = $(".hd");
@@ -43,9 +32,9 @@
   setTheme(light ? "light" : "dark", false);
   if (themeBtn) themeBtn.addEventListener("click", () => setTheme(light ? "dark" : "light", true));
 
-  // ---------- Source ring ----------
-  const SOURCES = ["Meta Ads", "Google Ads", "Shopify", "GA4", "Courier", "Payments", "Email + SMS", "Stock", "Product costs", "Sale calendar"];
+  // ---------- Source ring (each page lists its own sources on .ring) ----------
   const ring = $(".ring"), orbit = $(".ring .orbit");
+  const SOURCES = (ring.dataset.sources || "Meta Ads,Google Ads,Shopify,GA4,Shiprocket,Klaviyo,WhatsApp,Stock,Product costs,Sale calendar").split(",");
   orbit.innerHTML = SOURCES.map((s) => `<span><i>${s}</i></span>`).join("");
   const ringSpans = $$("span", orbit);
 
@@ -58,8 +47,8 @@
     });
     f.addEventListener("pointerleave", () => { f.style.setProperty("--ry", "0deg"); f.style.setProperty("--rx", "0deg"); });
   });
-  // Cards rise in, a little staggered within each row
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  // Cards rise in, a little staggered within each row; charts inside them start when they arrive
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
   $$(".reveal").forEach((el) => {
     const sibs = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
     el.style.transitionDelay = (Math.min(sibs.indexOf(el), 5) * 70) + "ms";
@@ -224,7 +213,7 @@ void main(){
   document.addEventListener("pointerleave", () => (mouse.ts = 0));
 
   // ---------- Scroll state ----------
-  const weight = $("#weight"), lux = $("#how"), imp = $("#imperium"), arc = $("#arcadia");
+  const weight = $("#weight"), lux = $("[data-dim]"), arc = $("#arcadia");
   const beats = $$(".beat"), frags = $$(".frag"), free = $(".free"), veil = $(".veil");
   const fragSeed = frags.map((f, i) => ({ el: f, d: (i * 0.037) % 0.16, rx: parseFloat(f.style.left) / 100, ry: parseFloat(f.style.top) / 100, ph: i * 1.7 }));
   const progress = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - H)); };

@@ -484,7 +484,7 @@ const roleUrls = roles.length ? ["/roles", ...Array.from({length:Math.ceil(roles
 // The format pages (/skills, /prompts, /workflows, /agents) and /which-one are built by scripts/lib/format-pages.mjs.
 const urls = ["/", "/teams", "/compose", "/how-it-works", "/minds", ...FORMAT_PAGE_URLS, ...roleUrls, "/from-a-source", "/community", "/tools", ...[...BROWSER_TOOLS, ...TOOLS].map((t) => `/tools/${t.slug}`), "/apps", "/api-and-mcp", "/me-md", "/train-your-own-ai-agent", ...INFO_PAGES.map(page => page.path), ...blocks.filter((b) => b.headline).map((b) => `/${kindPath(b)}/${b.slug}`)];
 urls.push("/get-it-done", "/get-it-done/example", "/get-it-done/status"); // the outcome orchestrator's owner pages (src/outcomes-site)
-urls.push("/d2c", "/d2c/founders", "/d2c/agencies", "/d2c/atlas"); // the D2C OS sales pages (public/d2c.html, public/d2c/*.html)
+urls.push("/d2c/founders", "/d2c/agencies"); // the D2C sales pages (public/d2c/founders.html, public/d2c/agencies.html)
 // One sitemap per kind of page, under a sitemap index, so Search Console shows how each kind is indexed.
 // sitemap-jobs.xml (the job hubs) is written by scripts/prerender.mjs, with the same dates as jobHubDates below.
 // lastmod is only a date we can vouch for: an item page's is the day its own files (item.yaml, page.yaml, SKILL.md) last
@@ -610,7 +610,7 @@ fs.writeFileSync("public/llms-full.txt", [...intro, "## Every job", "", ...[...t
 const redirects = Object.entries(renamed).map(([from, to]) => [from, bySlug[to]]).filter(([, b]) => b?.headline).map(([from, b]) => `/${kindPath(b)}/${from} /${kindPath(b)}/${b.slug} 301`);
 // Rewrite to canonical asset URLs: .html targets trigger Workers' HTML redirects
 // and would erase /space, /people or the shared token from the address bar.
-const appRoutes = ["/traction /tools/growth-channel-planner 301", "/apps/starter-pack /apps 301", "/s/* /shared-space-shell 200"];
+const appRoutes = ["/d2c /d2c/founders 301", "/d2c/atlas /d2c/founders 301", "/traction /tools/growth-channel-planner 301", "/apps/starter-pack /apps 301", "/s/* /shared-space-shell 200"];
 fs.writeFileSync("public/_redirects", `# Old block names, moved to shorter ones (catalogue-items/renamed.json). Made by scripts/build-index.mjs.\n${redirects.join("\n")}\n\n# App pages with no page file of their own.\n${appRoutes.join("\n")}\n`);
 if (redirects.length + appRoutes.length > 2000) problems.push(`_redirects has ${redirects.length + appRoutes.length} rules; Cloudflare Pages allows 2,000`);
 console.log(`sitemap: ${urls.length} pages`);

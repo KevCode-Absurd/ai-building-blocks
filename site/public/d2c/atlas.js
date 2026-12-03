@@ -90,7 +90,9 @@ vec3 statue(vec2 p, float cellH){
     a = mix(a, vec3(.015), inOld * smoothstep(0., .06, uLift));
     vec3 b = texture2D(uB, uv).rgb;
     float pick = step(cellH * .72 + uv.y * .28 + .0005, uFree) * uHasB;   // the freed statue arrives top-down, cell by cell
-    col = mix(a, b, pick) * mix(1., .16, uDim);
+    // the painted scene melts into the black page at every edge
+    float fade = 1. - smoothstep(.6, 1., length((uv - vec2(.5, .53)) * vec2(1.85, 1.75)));
+    col = mix(a, b, pick) * fade * mix(1., .16, uDim);
   }
   // the globe, wherever it is now
   vec2 q = (p - uG.xy) / uG.z;
@@ -139,7 +141,7 @@ void main(){
   }
 
   float l = dot(col, vec3(.299, .587, .114));
-  l = smoothstep(.04, .82, l);
+  l = smoothstep(.13, .84, l);   // storm greys drop to black, so the marble reads first
   vec3 mono = mix(INK, MARBLE, step(t + .02, l));
   float n = mix(2., 6., uColor);
   vec3 qc = clamp(floor(col * n + t) / n, 0., 1.);

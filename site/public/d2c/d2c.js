@@ -7,7 +7,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  // Theme toggle (theme.js already set the starting theme before paint)
+  // Theme toggle (the inline head script set the starting theme before paint)
   $$(".tgl").forEach((b) => b.addEventListener("click", () => {
     const t = doc.getAttribute("data-theme") === "dark" ? "light" : "dark";
     doc.setAttribute("data-theme", t);
@@ -242,6 +242,156 @@
       cur = b.dataset.cur; $$(".cur button", calc).forEach((x) => x.setAttribute("aria-pressed", String(x === b))); paint();
     }));
     paint();
+  });
+
+  // ---------- Motion layer (Dec 2026) ----------
+  const fine = matchMedia("(pointer: fine)").matches;
+
+  // Scroll progress along the header
+  if (hd) {
+    const sp = document.createElement("div"); sp.className = "sprog"; sp.setAttribute("aria-hidden", "true"); sp.innerHTML = "<i></i>"; hd.append(sp);
+    jobs.push(() => { const max = document.documentElement.scrollHeight - innerHeight; sp.style.setProperty("--sp", max > 0 ? (scrollY / max).toFixed(4) : 0); });
+  }
+
+  // Headline rotator: cycles what tomorrow's 7am check looks for
+  $$("[data-rotate]").forEach((box) => {
+    const items = $$("b", box);
+    if (items.length < 2) return;
+    let n = 0;
+    const fit = () => { box.style.width = items[n].scrollWidth + "px"; };
+    items[0].classList.add("on"); fit();
+    addEventListener("resize", fit);
+    setInterval(() => {
+      if (document.hidden) return;
+      const prev = items[n]; n = (n + 1) % items.length;
+      prev.classList.toggle("on", false); prev.classList.toggle("out", true);
+      items[n].classList.toggle("out", false); items[n].classList.toggle("on", true); fit();
+      setTimeout(() => prev.classList.toggle("out", false), 800);
+    }, 2600);
+  });
+
+  // Hero: the main screen cycles through a few screens, and the whole stage leans toward the pointer
+  if (stage) {
+    const main = stage.querySelector(".main");
+    const list = (main && main.dataset.cycle || "").split(",").filter(Boolean);
+    const dots = document.querySelector(".cyc-dots");
+    if (main && list.length > 1) {
+      const first = main.querySelector("img");
+      const alts = (main.dataset.alts || "").split("|");
+      const imgs = [first, ...list.slice(1).map((s, k) => { const im = new Image(1600, 1000); im.src = `/d2c/shots/${s}.webp`; im.alt = alts[k] || ""; im.decoding = "async"; im.loading = "lazy"; main.append(im); return im; })];
+      main.classList.add("cyc"); first.classList.add("on");
+      const DUR = 4200; let n = 0;
+      if (dots) { dots.style.setProperty("--cyc", DUR + "ms"); dots.innerHTML = imgs.map(() => "<i></i>").join(""); }
+      const mark = () => {
+        imgs.forEach((im, k) => im.classList.toggle("on", k === n));
+        if (dots) [...dots.children].forEach((d, k) => { d.classList.toggle("on", false); if (k === n) { void d.offsetWidth; d.classList.toggle("on", true); } });
+      };
+      mark();
+      if (!reduce) setInterval(() => { if (document.hidden) return; const r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; n = (n + 1) % imgs.length; mark(); }, DUR);
+    }
+    if (main && fine && !reduce) {
+      const g = document.createElement("i"); g.className = "glare"; main.append(g);
+      let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+      const step = () => { x += (tx - x) * .08; y += (ty - y) * .08; stage.style.setProperty("--mx", x.toFixed(4)); stage.style.setProperty("--my", y.toFixed(4)); raf = Math.abs(tx - x) + Math.abs(ty - y) > .001 ? requestAnimationFrame(step) : 0; };
+      const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+      addEventListener("pointermove", (e) => { const r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; tx = clamp((e.clientX / innerWidth - .5) * 2, -1, 1); ty = clamp((e.clientY / innerHeight - .5) * 2, -1, 1); go(); }, { passive: true });
+      document.addEventListener("pointerleave", () => { tx = 0; ty = 0; go(); });
+    }
+  }
+
+  // Sources run past as a marquee
+  if (!reduce) $$(".feeds").forEach((f) => {
+    const names = $$(":scope > b", f);
+    if (names.length < 3) return;
+    const track = document.createElement("div"); track.className = "mq-track";
+    [...names, ...names.map((b) => { const c = b.cloneNode(true); c.setAttribute("aria-hidden", "true"); return c; })].forEach((b) => track.append(b));
+    f.append(track); f.classList.add("mq");
+  });
+
+  // Magnetic main buttons and a soft glow that follows the cursor on cards
+  if (fine && !reduce) {
+    $$(".btn-w").forEach((b) => {
+      b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${((e.clientX - r.left) / r.width - .5) * 10}px, ${((e.clientY - r.top) / r.height - .5) * 8}px)`; });
+      b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+    });
+    $$(".val > div, .ways > div, .scope > div, .pick a, .tr-tile").forEach((c) => {
+      c.classList.add("glow");
+      c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--gx", e.clientX - r.left + "px"); c.style.setProperty("--gy", e.clientY - r.top + "px"); });
+    });
+  }
+
+  // Floating call button: shows once the hero has gone, hides at the closing call to action
+  const heroCta = document.querySelector(".hero .btn-w");
+  const endSec = document.querySelector(".end");
+  if (heroCta && endSec) {
+    const f = document.createElement("a"); f.className = "fcta"; f.href = heroCta.href; f.innerHTML = `<i></i>${heroCta.dataset.short || "Book a call"}`;
+    f.setAttribute("tabindex", "-1"); f.setAttribute("aria-hidden", "true"); document.body.append(f);
+    const hero = document.querySelector(".hero");
+    jobs.push(() => { const past = hero.getBoundingClientRect().bottom < 0; const atEnd = endSec.getBoundingClientRect().top < innerHeight; f.classList.toggle("show", past && !atEnd); });
+  }
+
+  // Value cards reveal one after another
+  $$(".val > div").forEach((c, k) => { c.style.transitionDelay = k * .08 + "s"; seen.observe(c); });
+
+  // Profit X-ray: scroll walks one ad through the 7am check
+  $$("[data-xray]").forEach((sec) => {
+    const card = sec.querySelector(".xr-card");
+    const says = $$(".xr-say li", sec);
+    const costs = $$(".xr-cost", sec);
+    const left = sec.querySelector("[data-left]");
+    const bars = sec.querySelector(".xr-bars");
+    const meter = sec.querySelector(".xr-meter");
+    const sale = Number(card.dataset.sale), steps = card.dataset.steps.split(",").map(Number);
+    const LAST = 7;
+    let cur = -1;
+    const put = (s) => {
+      if (s === cur) return; cur = s;
+      const keep = steps[Math.min(s, steps.length - 1)];
+      costs.forEach((c, k) => c.classList.toggle("on", s >= k + 1));
+      if (left) left.textContent = left.dataset.cur + keep.toLocaleString("en-IN");
+      if (bars) bars.style.setProperty("--keep", (keep / sale) * 100 + "%");
+      card.classList.toggle("loss", s >= 5); card.classList.toggle("prop", s >= 6); card.classList.toggle("done", s >= 7);
+      let last = 0; says.forEach((l, k) => { if (Number(l.dataset.s) <= s) last = k; });
+      says.forEach((l, k) => { l.classList.toggle("on", Number(l.dataset.s) <= s); l.classList.toggle("cur", k === last); });
+    };
+    if (reduce) { put(LAST); return; }
+    put(0);
+    jobs.push(() => {
+      const r = sec.getBoundingClientRect();
+      const p = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
+      if (meter) meter.style.setProperty("--xp", p.toFixed(3));
+      card.style.setProperty("--xp", p.toFixed(3));
+      put(Math.min(LAST, Math.floor(p * 1.1 * (LAST + 1))));
+      document.body.classList.toggle("in-scene", r.top < 0 && r.bottom > innerHeight);
+    });
+  });
+
+  // Morning triage: a scan line checks every client; only the ones that need a person light up
+  $$("[data-triage]").forEach((sec) => {
+    const tiles = $$(".tr-tile", sec);
+    const board = sec.querySelector(".tr-board");
+    const nFlag = sec.querySelector("[data-n-flag]"), nOk = sec.querySelector("[data-n-ok]");
+    sec.classList.add("js-on");
+    const put = (p) => {
+      const scan = clamp(p / .62, 0, 1);
+      board.style.setProperty("--scan", scan.toFixed(3));
+      board.style.setProperty("--scan-o", p > .01 && p < .66 ? 1 : 0);
+      const cols = getComputedStyle(board).gridTemplateColumns.split(" ").length || 4;
+      const rows = Math.ceil(tiles.length / cols);
+      let done = 0, fl = 0;
+      tiles.forEach((t, k) => {
+        const checked = scan * rows >= Math.floor(k / cols) + .5;
+        t.classList.toggle("ok", checked && !t.dataset.flag);
+        t.classList.toggle("flag", checked && !!t.dataset.flag);
+        if (checked) { done++; if (t.dataset.flag) fl++; }
+      });
+      sec.classList.toggle("settled", p > .7);
+      if (nFlag) nFlag.textContent = fl;
+      if (nOk) nOk.textContent = done - fl;
+    };
+    if (reduce) { put(1); return; }
+    put(0);
+    jobs.push(() => { const r = sec.getBoundingClientRect(); put(clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1)); });
   });
 
   // One loop for every scroll effect

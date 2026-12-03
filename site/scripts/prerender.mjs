@@ -823,6 +823,8 @@ problems.push(...brokenLinks(formats.pages, { cat, roles: roleIndex, tools: trus
 for (const url of urls) {
   // Job hubs and their pagination are rendered by the dedicated loop above.
   if (url === "/" || url === "/people" || url === "/jobs" || url.startsWith("/jobs/")) continue;
+  // Hand-written pages in public/ (the D2C OS sales pages) ship as they are; Vite copies them into dist.
+  if (fs.existsSync(path.join("public", `${url.slice(1)}.html`))) continue;
   const p = crawlPage(url, pageFor(url));
   if (p && sameJobAgents.has(url)) p.canonical = sameJobAgents.get(url);
   if (!p) { problems.push(`no page data for ${url}`); continue; }

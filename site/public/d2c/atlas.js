@@ -1,0 +1,320 @@
+// Atlas page. One WebGL canvas draws the whole story behind the text:
+//  - the burdened statue, ordered-dithered to black and marble;
+//  - the globe lifting off his shoulders, gaining a gold grid (Atlas AI holding the world);
+//  - the statue dissolving, cell by cell, into the freed statue;
+//  - colour seeping in, then the meadow in full colour, with petals.
+// Scroll position drives every value. No libraries.
+(() => {
+  const doc = document.documentElement;
+  doc.classList.remove("no-js");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SNAP = new URLSearchParams(location.search).has("snap"); // test switch: no easing, for screenshots
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  // ---------- Brand or agency ----------
+  const body = document.body;
+  const setWho = (w) => {
+    body.dataset.who = w;
+    $$(".who button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === w)));
+    $$("[data-deep]").forEach((a) => (a.href = w === "a" ? "/d2c/agencies" : "/d2c/founders"));
+    try { localStorage.setItem("aib-who", w); } catch {}
+    let n = 0; $$(".tablet").forEach((t) => { const show = !t.classList.contains(w === "a" ? "f" : "a"); t.classList.toggle("flip", show && n++ % 2 === 1); });
+  };
+  $$(".who button").forEach((b) => b.addEventListener("click", () => setWho(b.dataset.set)));
+  let saved = null; try { saved = localStorage.getItem("aib-who"); } catch {}
+  setWho(new URLSearchParams(location.search).get("for") === "agency" ? "a" : saved === "a" ? "a" : "f");
+
+  // ---------- Header ----------
+  const hd = $(".hd");
+
+  // ---------- Source ring ----------
+  const SOURCES = ["Meta Ads", "Google Ads", "Shopify", "GA4", "Courier", "Payments", "Email + SMS", "Stock", "Product costs", "Sale calendar"];
+  const ring = $(".ring"), orbit = $(".ring .orbit");
+  orbit.innerHTML = SOURCES.map((s) => `<span><i>${s}</i></span>`).join("");
+  const ringSpans = $$("span", orbit);
+
+  // ---------- Frame hover light ----------
+  $$(".frame").forEach((f) => {
+    f.addEventListener("pointermove", (e) => {
+      const r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      f.style.setProperty("--mx", `${x * 100}%`); f.style.setProperty("--my", `${y * 100}%`);
+      f.style.setProperty("--ry", `${(x - .5) * 5}deg`); f.style.setProperty("--rx", `${(.5 - y) * 4}deg`);
+    });
+    f.addEventListener("pointerleave", () => { f.style.setProperty("--ry", "0deg"); f.style.setProperty("--rx", "0deg"); });
+  });
+  // Tablets rise in
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = "none"; io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+  if (!reduce) $$(".tablet, .split, .laws").forEach((el) => { el.style.opacity = 0; el.style.transform = "translateY(40px)"; el.style.transition = "opacity 1s cubic-bezier(.2,.7,.1,1), transform 1.2s cubic-bezier(.2,.7,.1,1)"; io.observe(el); });
+
+  // ---------- WebGL ----------
+  const cv = $("#world");
+  const gl = cv.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: "high-performance" });
+  if (!gl) { doc.classList.add("no-gl"); }
+
+  const VS = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
+  const FS = `
+precision highp float;
+uniform sampler2D uA, uB, uM;
+uniform vec2 uRes, uMS;
+uniform vec4 uRect;      // statue image rect on screen, device px, top-left origin
+uniform vec3 uG;         // globe centre x, y and radius, device px
+uniform vec3 uMouse;     // x, y, strength
+uniform float uDpr, uTime, uLift, uFree, uColor, uScene, uDim, uGold, uHasB, uHasM;
+
+const vec3 INK = vec3(.027);
+const vec3 MARBLE = vec3(.925, .914, .886);
+const vec3 GOLD = vec3(.83, .69, .42);
+const vec2 GC = vec2(.4932, .1888);   // globe centre in the burdened image (uv)
+const vec2 GR = vec2(.2930, .1953);   // globe radius in the burdened image (uv)
+
+float bayer2(vec2 a){ a = floor(a); return fract(a.x * .5 + a.y * a.y * .75); }
+float bayer4(vec2 a){ return bayer2(.5 * a) * .25 + bayer2(a); }
+float bayer8(vec2 a){ return bayer4(.5 * a) * .25 + bayer2(a); }
+float hash(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+
+float vnoise(vec2 x){ vec2 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }
+float fbm(vec2 x){ return vnoise(x) * .6 + vnoise(x * 2.1 + 7.) * .3 + vnoise(x * 4.3 + 3.) * .1; }
+
+vec3 statue(vec2 p, float cellH){
+  vec2 uv = (p - uRect.xy) / uRect.zw;
+  vec3 col = vec3(0.);
+  if (uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) {
+    vec3 a = texture2D(uA, uv).rgb;
+    // the globe's old place goes dark as soon as it starts to lift
+    float inOld = 1. - smoothstep(.96, 1., length((uv - GC) / GR));
+    a = mix(a, vec3(.015), inOld * smoothstep(0., .06, uLift));
+    vec3 b = texture2D(uB, uv).rgb;
+    float pick = step(cellH * .72 + uv.y * .28 + .0005, uFree) * uHasB;   // the freed statue arrives top-down, cell by cell
+    col = mix(a, b, pick) * mix(1., .16, uDim);
+  }
+  // the globe, wherever it is now
+  vec2 q = (p - uG.xy) / uG.z;
+  float r = length(q);
+  if (r < 1.) {
+    vec3 g = texture2D(uA, GC + q * GR).rgb;
+    float z = sqrt(1. - r * r);
+    float lon = atan(q.x, z) + uTime * .22;
+    float lat = asin(clamp(q.y, -1., 1.));
+    float grid = max(smoothstep(.965, 1., cos(lon * 10.)), smoothstep(.965, 1., cos(lat * 9.)));
+    float dots = step(.985, hash(floor(vec2(lon * 40., lat * 40.)))) * step(.5, fract(uTime * .5 + hash(floor(vec2(lon * 40., lat * 40.)))));
+    vec3 lit = g * (1. + .25 * uGold);
+    lit = mix(lit, GOLD * 1.25, (grid * .85 + dots) * uGold * (.4 + .6 * z));
+    lit += GOLD * pow(1. - z, 3.) * .9 * uGold;                     // rim light
+    float edge = mix(1., smoothstep(1., .9, r), smoothstep(0., .25, uLift)); // the hands let go
+    col = mix(col, lit * mix(1., uRes.x < 760. * uDpr ? .22 : .75, uDim), edge);
+  }
+  return col;
+}
+
+vec3 meadow(vec2 p){
+  float s = max(uRes.x / uMS.x, uRes.y / uMS.y);
+  vec2 focus = vec2(uRes.x < uRes.y ? .27 : .5, .5);   // on a phone, keep the statue in frame
+  vec2 uv = (p - uRes * .5) / s / uMS + focus;
+  uv.x += sin(uTime * .07) * .004 * (1. - uv.y);
+  return texture2D(uM, uv).rgb;
+}
+
+void main(){
+  vec2 frag = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  float md = length(frag - uMouse.xy) / (150. * uDpr);
+  float lens = (1. - smoothstep(.55, 1., md)) * uMouse.z;
+  float px = uDpr * mix(mix(3., 1., smoothstep(.62, 1., uColor)), 1., lens);
+  vec2 cell = floor(frag / px);
+  vec2 p = (cell + .5) * px;
+  float h = hash(cell + floor(uDpr));
+  float h2 = hash(cell * 1.7 + 11.3);
+
+  vec3 col = statue(p, h);
+  float t = bayer8(cell);
+  float sy = p.y / uRes.y;
+  float field = (1. - sy) * .62 + fbm(p / (210. * uDpr) + uTime * .03) * .38;   // spring rises from the ground up
+  if (uHasM > .5) {
+    float pickM = step(field + .0005, uScene * 1.3 - .12 + (t - .5) * .14);
+    col = mix(col, meadow(p), pickM);
+  }
+
+  float l = dot(col, vec3(.299, .587, .114));
+  l = smoothstep(.04, .82, l);
+  vec3 mono = mix(INK, MARBLE, step(t + .02, l));
+  float n = mix(2., 6., uColor);
+  vec3 qc = clamp(floor(col * n + t) / n, 0., 1.);
+  float pickC = step(field * .8 + h2 * .2 + .0005, uColor * 1.25 - .12 + (t - .5) * .12);
+  vec3 outc = mix(mono, qc, max(pickC, lens));
+  outc = mix(outc, col, max(smoothstep(.8, 1., uColor), lens * .85));
+  gl_FragColor = vec4(outc, 1.);
+}`;
+
+  let prog, U = {}, tex = {}, ready = false;
+  const sizes = { M: [1600, 1067] };
+  if (gl) {
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+      gl.useProgram(prog);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      ["uA", "uB", "uM", "uRes", "uMS", "uRect", "uG", "uMouse", "uDpr", "uTime", "uLift", "uFree", "uColor", "uScene", "uDim", "uGold", "uHasB", "uHasM"].forEach((n) => (U[n] = gl.getUniformLocation(prog, n)));
+      const blank = (unit) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([2, 2, 2])); return t; };
+      tex.A = blank(0); tex.B = blank(1); tex.M = blank(2);
+      gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uM, 2);
+    } catch (e) { console.warn("Atlas: WebGL off,", e.message); doc.classList.add("no-gl"); prog = null; }
+  }
+  const has = { A: false, B: false, M: false };
+  const load = (key, unit, src) => new Promise((res) => {
+    const img = new Image(); img.decoding = "async"; img.src = src;
+    img.onload = () => {
+      if (!prog) return res();
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex[key]);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (key === "M") sizes.M = [img.naturalWidth, img.naturalHeight];
+      has[key] = true; res();
+    };
+    img.onerror = () => res();
+  });
+  if (prog) {
+    load("A", 0, "/d2c/atlas-img/hero.webp").then(() => { ready = true; });
+    const later = () => { load("B", 1, "/d2c/atlas-img/free.webp"); load("M", 2, "/d2c/atlas-img/meadow.webp"); };
+    addEventListener("load", () => ("requestIdleCallback" in window ? requestIdleCallback(later, { timeout: 1500 }) : setTimeout(later, 300)));
+  }
+
+  // ---------- Layout ----------
+  let W = 0, H = 0, dpr = 1;
+  const resize = () => {
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    if (prog) gl.viewport(0, 0, cv.width, cv.height);
+  };
+  addEventListener("resize", resize); resize();
+
+  // ---------- Mouse lens ----------
+  const mouse = { x: -9999, y: -9999, s: 0, ts: 0 };
+  addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.ts = 1; }, { passive: true });
+  document.addEventListener("pointerleave", () => (mouse.ts = 0));
+
+  // ---------- Scroll state ----------
+  const weight = $("#weight"), lux = $("#lux"), imp = $("#imperium"), arc = $("#arcadia");
+  const beats = $$(".beat"), frags = $$(".frag"), free = $(".free"), veil = $(".veil");
+  const fragSeed = frags.map((f, i) => ({ el: f, d: (i * 0.037) % 0.16, rx: parseFloat(f.style.left) / 100, ry: parseFloat(f.style.top) / 100, ph: i * 1.7 }));
+  const progress = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - H)); };
+  const S = { lift: 0, free: 0, color: 0, scene: 0, dim: 0, gold: 0 };
+
+  const frame = (now) => {
+    const t = now / 1000;
+    const mobile = W < 760;
+    hd.classList.toggle("scrolled", scrollY > 10);
+
+    const q = progress(weight);
+    const inWeight = weight.getBoundingClientRect().top < H * .5;
+    const lift = smooth(.5, .8, q);
+    const freeT = smooth(.56, .93, q);
+    const gold = smooth(.6, .92, q);
+    // dim the scene behind the screens, then bring it back for Arcadia
+    const lr = lux.getBoundingClientRect();
+    const dim = smooth(H * .9, H * .1, lr.top) * (1 - smooth(H * .9, H * .2, arc.getBoundingClientRect().top));
+    const a = progress(arc);
+    const arcIn = smooth(H, 0, arc.getBoundingClientRect().top);
+    const scene = Math.max(smooth(.02, .4, a), arcIn * .0);
+    const page = clamp(scrollY / Math.max(1, doc.scrollHeight - H));
+    const color = Math.max(smooth(.3, .95, page) * .35, smooth(.12, .7, a));
+
+    // ease every value a little so fast scrolls stay smooth
+    const k = reduce || SNAP ? 1 : .14;
+    S.lift = mix(S.lift, lift, k); S.free = mix(S.free, freeT, k); S.gold = mix(S.gold, gold, k);
+    S.dim = mix(S.dim, dim, k); S.scene = mix(S.scene, scene, k); S.color = mix(S.color, color, k);
+    mouse.s = mix(mouse.s, mouse.ts, .1);
+
+    // statue rect and globe, in css px
+    const shrink = 1 - S.lift * (mobile ? .12 : .2);
+    const sh = (mobile ? H * .62 : Math.min(H * .94, W * .62)) * shrink;
+    const sw = sh * 2 / 3;
+    const cx = mobile ? W * .5 : W * .69;
+    const drop = S.lift * H * (mobile ? .12 : .2);
+    const rx = cx - sw / 2, ry = (mobile ? H * .09 : H * .075) + drop + Math.sin(t * .6) * 2;
+    const g0x = rx + .4932 * sw, g0y = ry + .1888 * sh, g0r = .293 * sw;
+    const e = S.lift;
+    const gr = mix(g0r, (mobile ? H * .085 : H * .11), e);
+    const gx = mix(g0x, cx, e), gy = mix(g0y, (mobile ? H * .11 : H * .085) + gr, e) - Math.sin(e * Math.PI) * H * .04;
+
+    // beats
+    let on = 0; beats.forEach((b, i) => { if (q >= parseFloat(b.dataset.at)) on = i; });
+    beats.forEach((b, i) => b.classList.toggle("on", inWeight && i === on && q < .999 && weight.getBoundingClientRect().bottom > H * .4));
+
+    // fragments: scatter in, shiver, then get pulled into the globe
+    const pull = smooth(.46, .7, q);
+    fragSeed.forEach((f) => {
+      const appear = smooth(f.d, f.d + .12, q);
+      const fx = f.rx * W, fy = f.ry * H;
+      const jx = Math.sin(t * 1.3 + f.ph) * 6 * (1 - pull), jy = Math.cos(t * 1.1 + f.ph) * 5 * (1 - pull);
+      const tx = mix(0, gx - fx, pull * pull), ty = mix(0, gy - fy, pull * pull);
+      const sc = 1 - pull * .85;
+      f.el.style.opacity = (appear * (1 - smooth(.62, .7, q)) * (mobile && f.rx < .5 ? .55 : 1)).toFixed(3);
+      f.el.style.transform = `translate(${(tx + jx).toFixed(1)}px, ${(ty + jy).toFixed(1)}px) translate(-50%, -50%) scale(${sc.toFixed(3)}) rotate(${((1 - appear) * 8 - pull * 30).toFixed(1)}deg)`;
+    });
+
+    // source ring around the held globe
+    const ringOn = q > .74 && q < .999;
+    ring.classList.toggle("on", ringOn);
+    ring.style.transform = `translate(${gx}px, ${gy}px)`;
+    const rr = gr * (mobile ? 1.9 : 2.1);
+    ringSpans.forEach((s, i) => { const ang = (i / ringSpans.length) * Math.PI * 2 + t * .08; s.style.transform = `translate(${(Math.cos(ang) * rr).toFixed(1)}px, ${(Math.sin(ang) * rr * .5).toFixed(1)}px) translate(-50%, -50%)`; });
+
+    // Arcadia text, petals
+    const freeOn = a > .42;
+    free.classList.toggle("on", freeOn); veil.classList.toggle("on", freeOn);
+    petals.on(a > .25 && a < 1.01 && arc.getBoundingClientRect().top < H);
+
+    if (prog && ready) {
+      gl.uniform2f(U.uRes, cv.width, cv.height);
+      gl.uniform2f(U.uMS, sizes.M[0], sizes.M[1]);
+      gl.uniform4f(U.uRect, rx * dpr, ry * dpr, sw * dpr, sh * dpr);
+      gl.uniform3f(U.uG, gx * dpr, gy * dpr, gr * dpr);
+      gl.uniform3f(U.uMouse, mouse.x * dpr, mouse.y * dpr, mouse.s);
+      gl.uniform1f(U.uDpr, dpr); gl.uniform1f(U.uTime, t);
+      gl.uniform1f(U.uLift, S.lift); gl.uniform1f(U.uFree, S.free); gl.uniform1f(U.uGold, S.gold);
+      gl.uniform1f(U.uColor, S.color); gl.uniform1f(U.uScene, has.M ? S.scene : 0); gl.uniform1f(U.uDim, S.dim);
+      gl.uniform1f(U.uHasB, has.B ? 1 : 0); gl.uniform1f(U.uHasM, has.M ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    hd.classList.toggle("light", S.scene > .5);
+    window.__atlas = S;
+    if (!document.hidden) requestAnimationFrame(frame);
+  };
+
+  // ---------- Petals (plain 2D canvas, only in Arcadia) ----------
+  const petals = (() => {
+    const c = $("#petals"), x = c.getContext("2d");
+    const COLS = ["#e8433a", "#f4f1ea", "#f7c948", "#7a8be0", "#f39bb0"];
+    let ps = [], active = false, last = 0;
+    const size = () => { c.width = innerWidth * dpr; c.height = innerHeight * dpr; };
+    addEventListener("resize", size); size();
+    const spawn = () => ({ x: Math.random() * c.width, y: -20 * dpr, vx: (Math.random() * .6 + .2) * dpr, vy: (Math.random() * .8 + .6) * dpr, r: (Math.random() * 4 + 3) * dpr, a: Math.random() * 6.28, va: (Math.random() - .5) * .06, col: COLS[(Math.random() * COLS.length) | 0] });
+    const step = (now) => {
+      if (!active && !ps.length) { c.classList.remove("on"); return; }
+      const dt = Math.min(3, (now - last) / 16.7 || 1); last = now;
+      if (active && ps.length < (innerWidth < 760 ? 22 : 46) && Math.random() < .4) ps.push(spawn());
+      x.clearRect(0, 0, c.width, c.height);
+      ps = ps.filter((p) => p.y < c.height + 30);
+      ps.forEach((p) => {
+        p.x += (p.vx + Math.sin(p.a) * .6 * dpr) * dt; p.y += p.vy * dt; p.a += p.va * dt;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.col; x.globalAlpha = .85;
+        x.beginPath(); x.ellipse(0, 0, p.r, p.r * .55, 0, 0, Math.PI * 2); x.fill(); x.restore();
+      });
+      requestAnimationFrame(step);
+    };
+    return { on(v) { if (reduce) return; if (v && !active) { active = true; c.classList.add("on"); last = performance.now(); requestAnimationFrame(step); } else if (!v) active = false; } };
+  })();
+
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) requestAnimationFrame(frame); });
+  requestAnimationFrame(frame);
+})();

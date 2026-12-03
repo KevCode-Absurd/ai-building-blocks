@@ -55,6 +55,17 @@
     if (reduce || SNAP) el.classList.add("in"); else io.observe(el);
   });
 
+  // ---------- Screens strip: arrow buttons ----------
+  const strip = $("#screens.c-strip .bento"), sNav = $(".strip-nav");
+  if (strip && sNav) {
+    const [prev, next] = sNav.querySelectorAll("button");
+    const step = () => { const t = strip.querySelector(".tile"); return t ? t.getBoundingClientRect().width + 18 : 400; };
+    const sync = () => { prev.disabled = strip.scrollLeft < 8; next.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8; };
+    prev.addEventListener("click", () => strip.scrollBy({ left: -step(), behavior: reduce ? "auto" : "smooth" }));
+    next.addEventListener("click", () => strip.scrollBy({ left: step(), behavior: reduce ? "auto" : "smooth" }));
+    strip.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync();
+  }
+
   // ---------- WebGL ----------
   const cv = $("#world");
   const gl = cv.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: "high-performance" });

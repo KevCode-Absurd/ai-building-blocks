@@ -499,3 +499,99 @@ html { font-synthesis-weight: none; }
 .b-inscr .beat .mono { display: flex; align-items: center; justify-content: center; gap: 14px; }
 .b-inscr .beat .mono::before, .b-inscr .beat .mono::after { content: ""; flex: 0 0 54px; height: 1px; background: var(--fg-3); }
 .b-inscr .beat::after { content: ""; display: block; width: 168px; height: 14px; margin: 30px auto 0; background: var(--fg-3); -webkit-mask: url("/d2c/atlas-img/meander.svg") repeat-x left center / auto 14px; mask: url("/d2c/atlas-img/meander.svg") repeat-x left center / auto 14px; }
+
+/* ---------- Section picks (3 Dec): P3, S2, H1, D5, C4, R3, Q5, A5 ---------- */
+/* Profit: the money as fluted pillars */
+#profit.p-columns .money { grid-template-columns: 1fr; }
+#profit.p-columns .wf { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 18px; align-items: end; padding: 10px 6px 0; }
+#profit.p-columns .wf li { grid-template-columns: 1fr; grid-template-rows: auto 280px auto; gap: 12px; text-align: center; margin: 0; font-size: 13.5px; }
+#profit.p-columns .wf li > b { order: -1; text-align: center; font-family: var(--serif); font-weight: 400; font-size: 26px; -webkit-text-stroke: .5px currentColor; paint-order: stroke fill; }
+#profit.p-columns .wf li.keep > b { font-size: 40px; color: var(--fg); }
+#profit.p-columns .wf li > span:first-child { order: 2; }
+#profit.p-columns .wf li > .tr { order: 1; height: auto; align-self: stretch; border-radius: 3px 3px 0 0; background: var(--well); border-bottom: 2px solid var(--line); }
+#profit.p-columns .wf .tr i { left: 10%; right: 10%; width: auto; top: auto; bottom: calc(var(--a) * 1%); height: calc(var(--w) * 1%); border-radius: 0; transform: scaleY(0); transform-origin: top; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--down) 70%, transparent) 0 5px, color-mix(in srgb, var(--down) 45%, transparent) 5px 7px); }
+#profit.p-columns .wf .tr i::before { content: ""; position: absolute; left: -10%; right: -10%; top: -5px; height: 5px; background: inherit; filter: brightness(1.3); }
+#profit.p-columns .wf li.sale .tr i { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--fg) 34%, transparent) 0 5px, color-mix(in srgb, var(--fg) 18%, transparent) 5px 7px); transform-origin: bottom; }
+#profit.p-columns .wf li.keep .tr i { background: repeating-linear-gradient(90deg, var(--fg) 0 5px, color-mix(in srgb, var(--fg) 70%, transparent) 5px 7px); box-shadow: 0 0 40px color-mix(in srgb, var(--fg) 30%, transparent); transform-origin: bottom; }
+#profit.p-columns .in .wf .tr i, .no-js #profit.p-columns .wf .tr i, .snap #profit.p-columns .wf .tr i { transform: none; }
+@media (max-width: 860px) {
+  #profit.p-columns .wf { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 12px; padding: 4px 0 0; }
+  #profit.p-columns .wf li { grid-template-rows: auto 150px auto; gap: 8px; font-size: 12.5px; line-height: 1.25; }
+  #profit.p-columns .wf li > b { font-size: 22px; }
+  #profit.p-columns .wf li.keep > b { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { #profit.p-columns .wf .tr i { transform: none; } }
+
+/* How we start: Roman numerals and carved corners */
+#start .steps { counter-reset: st; }
+#start .step { counter-increment: st; position: relative; }
+#start.s-roman .step { border-radius: 8px; padding: 26px 24px 30px; }
+#start.s-roman .step::after { content: ""; position: absolute; inset: 8px; pointer-events: none; background: var(--fg-3); -webkit-mask: url("/d2c/atlas-img/corners.svg") 0 0 / 100% 100% no-repeat; mask: url("/d2c/atlas-img/corners.svg") 0 0 / 100% 100% no-repeat; }
+#start.s-roman .step .n { display: none; }
+#start.s-roman .step h3::before { content: counter(st, upper-roman); display: block; margin: 22px 0 10px; font-family: var(--serif); font-size: 54px; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--fg-2); }
+#start.s-roman .step h3 { font-family: var(--serif); font-weight: 400; font-size: 25px; line-height: 1.2; -webkit-text-stroke: .03em currentColor; paint-order: stroke fill; }
+
+/* Pillars: the line-drawn temple, with calmer flutes behind the text */
+#handle .shaft::before { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--bg) 94%, transparent) 10%, color-mix(in srgb, var(--bg) 94%, transparent) 90%, transparent); }
+#handle .shaft h4 { color: var(--fg); }
+#handle .shaft li p { color: var(--fg-2); font-size: 15px; }
+#handle .shaft .k, #handle .shaft .cg { color: var(--fg-2); }
+@media (max-width: 900px) { #handle .shaft { width: 88%; } }
+@media (max-width: 560px) { #handle .shaft { width: 92%; padding: 26px 18px 30px; } }
+
+/* Your morning: centred, with Greek keys */
+#day.d-inscr .sh { text-align: center; margin-left: auto; margin-right: auto; }
+#day.d-inscr .sh .lede { margin-left: auto; margin-right: auto; }
+#day.d-inscr .tl { margin: 0 auto; max-width: 720px; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; }
+#day.d-inscr .tl li { display: block; border: 0; padding: 30px 0; }
+#day.d-inscr .tl li + li::before { content: ""; position: absolute; top: 0; left: 50%; width: 112px; height: 14px; margin: -7px 0 0 -56px; background: var(--fg-3); -webkit-mask: url("/d2c/atlas-img/meander.svg") repeat-x left center / auto 14px; mask: url("/d2c/atlas-img/meander.svg") repeat-x left center / auto 14px; }
+#day.d-inscr .tl time { display: block; font-size: 40px; font-weight: 400; letter-spacing: .02em; color: var(--fg); margin-bottom: 10px; -webkit-text-stroke: .03em currentColor; paint-order: stroke fill; }
+#day.d-inscr .tl span { max-width: 34em; margin-left: auto; margin-right: auto; }
+@media (max-width: 640px) { #day.d-inscr .tl { padding: 0; } #day.d-inscr .tl li { padding: 26px 0; } #day.d-inscr .tl time { font-size: 34px; } }
+
+/* Screens: one strip you scroll sideways */
+#screens.c-strip .bento { display: flex; gap: 18px; overflow-x: auto; padding: 0 var(--pad) 16px 0; margin-right: calc(-1 * var(--pad)); scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--fg-3) transparent; }
+#screens.c-strip .bento:focus-visible { outline: 2px solid var(--fg-2); outline-offset: 4px; }
+#screens.c-strip .tile { flex: 0 0 min(560px, 84vw); scroll-snap-align: start; }
+#screens.c-strip .tile .shot { height: 300px; }
+#screens.c-strip .tile:hover .shot { transform: none; }
+@media (max-width: 640px) { #screens.c-strip .bento { gap: 12px; } #screens.c-strip .tile .shot { height: 210px; } }
+
+/* Rules: big outlined numerals */
+#rules.r-big .laws li { display: block; padding: 28px 28px 30px; }
+#rules.r-big .laws li .num { display: block; font-size: 72px; line-height: 1; color: transparent; -webkit-text-stroke: 1.1px var(--fg-2); margin-bottom: 18px; }
+#rules.r-big .laws li b { display: block; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.2; -webkit-text-stroke: .03em currentColor; paint-order: stroke fill; margin-bottom: 6px; }
+#rules.r-big .laws li > span:last-child { display: block; }
+@media (max-width: 640px) { #rules.r-big .laws li { padding: 24px 22px 26px; } #rules.r-big .laws li .num { font-size: 58px; margin-bottom: 14px; } }
+
+/* FAQ: carved panel with a Greek key */
+#questions.q-carved .sh { text-align: center; margin-left: auto; margin-right: auto; }
+#questions.q-carved .qa { position: relative; border-radius: 6px; padding: 40px 54px; margin: 0 auto; }
+#questions.q-carved .qa::after { content: ""; position: absolute; inset: 9px; pointer-events: none; background: var(--fg-3); -webkit-mask: url("/d2c/atlas-img/corners.svg") 0 0 / 100% 100% no-repeat; mask: url("/d2c/atlas-img/corners.svg") 0 0 / 100% 100% no-repeat; }
+#questions.q-carved .qa::before { content: ""; display: block; width: 150px; height: 14px; margin: 0 auto 12px; background: var(--fg-3); -webkit-mask: url("/d2c/atlas-img/meander.svg") repeat-x left center / auto 14px; mask: url("/d2c/atlas-img/meander.svg") repeat-x left center / auto 14px; }
+@media (max-width: 640px) { #questions.q-carved .qa { padding: 28px 22px 18px; } #questions.q-carved .qa::after { inset: 6px; } }
+
+/* Closing: one huge line */
+#arcadia.a-huge .free h2 { max-width: none; font-size: clamp(48px, 7.6vw, 132px); line-height: 1; }
+#arcadia.a-huge .free h2 em { display: block; }
+#arcadia.a-huge .free .lede { max-width: 40em; }
+@media (max-width: 760px) { #arcadia.a-huge .free h2 { font-size: clamp(42px, 12vw, 64px); line-height: 1.05; } }
+
+/* ---------- Legibility over the statue art ---------- */
+.sec .sh h2, .sec .sh .lede, .sec .sh .note, .sec .sh .mono { text-shadow: 0 0 1px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 24px var(--bg); }
+#day.d-inscr .tl time, #day.d-inscr .tl b, #day.d-inscr .tl span { text-shadow: 0 0 1px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 24px var(--bg); }
+#handle .frieze { background: linear-gradient(var(--well), var(--well)), color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+#arcadia.a-huge .free h2 em { color: rgba(255, 255, 255, .86); }
+/* Profit pillars on phones: labels take two lines so the pillars line up */
+@media (max-width: 860px) { #profit.p-columns .wf li > span:first-child { min-height: 2.5em; } }
+/* Screens strip: soft fade at the cut edge, arrow buttons */
+#screens.c-strip .bento { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); }
+.strip-nav { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+.strip-nav button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--card-b); background: var(--card); color: var(--fg); cursor: pointer; transition: border-color .3s, opacity .3s; }
+.strip-nav button:hover { border-color: var(--fg-3); }
+.strip-nav button:disabled { opacity: .35; cursor: default; }
+.strip-nav button:focus-visible { outline: 2px solid var(--fg-2); outline-offset: 3px; }
+@media (hover: none) { .strip-nav { display: none; } }
+/* a soft shade behind section text so the art stays behind it, not in it */
+.sec .sh, #day.d-inscr .tl { position: relative; isolation: isolate; }
+.sec .sh::before, #day.d-inscr .tl::before { content: ""; position: absolute; inset: -48px clamp(-72px, -5vw, -12px); z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 82%, transparent) 55%, transparent); }

@@ -55,15 +55,120 @@
     if (reduce || SNAP) el.classList.add("in"); else io.observe(el);
   });
 
-  // ---------- Screens strip: arrow buttons ----------
+  // ---------- Screens strip: focus, drag, counter, arrows, and a larger view ----------
   const strip = $("#screens.c-strip .bento"), sNav = $(".strip-nav");
   if (strip && sNav) {
-    const [prev, next] = sNav.querySelectorAll("button");
-    const step = () => { const t = strip.querySelector(".tile"); return t ? t.getBoundingClientRect().width + 18 : 400; };
-    const sync = () => { prev.disabled = strip.scrollLeft < 8; next.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8; };
-    prev.addEventListener("click", () => strip.scrollBy({ left: -step(), behavior: reduce ? "auto" : "smooth" }));
-    next.addEventListener("click", () => strip.scrollBy({ left: step(), behavior: reduce ? "auto" : "smooth" }));
-    strip.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync();
+    const tiles = $$(".tile", strip), [prev, next] = $$(".sn-btn", sNav);
+    const count = $(".sn-count b", sNav), rail = $(".sn-rail", sNav);
+    const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+    const gap = () => parseFloat(getComputedStyle(strip).columnGap) || 18;
+    const step = () => (tiles[0] ? tiles[0].offsetWidth + gap() : 400);
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const sl = strip.scrollLeft, max = strip.scrollWidth - strip.clientWidth, w = step(), x0 = tiles[0] ? tiles[0].offsetLeft : 0;
+      tiles.forEach((t) => { const d = Math.min(1, Math.abs(t.offsetLeft - x0 - sl) / w); t.style.setProperty("--f", reduce ? 0 : d.toFixed(3)); });
+      const at = Math.min(tiles.length - 1, Math.round(sl / w));
+      count.textContent = ROMAN[at] || String(at + 1);
+      rail.style.setProperty("--p", (max > 0 ? (sl / max) * (1 - 1 / tiles.length) + 1 / tiles.length : 1).toFixed(3));
+      prev.disabled = sl < 8; next.disabled = sl > max - 8;
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    const go = (dir) => strip.scrollBy({ left: dir * step(), behavior: reduce ? "auto" : "smooth" });
+    prev.addEventListener("click", () => go(-1));
+    next.addEventListener("click", () => go(1));
+    strip.addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    strip.addEventListener("keydown", (e) => {
+      if (e.target !== strip) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
+    paint();
+
+    // Drag with a mouse; it glides on after you let go, then settles on a screen
+    let drag = null, moved = 0;
+    strip.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      drag = { x: e.clientX, sl: strip.scrollLeft, t: performance.now(), v: 0 }; moved = 0;
+    });
+    addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx));
+      if (moved > 4 && !strip.classList.contains("drag")) strip.classList.add("drag");
+      if (moved <= 4) return;
+      const now = performance.now(), before = strip.scrollLeft;
+      strip.scrollLeft = drag.sl - dx;
+      drag.v = (strip.scrollLeft - before) / Math.max(1, now - drag.t); drag.t = now;
+    });
+    addEventListener("pointerup", () => {
+      if (!drag) return;
+      const v = drag.v; drag = null;
+      if (!strip.classList.contains("drag")) return;
+      const target = Math.round((strip.scrollLeft + v * 220) / step()) * step();
+      strip.classList.remove("drag");
+      strip.scrollTo({ left: target, behavior: reduce ? "auto" : "smooth" });
+    });
+    strip.addEventListener("click", (e) => { if (moved > 4) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+
+    // The larger view: the screen grows out of its frame into the middle of the page
+    const shots = $$(".shot", strip);
+    let box = null, cur = 0;
+    const flip = (img, rect, back) => {
+      const r = img.getBoundingClientRect();
+      const k = [{ transform: `translate(${rect.left - r.left}px, ${rect.top - r.top}px) scale(${rect.width / r.width})`, opacity: back ? 1 : .7 }, { transform: "none", opacity: 1 }];
+      return img.animate(back ? k.reverse() : k, { duration: reduce ? 0 : 560, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" });
+    };
+    const fill = (i) => {
+      const s = shots[i], base = s.dataset.full, img = $(".lbx-img", box), small = $("img", s), t = tiles[i];
+      img.src = small.currentSrc || small.src;        // the frame's own image first, so it shows at once
+      img.alt = small.alt;
+      const hi = new Image();
+      hi.decoding = "async";
+      hi.onload = () => { if (cur === i) img.src = hi.src; };
+      hi.onerror = () => { if (!hi.src.endsWith(".webp")) hi.src = base + ".webp"; };
+      hi.src = base + ".avif";
+      $(".lbx-cap", box).innerHTML = `<b>${t.dataset.n}</b>${$("h3", t).textContent}`;
+    };
+    const show = (i) => {
+      cur = (i + shots.length) % shots.length;
+      if (!reduce) $(".lbx-img", box).animate([{ opacity: .25, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" });
+      fill(cur);
+      strip.scrollTo({ left: tiles[cur].offsetLeft - tiles[0].offsetLeft, behavior: "auto" });
+    };
+    const close = () => {
+      if (!box || !box.open) return;
+      const img = $(".lbx-img", box), to = shots[cur].getBoundingClientRect();
+      box.classList.remove("on");
+      const a = flip(img, to, true);
+      a.onfinish = () => { box.close(); a.cancel(); shots[cur].focus({ preventScroll: true }); };
+    };
+    const arrow = (d) => `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="${d}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const build = () => {
+      box = document.createElement("dialog");
+      box.className = "lbx";
+      box.setAttribute("aria-label", "Screen, larger");
+      box.innerHTML = '<div class="lbx-stage"><img class="lbx-img" alt="" width="1148" height="610" decoding="async"></div>' +
+        `<button type="button" class="lbx-x" aria-label="Close">${arrow("M3.5 3.5l9 9M12.5 3.5l-9 9")}</button>` +
+        `<div class="lbx-bar"><button type="button" aria-label="Previous screen">${arrow("M13 8H3M7 4L3 8l4 4")}</button><span class="lbx-cap"></span><button type="button" aria-label="Next screen">${arrow("M3 8h10M9 4l4 4-4 4")}</button></div>`;
+      document.body.appendChild(box);
+      const [bp, bn] = $$(".lbx-bar button", box);
+      $(".lbx-x", box).addEventListener("click", close);
+      bp.addEventListener("click", () => show(cur - 1));
+      bn.addEventListener("click", () => show(cur + 1));
+      box.addEventListener("click", (e) => { if (e.target === box || e.target.classList.contains("lbx-stage")) close(); });
+      box.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+      box.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); });
+    };
+    const open = (i) => {
+      if (!box) build();
+      cur = i; fill(i);
+      const from = shots[i].getBoundingClientRect();
+      box.showModal();
+      box.classList.add("on");
+      flip($(".lbx-img", box), from, false);
+    };
+    shots.forEach((s, i) => s.addEventListener("click", () => open(i)));
   }
 
   // ---------- WebGL ----------

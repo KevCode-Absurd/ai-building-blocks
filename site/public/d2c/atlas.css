@@ -549,13 +549,52 @@ html { font-synthesis-weight: none; }
 #day.d-inscr .tl span { max-width: 34em; margin-left: auto; margin-right: auto; }
 @media (max-width: 640px) { #day.d-inscr .tl { padding: 0; } #day.d-inscr .tl li { padding: 26px 0; } #day.d-inscr .tl time { font-size: 34px; } }
 
-/* Screens: one strip you scroll sideways */
-#screens.c-strip .bento { display: flex; gap: 18px; overflow-x: auto; padding: 0 var(--pad) 16px 0; margin-right: calc(-1 * var(--pad)); scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--fg-3) transparent; }
+/* Screens: one strip you scroll or drag sideways. The tile nearest the left edge is in focus; the rest step back a little. */
+#screens.c-strip .bento { display: flex; gap: 22px; overflow-x: auto; overscroll-behavior-x: contain; padding: 6px var(--pad) 22px 2px; margin: -6px calc(-1 * var(--pad)) 0 -2px; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 72px), transparent); }
+#screens.c-strip .bento::-webkit-scrollbar { display: none; }
+#screens.c-strip .bento.drag { cursor: grabbing; scroll-snap-type: none; }
+#screens.c-strip .bento.drag * { pointer-events: none; }
 #screens.c-strip .bento:focus-visible { outline: 2px solid var(--fg-2); outline-offset: 4px; }
-#screens.c-strip .tile { flex: 0 0 min(560px, 84vw); scroll-snap-align: start; }
-#screens.c-strip .tile .shot { height: 300px; }
-#screens.c-strip .tile:hover .shot { transform: none; }
-@media (max-width: 640px) { #screens.c-strip .bento { gap: 12px; } #screens.c-strip .tile .shot { height: 210px; } }
+#screens.c-strip .tile { flex: 0 0 min(760px, 86vw); scroll-snap-align: start; padding: 26px 26px 0; position: relative; border-radius: 18px; }
+#screens.c-strip .tile > * { transform-origin: 0 50%; transform: scale(calc(1 - var(--f, 0) * .035)); opacity: calc(1 - var(--f, 0) * .42); will-change: transform, opacity; }
+#screens.c-strip .tile .tn { position: absolute; top: 24px; right: 26px; font-family: var(--serif); font-size: 30px; letter-spacing: 0; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--fg-3); }
+#screens.c-strip .tile h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.15; letter-spacing: 0; -webkit-text-stroke: .03em currentColor; paint-order: stroke fill; padding-right: 56px; }
+#screens.c-strip .tile .shot { display: block; width: 100%; height: auto; aspect-ratio: 1148 / 610; margin-top: 22px; padding: 0; font: inherit; color: inherit; text-align: left; cursor: zoom-in; border-radius: 12px 12px 0 0; background: #0c0c0e; position: relative; overflow: hidden; box-shadow: 0 -18px 60px -30px color-mix(in srgb, var(--fg) 30%, transparent); }
+#screens.c-strip .tile .shot picture, #screens.c-strip .tile .shot img { display: block; width: 100%; height: 100%; }
+#screens.c-strip .tile .shot img { object-fit: cover; object-position: left top; transition: transform 1.1s var(--ease); }
+#screens.c-strip .tile .shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .09) 48%, transparent 60%); transform: translateX(-110%); transition: transform 1.2s var(--ease); }
+#screens.c-strip .tile:hover .shot img { transform: scale(1.025); }
+#screens.c-strip .tile:hover .shot::after { transform: translateX(110%); }
+#screens.c-strip .tile .shot:focus-visible { outline: 2px solid var(--fg-2); outline-offset: -2px; }
+@media (max-width: 640px) { #screens.c-strip .bento { gap: 12px; } #screens.c-strip .tile { padding: 22px 20px 0; } #screens.c-strip .tile .tn { top: 20px; right: 20px; font-size: 24px; } #screens.c-strip .tile h3 { font-size: 22px; } #screens.c-strip .tile .shot { height: auto; } }
+/* Under the strip: a Roman counter, a progress rail and arrows */
+.strip-nav { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+.sn-count { font-size: 12px; letter-spacing: .16em; color: var(--fg-3); min-width: 5.5em; }
+.sn-count b { color: var(--fg); font-weight: 500; }
+.sn-rail { flex: 1; height: 1px; background: var(--line); position: relative; overflow: hidden; }
+.sn-rail i { position: absolute; inset: 0; background: var(--fg-2); transform-origin: left; transform: scaleX(var(--p, .2)); }
+.strip-nav .sn-btn { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--card-b); background: var(--card); color: var(--fg); cursor: pointer; transition: border-color .3s, opacity .3s, transform .3s var(--ease); }
+.strip-nav .sn-btn:hover { border-color: var(--fg-3); }
+.strip-nav .sn-btn:active { transform: scale(.94); }
+.strip-nav .sn-btn:disabled { opacity: .35; cursor: default; }
+.strip-nav .sn-btn:focus-visible { outline: 2px solid var(--fg-2); outline-offset: 3px; }
+@media (hover: none) { .strip-nav .sn-btn { display: none; } }
+/* Open a screen larger */
+.lbx { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; overflow: hidden; }
+.lbx::backdrop { background: rgba(4, 4, 5, .72); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); opacity: 0; transition: opacity .45s var(--ease); }
+.lbx.on::backdrop { opacity: 1; }
+.lbx-stage { position: absolute; inset: 0; display: grid; place-items: center; padding: 76px clamp(12px, 4vw, 64px) 96px; }
+.lbx-img { display: block; width: min(100%, calc((100vh - 172px) * 1148 / 610)); height: auto; aspect-ratio: 1148 / 610; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 40px 120px -20px rgba(0, 0, 0, .9); background: #0c0c0e; transform-origin: 0 0; }
+.lbx-bar { position: absolute; left: 0; right: 0; bottom: 26px; display: flex; align-items: center; justify-content: center; gap: 14px; opacity: 0; transition: opacity .4s .15s; }
+.lbx.on .lbx-bar { opacity: 1; }
+.lbx-cap { font-size: 15px; color: rgba(255, 255, 255, .85); min-width: 14em; text-align: center; }
+.lbx-cap b { font-family: var(--serif); font-weight: 400; margin-right: 10px; color: #fff; }
+.lbx button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .06); color: #fff; cursor: pointer; }
+.lbx button:hover { border-color: rgba(255, 255, 255, .45); }
+.lbx button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.lbx .lbx-x { position: absolute; top: 18px; right: 18px; opacity: 0; transition: opacity .4s .15s; }
+.lbx.on .lbx-x { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { #screens.c-strip .tile > * { transform: none; opacity: 1; } .lbx::backdrop { transition: none; } }
 
 /* Rules: big outlined numerals */
 #rules.r-big .laws li { display: block; padding: 28px 28px 30px; }
@@ -584,14 +623,6 @@ html { font-synthesis-weight: none; }
 #arcadia.a-huge .free h2 em { color: rgba(255, 255, 255, .86); }
 /* Profit pillars on phones: labels take two lines so the pillars line up */
 @media (max-width: 860px) { #profit.p-columns .wf li > span:first-child { min-height: 2.5em; } }
-/* Screens strip: soft fade at the cut edge, arrow buttons */
-#screens.c-strip .bento { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); }
-.strip-nav { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
-.strip-nav button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--card-b); background: var(--card); color: var(--fg); cursor: pointer; transition: border-color .3s, opacity .3s; }
-.strip-nav button:hover { border-color: var(--fg-3); }
-.strip-nav button:disabled { opacity: .35; cursor: default; }
-.strip-nav button:focus-visible { outline: 2px solid var(--fg-2); outline-offset: 3px; }
-@media (hover: none) { .strip-nav { display: none; } }
 /* a soft shade behind section text so the art stays behind it, not in it */
 .sec .sh, #day.d-inscr .tl { position: relative; isolation: isolate; }
 .sec .sh::before, #day.d-inscr .tl::before { content: ""; position: absolute; inset: -48px clamp(-72px, -5vw, -12px); z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 82%, transparent) 55%, transparent); }

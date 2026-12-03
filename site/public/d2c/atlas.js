@@ -22,7 +22,6 @@
     $$(".who button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.set === w)));
     $$("[data-deep]").forEach((a) => (a.href = w === "a" ? "/d2c/agencies" : "/d2c/founders"));
     try { localStorage.setItem("aib-who", w); } catch {}
-    let n = 0; $$(".tablet").forEach((t) => { const show = !t.classList.contains(w === "a" ? "f" : "a"); t.classList.toggle("flip", show && n++ % 2 === 1); });
   };
   $$(".who button").forEach((b) => b.addEventListener("click", () => setWho(b.dataset.set)));
   let saved = null; try { saved = localStorage.getItem("aib-who"); } catch {}
@@ -30,6 +29,19 @@
 
   // ---------- Header ----------
   const hd = $(".hd");
+
+  // ---------- Light or dark ----------
+  const themeBtn = $(".theme"), themeMeta = $('meta[name="theme-color"]');
+  let light = doc.dataset.theme === "light";
+  const setTheme = (t, save) => {
+    light = t === "light";
+    doc.dataset.theme = t;
+    if (themeMeta) themeMeta.setAttribute("content", light ? "#f4f1ea" : "#070707");
+    if (themeBtn) themeBtn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    if (save) try { localStorage.setItem("aib-theme", t); } catch {}
+  };
+  setTheme(light ? "light" : "dark", false);
+  if (themeBtn) themeBtn.addEventListener("click", () => setTheme(light ? "dark" : "light", true));
 
   // ---------- Source ring ----------
   const SOURCES = ["Meta Ads", "Google Ads", "Shopify", "GA4", "Courier", "Payments", "Email + SMS", "Stock", "Product costs", "Sale calendar"];
@@ -46,9 +58,13 @@
     });
     f.addEventListener("pointerleave", () => { f.style.setProperty("--ry", "0deg"); f.style.setProperty("--rx", "0deg"); });
   });
-  // Tablets rise in
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = "none"; io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
-  if (!reduce) $$(".tablet, .split, .laws").forEach((el) => { el.style.opacity = 0; el.style.transform = "translateY(40px)"; el.style.transition = "opacity 1s cubic-bezier(.2,.7,.1,1), transform 1.2s cubic-bezier(.2,.7,.1,1)"; io.observe(el); });
+  // Cards rise in, a little staggered within each row
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  $$(".reveal").forEach((el) => {
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
+    el.style.transitionDelay = (Math.min(sibs.indexOf(el), 5) * 70) + "ms";
+    if (reduce || SNAP) el.classList.add("in"); else io.observe(el);
+  });
 
   // ---------- WebGL ----------
   const cv = $("#world");
@@ -63,10 +79,12 @@ uniform vec2 uRes, uMS;
 uniform vec4 uRect;      // statue image rect on screen, device px, top-left origin
 uniform vec3 uG;         // globe centre x, y and radius, device px
 uniform vec3 uMouse;     // x, y, strength
-uniform float uDpr, uTime, uLift, uFree, uColor, uScene, uDim, uGold, uHasB, uHasM;
+uniform float uDpr, uTime, uLift, uFree, uColor, uScene, uDim, uGold, uHasB, uHasM, uLight;   // uLight: 1 prints ink on paper
 
 const vec3 INK = vec3(.027);
 const vec3 MARBLE = vec3(.925, .914, .886);
+const vec3 PAPER = vec3(.957, .945, .918);
+const vec3 INKP = vec3(.086, .082, .071);
 const vec3 GOLD = vec3(.56, .59, .97);   // the accent: AI Blocks purple
 const vec2 GC = vec2(.4932, .1888);   // globe centre in the burdened image (uv)
 const vec2 GR = vec2(.2930, .1953);   // globe radius in the burdened image (uv)
@@ -82,17 +100,18 @@ float fbm(vec2 x){ return vnoise(x) * .6 + vnoise(x * 2.1 + 7.) * .3 + vnoise(x 
 
 vec3 statue(vec2 p, float cellH){
   vec2 uv = (p - uRect.xy) / uRect.zw;
-  vec3 col = vec3(0.);
+  vec3 bg = vec3(uLight);   // the page: black, or white paper in light mode
+  vec3 col = bg;
   if (uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) {
     vec3 a = texture2D(uA, uv).rgb;
     // the globe's old place goes dark as soon as it starts to lift
     float inOld = 1. - smoothstep(.96, 1., length((uv - GC) / GR));
-    a = mix(a, vec3(.015), inOld * smoothstep(0., .06, uLift));
+    a = mix(a, vec3(mix(.015, .97, uLight)), inOld * smoothstep(0., .06, uLift));
     vec3 b = texture2D(uB, uv).rgb;
     float pick = step(cellH * .72 + uv.y * .28 + .0005, uFree) * uHasB;   // the freed statue arrives top-down, cell by cell
     // the painted scene melts into the black page at every edge
     float fade = 1. - smoothstep(.6, 1., length((uv - vec2(.5, .53)) * vec2(1.85, 1.75)));
-    col = mix(a, b, pick) * fade * mix(1., .16, uDim);
+    col = mix(mix(bg, mix(a, b, pick), fade), bg, uDim * .84);
   }
   // the globe, wherever it is now
   vec2 q = (p - uG.xy) / uG.z;
@@ -108,7 +127,7 @@ vec3 statue(vec2 p, float cellH){
     lit = mix(lit, GOLD * 1.25, (grid * .85 + dots) * uGold * (.4 + .6 * z));
     lit += GOLD * pow(1. - z, 3.) * .9 * uGold;                     // rim light
     float edge = mix(1., smoothstep(1., .9, r), smoothstep(0., .25, uLift)); // the hands let go
-    col = mix(col, lit * mix(1., uRes.x < 760. * uDpr ? .22 : .26, uDim), edge);
+    col = mix(col, mix(lit, bg, uDim * (uRes.x < 760. * uDpr ? .78 : .74)), edge);
   }
   return col;
 }
@@ -142,7 +161,7 @@ void main(){
 
   float l = dot(col, vec3(.299, .587, .114));
   l = smoothstep(.13, .84, l);   // storm greys drop to black, so the marble reads first
-  vec3 mono = mix(INK, MARBLE, step(t + .02, l));
+  vec3 mono = mix(mix(INK, INKP, uLight), mix(MARBLE, PAPER, uLight), step(t + .02, l + uLight * .05));   // paper stays clean paper
   float n = mix(2., 6., uColor);
   vec3 qc = clamp(floor(col * n + t) / n, 0., 1.);
   float pickC = step(field * .8 + h2 * .2 + .0005, uColor * 1.25 - .12 + (t - .5) * .12);
@@ -163,7 +182,7 @@ void main(){
       const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      ["uA", "uB", "uM", "uRes", "uMS", "uRect", "uG", "uMouse", "uDpr", "uTime", "uLift", "uFree", "uColor", "uScene", "uDim", "uGold", "uHasB", "uHasM"].forEach((n) => (U[n] = gl.getUniformLocation(prog, n)));
+      ["uA", "uB", "uM", "uRes", "uMS", "uRect", "uG", "uMouse", "uDpr", "uTime", "uLift", "uFree", "uColor", "uScene", "uDim", "uGold", "uHasB", "uHasM", "uLight"].forEach((n) => (U[n] = gl.getUniformLocation(prog, n)));
       const blank = (unit) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([2, 2, 2])); return t; };
       tex.A = blank(0); tex.B = blank(1); tex.M = blank(2);
       gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uM, 2);
@@ -205,7 +224,7 @@ void main(){
   document.addEventListener("pointerleave", () => (mouse.ts = 0));
 
   // ---------- Scroll state ----------
-  const weight = $("#weight"), lux = $("#lux"), imp = $("#imperium"), arc = $("#arcadia");
+  const weight = $("#weight"), lux = $("#how"), imp = $("#imperium"), arc = $("#arcadia");
   const beats = $$(".beat"), frags = $$(".frag"), free = $(".free"), veil = $(".veil");
   const fragSeed = frags.map((f, i) => ({ el: f, d: (i * 0.037) % 0.16, rx: parseFloat(f.style.left) / 100, ry: parseFloat(f.style.top) / 100, ph: i * 1.7 }));
   const progress = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - H)); };
@@ -287,7 +306,7 @@ void main(){
       gl.uniform1f(U.uDpr, dpr); gl.uniform1f(U.uTime, t);
       gl.uniform1f(U.uLift, S.lift); gl.uniform1f(U.uFree, S.free); gl.uniform1f(U.uGold, S.gold);
       gl.uniform1f(U.uColor, S.color); gl.uniform1f(U.uScene, has.M ? S.scene : 0); gl.uniform1f(U.uDim, S.dim);
-      gl.uniform1f(U.uHasB, has.B ? 1 : 0); gl.uniform1f(U.uHasM, has.M ? 1 : 0);
+      gl.uniform1f(U.uHasB, has.B ? 1 : 0); gl.uniform1f(U.uHasM, has.M ? 1 : 0); gl.uniform1f(U.uLight, light ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     hd.classList.toggle("light", S.scene > .5);

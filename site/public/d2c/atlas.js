@@ -85,7 +85,7 @@ const vec3 INK = vec3(.027);
 const vec3 MARBLE = vec3(.925, .914, .886);
 const vec3 PAPER = vec3(.957, .945, .918);
 const vec3 INKP = vec3(.086, .082, .071);
-const vec3 GOLD = vec3(.56, .59, .97);   // the accent: AI Blocks purple
+const vec3 GOLD = vec3(.84, .70, .42);   // the accent: warm gold
 const vec2 GC = vec2(.4932, .1888);   // globe centre in the burdened image (uv)
 const vec2 GR = vec2(.2930, .1953);   // globe radius in the burdened image (uv)
 

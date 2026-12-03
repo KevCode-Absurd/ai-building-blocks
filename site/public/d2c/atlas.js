@@ -67,7 +67,7 @@ uniform float uDpr, uTime, uLift, uFree, uColor, uScene, uDim, uGold, uHasB, uHa
 
 const vec3 INK = vec3(.027);
 const vec3 MARBLE = vec3(.925, .914, .886);
-const vec3 GOLD = vec3(.83, .69, .42);
+const vec3 GOLD = vec3(.56, .59, .97);   // the accent: AI Blocks purple
 const vec2 GC = vec2(.4932, .1888);   // globe centre in the burdened image (uv)
 const vec2 GR = vec2(.2930, .1953);   // globe radius in the burdened image (uv)
 
@@ -108,7 +108,7 @@ vec3 statue(vec2 p, float cellH){
     lit = mix(lit, GOLD * 1.25, (grid * .85 + dots) * uGold * (.4 + .6 * z));
     lit += GOLD * pow(1. - z, 3.) * .9 * uGold;                     // rim light
     float edge = mix(1., smoothstep(1., .9, r), smoothstep(0., .25, uLift)); // the hands let go
-    col = mix(col, lit * mix(1., uRes.x < 760. * uDpr ? .22 : .75, uDim), edge);
+    col = mix(col, lit * mix(1., uRes.x < 760. * uDpr ? .22 : .26, uDim), edge);
   }
   return col;
 }
@@ -228,7 +228,9 @@ void main(){
     const arcIn = smooth(H, 0, arc.getBoundingClientRect().top);
     const scene = Math.max(smooth(.02, .4, a), arcIn * .0);
     const page = clamp(scrollY / Math.max(1, doc.scrollHeight - H));
-    const color = Math.max(smooth(.3, .95, page) * .35, smooth(.12, .7, a));
+    // colour is the story: hard black and white while he carries the world, colour rising from the
+    // ground as the world lifts off, warm colour once he stands free, full colour in Arcadia
+    const color = Math.max(smooth(.46, .97, q) * .62, smooth(.3, .95, page) * .35, smooth(.12, .7, a));
 
     // ease every value a little so fast scrolls stay smooth
     const k = reduce || SNAP ? 1 : .14;

@@ -538,6 +538,8 @@ html { font-synthesis-weight: none; }
 #handle .shaft .k, #handle .shaft .cg { color: var(--fg-2); }
 @media (max-width: 900px) { #handle .shaft { width: 88%; } }
 @media (max-width: 560px) { #handle .shaft { width: 92%; padding: 26px 18px 30px; } }
+#handle .shaft li { text-align: center; }
+#handle .shaft li p { max-width: 24em; margin-left: auto; margin-right: auto; text-wrap: balance; }
 
 /* Your morning: centred, with Greek keys */
 #day.d-inscr .sh { text-align: center; margin-left: auto; margin-right: auto; }

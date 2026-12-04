@@ -667,3 +667,8 @@ html { font-synthesis-weight: none; }
 @media (max-width: 1000px) { #profit.ag .money { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .bx { gap: 6px; } .bx li { padding: 9px 10px 10px; } .bx li:not(.flag) small { display: none; } .bx li:not(.flag) em { margin-top: 6px; font-size: 9px; letter-spacing: .06em; } .bx li.flag { grid-template-columns: 1fr auto; } .bx li.flag small { display: none; } .bx li.flag strong { grid-column: 2; } .vt.ab { font-size: 13px; } .vt.ab th:first-child { width: 34%; } }
 @media (prefers-reduced-motion: reduce) { .bx li { transition: none; } .bx li.flag em::before { animation: none; } }
+
+/* How we start: each step centred, like the pillars */
+#start.s-roman .step { text-align: center; align-items: center; }
+#start.s-roman .step .viz { width: 100%; }
+#start.s-roman .step p { max-width: 24em; margin-left: auto; margin-right: auto; text-wrap: balance; }

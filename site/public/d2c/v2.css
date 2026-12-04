@@ -55,8 +55,10 @@ p { margin: 0; text-wrap: pretty; }
 .hero { position: relative; padding: clamp(56px, 10vw, 112px) 0 0; text-align: center; isolation: isolate; }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: -60px 0 auto; height: 760px; background: radial-gradient(60% 50% at 50% 0%, rgba(124, 124, 255, .16), transparent 70%), radial-gradient(40% 30% at 50% 10%, rgba(255, 255, 255, .06), transparent 70%); pointer-events: none; }
 .hero::after { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 640px; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(70% 60% at 50% 0%, #000, transparent 75%); mask-image: radial-gradient(70% 60% at 50% 0%, #000, transparent 75%); opacity: .5; pointer-events: none; }
-.pill { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(255, 255, 255, .03); font-size: 13px; color: var(--fg-2); }
-.pill b { font-weight: 500; color: var(--fg); padding: 2px 9px; border-radius: 999px; background: var(--ac-soft); color: var(--ac-2); font-size: 12px; }
+.pill { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--fg-2); }
+.pill b { font-weight: 600; color: var(--fg); display: inline-flex; align-items: center; gap: 8px; }
+.pill b::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--ac); box-shadow: 0 0 12px var(--ac); }
+.pill b::after { content: ""; width: 1px; height: 12px; background: var(--line-2); margin-left: 2px; }
 .hero h1 { margin: 22px auto 0; max-width: 15ch; font-size: clamp(40px, 7.4vw, 80px); letter-spacing: -.045em; line-height: 1.02; font-weight: 600; background: linear-gradient(180deg, #fff 30%, rgba(255, 255, 255, .62)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero .sub { margin: 22px auto 0; max-width: 36em; font-size: clamp(16.5px, 1.6vw, 19px); color: var(--fg-2); line-height: 1.55; }
 .hero .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
@@ -169,7 +171,7 @@ p { margin: 0; text-wrap: pretty; }
 /* What we handle */
 .decide { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 48px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(124, 124, 255, .05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); }
 .decide b { font-size: 14px; font-weight: 600; margin-right: 6px; }
-.decide span { font-size: 13.5px; color: var(--fg-2); padding: 4px 10px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg-2); }
+.decide span { font-size: 13.5px; color: var(--fg-2); padding: 4px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg-2); }
 .cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .cols3 .card { padding: 26px 24px 18px; overflow: hidden; }
 .cols3 .card::before { content: ""; position: absolute; inset: 0 0 auto; height: 120px; background: radial-gradient(80% 100% at 0% 0%, rgba(124, 124, 255, .1), transparent 70%); pointer-events: none; }

@@ -628,3 +628,42 @@ html { font-synthesis-weight: none; }
 /* a soft shade behind section text so the art stays behind it, not in it */
 .sec .sh, #day.d-inscr .tl { position: relative; isolation: isolate; }
 .sec .sh::before, #day.d-inscr .tl::before { content: ""; position: absolute; inset: -48px clamp(-72px, -5vw, -12px); z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 82%, transparent) 55%, transparent); }
+
+/* How we start, step I: a watch face for the 30-minute call */
+.viz-call .dial { width: 124px; height: 124px; overflow: visible; }
+.viz-call .dial .tk { stroke: var(--fg-3); stroke-width: .9; stroke-linecap: round; opacity: .7; }
+.viz-call .dial .trk { fill: none; stroke: var(--line); stroke-width: 1; }
+.viz-call .dial .arc { fill: none; stroke: var(--fg); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 30 60; stroke-dashoffset: 30; transition: stroke-dashoffset 1.6s var(--ease) .2s; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--fg) 45%, transparent)); }
+.in .viz-call .dial .arc, .no-js .viz-call .dial .arc, .snap .viz-call .dial .arc { stroke-dashoffset: 0; }
+.viz-call .face { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2px; }
+.viz-call .face span, .viz-call .face small { position: static; }
+.viz-call .face span { font-size: 30px; line-height: 1; font-weight: 400; }
+.viz-call .face small { font-size: 9px; letter-spacing: .16em; }
+@media (prefers-reduced-motion: reduce) { .viz-call .dial .arc { transition: none; stroke-dashoffset: 0; } }
+
+/* Agencies: the 7am check across twelve clients, and two campaigns side by side */
+#profit.ag .money { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+.bx { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bx li { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 11px 12px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--well); opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .6s var(--ease), border-color .6s, background .6s; transition-delay: calc(var(--i) * 45ms); }
+.in .bx li, .no-js .bx li, .snap .bx li { opacity: 1; transform: none; }
+.bx b { font-size: 13.5px; font-weight: 600; color: var(--fg); }
+.bx small { font-size: 12px; color: var(--fg-3); }
+.bx em { font-style: normal; margin-top: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); display: flex; align-items: center; gap: 6px; }
+.bx em::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--fg-3); flex: none; }
+.bx li.flag { grid-column: span 3; display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 12px; }
+.bx li.flag em { grid-column: 1 / -1; grid-row: 2; margin-top: 2px; font-family: inherit; font-size: 13.5px; letter-spacing: 0; text-transform: none; color: var(--fg); }
+.bx li.flag strong { grid-column: 3; grid-row: 1; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--down); white-space: nowrap; }
+.in .bx li.flag, .no-js .bx li.flag, .snap .bx li.flag { border-color: color-mix(in srgb, var(--down) 55%, transparent); background: color-mix(in srgb, var(--down) 7%, transparent); transition-delay: calc(var(--i) * 45ms + .5s); }
+.bx li.flag em::before { background: var(--down); box-shadow: 0 0 0 0 color-mix(in srgb, var(--down) 60%, transparent); animation: beacon 2.4s ease-out infinite; }
+@keyframes beacon { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--down) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+.vt.ab th small { display: block; text-transform: none; letter-spacing: 0; font-family: var(--sans, inherit); font-size: 11.5px; color: var(--fg-3); margin-top: 3px; }
+.vt.ab th:not(:first-child), .vt.ab td:not(:first-child) { text-align: right; padding-left: 10px; }
+.vt.ab td { padding-top: 9px; padding-bottom: 9px; }
+.vt.ab tr.hl td { color: var(--fg); font-weight: 600; }
+.vt.ab tr.kp td { border-top: 1px solid var(--fg-3); padding-top: 13px; font-weight: 600; color: var(--fg); }
+.vt.ab tr.kp td.n { font-size: 15px; }
+.vt.ab tr.kp td.n.up { color: var(--up); } .vt.ab tr.kp td.n.dn { color: var(--down); }
+.vt.ab tbody tr:nth-child(5) { transition-delay: .6s; } .vt.ab tbody tr:nth-child(6) { transition-delay: .75s; } .vt.ab tbody tr:nth-child(7) { transition-delay: .9s; } .vt.ab tbody tr:nth-child(8) { transition-delay: 1.15s; }
+@media (max-width: 1000px) { #profit.ag .money { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .bx { gap: 6px; } .bx li { padding: 9px 10px 10px; } .bx li:not(.flag) small { display: none; } .bx li:not(.flag) em { margin-top: 6px; font-size: 9px; letter-spacing: .06em; } .bx li.flag { grid-template-columns: 1fr auto; } .bx li.flag small { display: none; } .bx li.flag strong { grid-column: 2; } .vt.ab { font-size: 13px; } .vt.ab th:first-child { width: 34%; } }
+@media (prefers-reduced-motion: reduce) { .bx li { transition: none; } .bx li.flag em::before { animation: none; } }

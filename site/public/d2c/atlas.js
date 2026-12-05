@@ -392,7 +392,7 @@ void main(){
     const sw = sh * 2 / 3;
     const cx = mobile ? W * .5 : W * .69;
     const drop = S.lift * H * (mobile ? .12 : .2);
-    const rx = cx - sw / 2, ry = (mobile ? H * .09 : H * .075) + drop + Math.sin(t * .6) * 2;
+    const rx = cx - sw / 2, ry = (mobile ? mix(H * .44, H * .07, smooth(0, H * .45, scrollY)) : H * .075) + drop + Math.sin(t * .6) * 2;
     const g0x = rx + .4932 * sw, g0y = ry + .1888 * sh, g0r = .293 * sw;
     const e = S.lift;
     const gr = mix(g0r, (mobile ? H * .085 : H * .11) * ts, e);
@@ -562,7 +562,7 @@ void main(){
   const hcta = $(".hd .btn"), ft = $(".ft");
   const bar = document.createElement("div");
   bar.className = "callbar";
-  if (hcta) bar.innerHTML = `<a class="btn btn-m" href="${hcta.getAttribute("href")}">Book a call <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
+  if (hcta) bar.innerHTML = `<a class="btn btn-m" href="${hcta.getAttribute("href")}" target="_blank" rel="noopener noreferrer">Book a call <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
   document.body.appendChild(bar);
 
   let rq = 0;

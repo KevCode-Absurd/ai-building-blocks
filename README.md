@@ -1,87 +1,84 @@
-# AI Blocks (useaiblocks.com)
+# AI Blocks (`useaiblocks.com`)
 
-A **free, evergreen library** of AI building blocks for any business. It isn't only skills: it has prompts, skills, workflows, agents, minds, AI specialists and mini tools. Each comes ready-made, with a plain how-to guide for setting it up yourself. Every listing comes with:
-- a plain-words explanation and a real before and after
-- the right model for the job, with its cost
-- downloads that run in Claude, ChatGPT, Codex or any AI
-- a safety badge, and credit to the original when it came from elsewhere
+**An open library of ~5,500 reusable AI skills, workflows, agents, specialist packs, and mini tools — backed by a live public MCP server and golden-task role evals.**
 
-Blocks that passed the safety scan and have a real input and output sample are marked Tested. Imported ones say "Imported, not yet tested".
+[![Live Site](https://img.shields.io/badge/Live-useaiblocks.com-111111?style=flat-square)](https://useaiblocks.com/)
+[![MCP](https://img.shields.io/badge/MCP-%2Fmcp%20Public%20Server-0A66C2?style=flat-square)](docs/public-mcp/outcome-delivery.md)
+[![Stack](https://img.shields.io/badge/Stack-Preact%20%7C%20TypeScript%20%7C%20Cloudflare%20Workers%20%7C%20D1-374151?style=flat-square)](#folder-map)
 
-> **Status (2026-11-02): live at useaiblocks.com since 22 Oct 2026.** The catalogue source holds about 5,500 items: 3,781 skills, 598 workflows, 462 agents, 180 prompts and 505 minds, plus 70 mini tools. `site/public/data/blocks.json` is built from these by `npm run index` and leaves out anything in `catalogue-items/quarantine.yaml`.
+Live at **[useaiblocks.com](https://useaiblocks.com/)**. Every listing comes with a plain-English explanation, real before/after samples, recommended model and cost tier, safety scan status, and downloadable configs for Claude, ChatGPT, Codex, and other AI tools.
 
-## What's new
+---
 
-**AI specialists (30 Oct to 2 Nov).** Every agent and workflow in the library is now an AI specialist at `/roles`, with its own expertise, checks and a worked example. Pick one and download its base pack before you set up any task. The pack holds the setup files, the full source methods it relies on, licences and pinned hashes. Focused setups cover React, Shopify themes and CRM records. `tools/eval-roles.mjs` tests specialists on their own golden tasks, and `tools/role-feedback.mjs` adds reviewed lessons. Details: [docs/public-mcp/base-specialist-packs.md](docs/public-mcp/base-specialist-packs.md).
+## Public MCP Server, Specialist Packs & Evals
 
-**Outcome delivery (30 Oct to 2 Nov).** The MCP server now helps the user's own AI go from a problem to a measured result. It scopes the request, finds gaps in the evidence, ranks recommendations the user picks from, plans a specialist team with checked handoffs, and records the experiment. Plans are built from research, not fixed playbooks. Business results stay "intended" until measured. Details: [docs/public-mcp/outcome-delivery.md](docs/public-mcp/outcome-delivery.md).
+- **Public & Private MCP (`/mcp`):** Exposes catalogue search, skills, workflows, workflow planning, and specialist tools (`find_specialist`, `prepare_specialist`). Signed-in users can save private versioned workflows, memory, and team checkpoints accessible directly from their AI; teams can also expose a company MCP.
+- **Outcome-Delivery Planning ([docs](docs/public-mcp/outcome-delivery.md)):** Guides a user's AI from raw problem to measured result — scoping the request, identifying evidence gaps, ranking options, composing a specialist team with checked handoffs, and logging experiments (keeping outcomes marked `"intended"` until measured).
+- **Downloadable AI Specialists (`/roles`, [docs](docs/public-mcp/base-specialist-packs.md)):** Every agent and workflow is packaged as a specialist with setup files, source methods, licences, pinned hashes, and worked examples (including focused packs for React, Shopify themes, and CRM records).
+- **Automated Role Evals & Feedback Loops:** `tools/eval-roles.mjs` benchmarks specialists against golden tasks; `tools/role-feedback.mjs` incorporates reviewed lessons; safety scanning quarantines unsafe or prompt-injection-prone imports (`catalogue-items/quarantine.yaml`).
 
-**MCP and saved work (29 to 30 Oct).** The public MCP server (`/mcp`) has search, items, skills, workflows, workflow planning and specialist tools (`find_specialist`, `prepare_specialist`). Signed-in users can save private versioned workflows, memory and team checkpoints and reach them from their AI. A company MCP serves a team's own items.
+---
 
-**Quality and release (27 to 31 Oct).** A content pass fixed inputs, prerequisites, licence notes, credits and documented APIs across the catalogue. Builds are reproducible across clean runners and time zones. `tools/release.mjs` runs the ordered production release. Mobile pages, Minds and skill pages open with less startup work.
+## Catalogue Architecture (~5,500+ Items)
 
-**Earlier:** Agency Agents (25 Oct, 283 imported agent profiles with skill adapters and pinned sources), Minds (23 Oct, 505 minds you can use alone or seat as an advisory council) and Apps (19 Oct, example app tours at `/apps` and the starter pack in [app-starter/](app-starter/)).
-
-## How it's organised
-
-| Layer | What's in it |
+| Layer | Contents |
 |---|---|
-| **General library** | Listings any business can use: prompts, skills, workflows and agents, each with a setup guide |
-| **Industry boards** | /ecommerce first, /saas next: focused versions, comments and advice. Job-role boards (marketing, finance, operations, product) come later |
-| **Minds** | 505 minds for everyday and work tasks. Use one alone or seat an advisory council |
-| **AI specialists** | Every agent and workflow as a downloadable specialist with expertise, checks and a worked example |
-| **Tools** | Plain guides to AI tools, plus **mini tools**: free calculators that work on the site, as a download, in a sheet, inside your own AI, or embedded |
-| **Apps** | Example app tours and a starter pack that turns skills and workflows into an app with sign-in and teams |
+| **General Library** | 3,781 skills, 598 workflows, 462 agents, and 180 prompts with plain-language setup guides and real input/output examples. |
+| **Industry Boards** | Focused industry overlays (`/ecommerce`, `/saas`) adding domain fields, thresholds, and examples without forking base blocks. |
+| **AI Specialists (`/roles`)** | Agents and workflows packaged with pinned source methods, verification checks, and golden-task evals. |
+| **Minds** | 505 specialist minds usable solo or seated together as an advisory council. |
+| **Mini Tools** | 70 free single-formula calculators runnable on-site, downloadable, in spreadsheets, or inside an AI workflow. |
+| **Apps (`/apps`)** | Interactive example app tours plus a starter kit ([app-starter/](app-starter/)) for turning workflows into multi-user apps. |
 
-Filters are job, type, level (Beginner to Expert), board and tool. A board version adds the industry's fields, examples, thresholds and wording. It never forks the general listing.
+---
 
-**Simple by default.** Every job is a ladder: by hand → ask → connect → save → schedule → mini app → full app → share → act. People see only their next step.
+## Quick Start (Local Development)
 
-**Free first.** There's no paywall at the start. Workflow composition with AI needs a free account. Money comes later, one stream at a time: affiliates, advertising, consulting, memberships, premium workflows and a creator marketplace (70/30).
-
-We also bring in good skills from GitHub and elsewhere. We check them for malware and prompt injection, then credit, improve and explain them ([how](docs/IMPORTING-SKILLS.md)).
-
-## Start here
-
-| Read | What it is |
-|---|---|
-| [RULES.md](RULES.md) | Ground rules for anyone, person or AI agent, working in this repo |
-| [site/README.md](site/README.md) | The website: build, test, Cloudflare deploy, crawl files, the workflow composer |
-| [tools/README.md](tools/README.md) | The command-line tools that check, build and test the catalogue |
-| [catalogue-items/README.md](catalogue-items/README.md) | How catalogue items are laid out |
-| [docs/QUALITY-BAR.md](docs/QUALITY-BAR.md) | What every item page must meet |
-| [docs/WRITING.md](docs/WRITING.md), [docs/PAGE-FORMAT.md](docs/PAGE-FORMAT.md) | How pages are written and structured |
-| [docs/public-mcp/](docs/public-mcp/) | Specialist packs and outcome delivery through MCP |
-| [docs/APPS-PRD.md](docs/APPS-PRD.md) | The Apps section and starter pack |
-| [NOTICE.md](NOTICE.md) | Credits and licences for imported items |
-
-## Folder map
-
-```
-catalogue-items/   the product: one folder per item, each with item.yaml
-  general/         listings any business can use
-  ecommerce/       the /ecommerce board
-  imported/        openly licensed skills, copied as they are, with credit
-  agents/          agents, including Agency Agents imports
-  orchestrators/   ready workflows that chain blocks
-  minds/           minds and their roster
-  _types.yaml      shared input/output types, so parts connect
-  _models.yaml     model classes (cheap / mid / top / routed) mapped to today's models
-site/              the website (Preact, TypeScript, Vite, Cloudflare Workers, D1)
-tools/             check, build, import, test and release tools
-mini-tools/        free calculators, one formula file each
-app-starter/       the app starter pack
-example-app-site/  the saved example app tour
-brand/             brand guide, copywriting and exports
-docs/              quality bar, writing rules, page format, MCP and app docs
-```
-
-To build and run the site locally, use Node 22:
+Requires **Node.js 22+**:
 
 ```bash
-cd site && npm ci && npm run dev
+cd site
+npm ci
+npm run dev
 ```
 
-## Relationship to other repos
+To rebuild the indexed catalogue (`site/public/data/blocks.json`, excluding quarantined items):
 
-- **[Creative Engine](https://github.com/KevCode-Absurd/creative-engine)** is a read-only source of tested methods. We copy those methods in, repackage them and record where each came from. Creative Engine is never edited from here.
+```bash
+npm run index
+```
+
+---
+
+## Folder Map
+
+```text
+catalogue-items/   Structured YAML definitions (one folder per item)
+  general/         Cross-industry skills, prompts, and workflows
+  ecommerce/       /ecommerce board overlays and domain items
+  imported/        Safety-scanned open-source skills with attribution
+  agents/          Agent profiles and skill adapters
+  orchestrators/   Multi-step workflows chaining typed blocks
+  minds/           505 advisory minds and roster
+  _types.yaml      Shared input/output schemas so blocks compose cleanly
+  _models.yaml     Model tiers (cheap / mid / top / routed) mapped to current models
+site/              Web app & MCP server (Preact, TypeScript, Vite, Cloudflare Workers, D1)
+tools/             Index builder, safety checks, golden-task evals (eval-roles.mjs), release pipeline
+mini-tools/        Standalone single-formula calculators
+app-starter/       Starter kit for turning workflows into hosted apps
+docs/              Quality bar, writing standards, MCP specs, and Apps PRD
+```
+
+---
+
+## Key Documentation
+
+| Document | Purpose |
+|---|---|
+| [docs/public-mcp/outcome-delivery.md](docs/public-mcp/outcome-delivery.md) | MCP outcome-delivery protocol and experiment tracking |
+| [docs/public-mcp/base-specialist-packs.md](docs/public-mcp/base-specialist-packs.md) | Specialist pack format, pinned hashes, and eval workflow |
+| [site/README.md](site/README.md) | Frontend build, tests, Cloudflare deploy, and workflow composer |
+| [tools/README.md](tools/README.md) | CLI tools for validation, indexing, role evals, and releases |
+| [docs/QUALITY-BAR.md](docs/QUALITY-BAR.md) | Verification gates and safety criteria for published items |
+| [docs/IMPORTING-SKILLS.md](docs/IMPORTING-SKILLS.md) | Malware/prompt-injection screening and attribution workflow |
+| [RULES.md](RULES.md) · [NOTICE.md](NOTICE.md) | Contributor/agent ground rules and third-party licences |

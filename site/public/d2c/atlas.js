@@ -32,7 +32,7 @@
     doc.dataset.theme = t;
     if (themeMeta) themeMeta.setAttribute("content", light ? "#f4f1ea" : "#08080b");
     if (themeBtn) themeBtn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
-    if (save) try { localStorage.setItem("aib-theme", t); } catch {}
+    if (save) try { localStorage.setItem("aib-atlas-theme", t); } catch {}
   };
   setTheme(light ? "light" : "dark", false);
   if (themeBtn) themeBtn.addEventListener("click", () => setTheme(light ? "dark" : "light", true));
@@ -583,7 +583,7 @@ void main(){
   onScroll();
 
   // ---------- Card tilt glint ----------
-  $$(".panel, .step, .laws li, #screens .tile, .qa, .hero .scroll.s-glass .sheet").forEach((el) => {
+  $$(".panel, .step, .laws li, #screens .tile, .qa, .hero .scroll.s-glass .sheet, .deliv-card, .mode-card").forEach((el) => {
     el.classList.add("tilt");
     const move = (e) => {
       const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, m = Math.min(3.2, 760 / r.width);

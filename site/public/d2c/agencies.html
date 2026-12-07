@@ -24,12 +24,14 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://useaiblocks.com/#organization","name":"AI Blocks","url":"https://useaiblocks.com/","logo":"https://useaiblocks.com/og/logo.png"},{"@type":"WebSite","@id":"https://useaiblocks.com/#website","url":"https://useaiblocks.com/","name":"AI Blocks","publisher":{"@id":"https://useaiblocks.com/#organization"}},{"@type":"WebPage","@id":"https://useaiblocks.com/d2c/agencies#page","url":"https://useaiblocks.com/d2c/agencies","name":"Atlas AI for ad agencies: more brands, same team | AI Blocks","description":"Run more D2C brands with the same team. Audit every client on real profit by 7am, onboard faster, draft reviews, and close more retainers.","isPartOf":{"@id":"https://useaiblocks.com/#website"},"breadcrumb":{"@id":"https://useaiblocks.com/d2c/agencies#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://useaiblocks.com/d2c/agencies#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://useaiblocks.com/"},{"@type":"ListItem","position":2,"name":"Atlas AI for agencies","item":"https://useaiblocks.com/d2c/agencies"}]}]}</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/italiana.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/d2c/atlas-img/hero.webp" as="image" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="/d2c/atlas.css" />
   <script defer src="/d2c/atlas.js"></script>
 </head>
 <body>
 <script src="/d2c/atlas-theme.js"></script>
+<a class="sr" href="#main">Skip to main content</a>
 <canvas id="world" aria-hidden="true"></canvas>
 <div class="fallback" aria-hidden="true"><img src="/d2c/atlas-img/hero.webp" alt="" width="768" height="1152" /></div>
 <canvas id="petals" aria-hidden="true"></canvas>
@@ -120,7 +122,7 @@
           <li style="--i:4"><b>Brand 05</b><small>Sneakers</small><em>On track</em></li>
           <li style="--i:5"><b>Brand 06</b><small>Tea</small><em>On track</em></li>
           <li style="--i:6"><b>Brand 07</b><small>Home decor</small><em>On track</em></li>
-          <li class="flag" style="--i:7"><b>Brand 08</b><small>Haircare</small><em>Sold-out product still getting ad spend</em><strong>$820 at stake this week</strong></li>
+          <li class="flag" style="--i:7"><b>Brand 08</b><small>Haircare</small><em>Broken link &amp; sold-out item caught before spend burned</em><strong>$820 at stake this week</strong></li>
           <li style="--i:8"><b>Brand 09</b><small>Supplements</small><em>On track</em></li>
           <li style="--i:9"><b>Brand 10</b><small>Kidswear</small><em>On track</em></li>
           <li style="--i:10"><b>Brand 11</b><small>Candles</small><em>On track</em></li>
@@ -148,7 +150,7 @@
     </div>
   </section>
 
-  <!-- What you get: Pure Agency Outcomes + Local/Cloud + 7am Triage -->
+  <!-- What you get: Pure Agency Outcomes + Local/Cloud + 7am Priority Brief -->
   <section class="sec" id="get">
     <header class="sh reveal">
       <span class="mono">What your agency gets</span>
@@ -174,8 +176,8 @@
       <article class="deliv-card reveal">
         <div class="deliv-head"><span class="num">III</span><span class="deliv-tag">Faster onboarding</span></div>
         <h3>Onboard new brands in hours, not weeks</h3>
-        <p>Connect a new client's store, ad accounts, Metabase reports, or cost sheets and hand them a branded Day-1 profit audit showing where money was leaking before your kickoff call even starts.</p>
-        <div class="fact-bar"><span class="fact-chip"><b>Outcome</b> Day-1 wow factor</span><span class="fact-chip"><b>Speed</b> Onboard in hours</span><span class="fact-chip"><b>Fit</b> Works with any stack</span></div>
+        <p>Connect a new client's store, ad accounts, custom reports, or cost sheets and hand them a branded Day-1 profit audit showing where money was leaking before your kickoff call even starts.</p>
+        <div class="fact-bar"><span class="fact-chip"><b>Outcome</b> Day-1 wow factor</span><span class="fact-chip"><b>Speed</b> Onboard in hours</span><span class="fact-chip"><b>Fit</b> Works with your tools</span></div>
       </article>
 
       <article class="deliv-card reveal">
@@ -194,8 +196,8 @@
           <p>Keep every client file, report, and sales call inside hardware your agency owns, with fast desktop access for your team.</p>
           <ul class="mode-list">
             <li><span><b>Switch clients in a click</b> - every brand stays completely separated from every other brand.</span></li>
-            <li><span><b>No client dev wait</b> - works with Shopify, WooCommerce, Meta, Google, Metabase reports, or simple spreadsheets.</span></li>
-            <li><span><b>No per-seat software bloat</b> - built to scale with your roster, not punish you for growing your team.</span></li>
+            <li><span><b>No client dev wait</b> - works with Shopify, WooCommerce, Meta, Google, custom reports, or simple spreadsheets.</span></li>
+            <li><span><b>No paying extra for every team member</b> - built to scale with your roster, not punish you for growing your team.</span></li>
           </ul>
         </article>
 
@@ -214,15 +216,15 @@
 
     <div class="panel brief-panel reveal">
       <header>
-        <div><h3>Example 7:00am Agency Triage Brief</h3><p>What greets your buyers before standup. Nine healthy accounts stay quiet so your team acts fast on the three that matter.</p></div>
+        <div><h3>Example 7:00am Agency Priority Brief</h3><p>What greets your buyers before standup. Nine healthy accounts stay quiet so your team acts fast on the three that matter.</p></div>
         <span class="ex">Example output</span>
       </header>
       <ul class="brief-list">
         <li class="brief-item">
           <span class="p-tag p0">Urgent &middot; Brand 12</span>
           <div class="brief-body">
-            <b>Store purchase tracking dropped 68% overnight (Snacks)</b>
-            <span>Budget increases are automatically held so your buyer never scales blind while tracking is fixed.</span>
+            <b>Profit dipped 24% overnight - diagnosed in seconds (Snacks)</b>
+            <span>Tracking drop isolated immediately; budget increases stay automatically held so your buyer never scales blind.</span>
           </div>
           <div class="brief-act dn"><strong>Raises held</strong><span>Protected</span></div>
         </li>
@@ -230,14 +232,14 @@
           <span class="p-tag p0">Urgent &middot; Brand 04</span>
           <div class="brief-body">
             <b>Gifting campaign losing $1,700/wk after product costs &amp; returns (Jewelry)</b>
-            <span>Meta shows 2.4x ROAS, but real break-even is 2.9x. Pause move is ready for one-tap buyer approval.</span>
+            <span>Meta shows 2.4x ROAS, but break-even is 2.9x. 4 new ads stay shielded in their first 72 hours while losing ads wait for pause.</span>
           </div>
           <div class="brief-act dn"><strong>Saves $1,700/wk</strong><span>Buyer queue</span></div>
         </li>
         <li class="brief-item">
-          <span class="p-tag p1">Protect &middot; Brand 08</span>
+          <span class="p-tag p1">Leak Guard &middot; Brand 08</span>
           <div class="brief-body">
-            <b>Best-seller sold out, still spending $820/wk on Meta (Haircare)</b>
+            <b>Broken link, sold-out item &amp; expired sale promo caught before spend burned (Haircare)</b>
             <span>Caught before the client noticed. Ready to pause and shift budget to the top in-stock product.</span>
           </div>
           <div class="brief-act dn"><strong>Saves $820/wk</strong><span>Tap to swap</span></div>
@@ -245,8 +247,8 @@
         <li class="brief-item">
           <span class="p-tag p2">Ready &middot; Standup</span>
           <div class="brief-body">
-            <b>Monday client reviews drafted for 12 brands &middot; 3 sales calls coached</b>
-            <span>Buyers just add strategic notes; sales lead gets clear coaching points backed by exact call quotes.</span>
+            <b>Weekly 3-move creative reads, paused campaign drafts &amp; Monday reviews ready for 12 brands</b>
+            <span>Buyers add strategy notes in minutes; sales lead gets clear call coaching backed by exact quotes.</span>
           </div>
           <div class="brief-act up"><strong>Hours saved</strong><span>Ready now</span></div>
         </li>
@@ -270,24 +272,25 @@
         <svg class="pediment" viewBox="0 0 1200 96" preserveAspectRatio="none" aria-hidden="true"><path d="M4 94 L600 4 L1196 94 Z"/><path d="M60 88 L600 16 L1140 88"/></svg>
         <div class="frieze"><span class="cap">Your team focuses on</span><ul><li>Client strategy</li><li>Creative direction</li><li>Yes or no on every move</li><li>Winning &amp; keeping retainers</li></ul></div>
       </div>
+      <svg aria-hidden="true" style="display:none"><symbol id="col-cap" viewBox="0 0 400 74"><rect x="6" y="2" width="388" height="11"/><path d="M40 17 H360"/><path d="M40.0 17.0 L33.6 18.2 L27.9 21.0 L23.2 25.2 L19.7 30.3 L17.8 36.0 L17.4 42.0 L18.5 47.7 L21.1 52.9 L24.9 57.1 L29.5 60.2 L34.7 61.9 L40.0 62.2 L45.1 61.1 L49.7 58.8 L53.5 55.5 L56.1 51.3 L57.6 46.7 L57.8 42.0 L56.8 37.5 L54.8 33.5 L51.8 30.2 L48.1 27.9 L44.1 26.7 L40.0 26.6 L36.1 27.5 L32.7 29.3 L29.9 31.9 L28.0 35.1 L27.0 38.5 L26.9 42.0 L27.8 45.3 L29.4 48.1 L31.6 50.4 L34.3 51.9 L37.1 52.7 L40.0 52.7 L42.7 51.9 L44.9 50.5 L46.7 48.7 L47.9 46.5 L48.4 44.2 L48.3 42.0 L47.6 40.0 L46.5 38.3 L45.0 37.0 L43.3 36.2 L41.6 35.9 L40.0 36.1 L38.6 36.7 L37.5 37.6 L36.7 38.7 L36.3 39.9 L36.2 41.0 L36.5 42.0"/><path d="M360.0 17.0 L366.4 18.2 L372.1 21.0 L376.8 25.2 L380.3 30.3 L382.2 36.0 L382.6 42.0 L381.5 47.7 L378.9 52.9 L375.1 57.1 L370.5 60.2 L365.3 61.9 L360.0 62.2 L354.9 61.1 L350.3 58.8 L346.5 55.5 L343.9 51.3 L342.4 46.7 L342.2 42.0 L343.2 37.5 L345.2 33.5 L348.2 30.2 L351.9 27.9 L355.9 26.7 L360.0 26.6 L363.9 27.5 L367.3 29.3 L370.1 31.9 L372.0 35.1 L373.0 38.5 L373.1 42.0 L372.2 45.3 L370.6 48.1 L368.4 50.4 L365.7 51.9 L362.9 52.7 L360.0 52.7 L357.3 51.9 L355.1 50.5 L353.3 48.7 L352.1 46.5 L351.6 44.2 L351.7 42.0 L352.4 40.0 L353.5 38.3 L355.0 37.0 L356.7 36.2 L358.4 35.9 L360.0 36.1 L361.4 36.7 L362.5 37.6 L363.3 38.7 L363.7 39.9 L363.8 41.0 L363.5 42.0"/><path d="M66 18 Q200 52 334 18"/><path d="M92 25 q8 10 16 0 M136 30 q8 10 16 0 M184 33 q8 10 16 0 M232 30 q8 10 16 0 M276 25 q8 10 16 0"/><path d="M40 66 H360 M40 72 H360"/></symbol></svg>
       <div class="cols">
         <div class="col reveal">
-          <svg class="capital" viewBox="0 0 400 74" aria-hidden="true"><rect x="6" y="2" width="388" height="11"/><path d="M40 17 H360"/><path d="M40.0 17.0 L33.6 18.2 L27.9 21.0 L23.2 25.2 L19.7 30.3 L17.8 36.0 L17.4 42.0 L18.5 47.7 L21.1 52.9 L24.9 57.1 L29.5 60.2 L34.7 61.9 L40.0 62.2 L45.1 61.1 L49.7 58.8 L53.5 55.5 L56.1 51.3 L57.6 46.7 L57.8 42.0 L56.8 37.5 L54.8 33.5 L51.8 30.2 L48.1 27.9 L44.1 26.7 L40.0 26.6 L36.1 27.5 L32.7 29.3 L29.9 31.9 L28.0 35.1 L27.0 38.5 L26.9 42.0 L27.8 45.3 L29.4 48.1 L31.6 50.4 L34.3 51.9 L37.1 52.7 L40.0 52.7 L42.7 51.9 L44.9 50.5 L46.7 48.7 L47.9 46.5 L48.4 44.2 L48.3 42.0 L47.6 40.0 L46.5 38.3 L45.0 37.0 L43.3 36.2 L41.6 35.9 L40.0 36.1 L38.6 36.7 L37.5 37.6 L36.7 38.7 L36.3 39.9 L36.2 41.0 L36.5 42.0"/><path d="M360.0 17.0 L366.4 18.2 L372.1 21.0 L376.8 25.2 L380.3 30.3 L382.2 36.0 L382.6 42.0 L381.5 47.7 L378.9 52.9 L375.1 57.1 L370.5 60.2 L365.3 61.9 L360.0 62.2 L354.9 61.1 L350.3 58.8 L346.5 55.5 L343.9 51.3 L342.4 46.7 L342.2 42.0 L343.2 37.5 L345.2 33.5 L348.2 30.2 L351.9 27.9 L355.9 26.7 L360.0 26.6 L363.9 27.5 L367.3 29.3 L370.1 31.9 L372.0 35.1 L373.0 38.5 L373.1 42.0 L372.2 45.3 L370.6 48.1 L368.4 50.4 L365.7 51.9 L362.9 52.7 L360.0 52.7 L357.3 51.9 L355.1 50.5 L353.3 48.7 L352.1 46.5 L351.6 44.2 L351.7 42.0 L352.4 40.0 L353.5 38.3 L355.0 37.0 L356.7 36.2 L358.4 35.9 L360.0 36.1 L361.4 36.7 L362.5 37.6 L363.3 38.7 L363.7 39.9 L363.8 41.0 L363.5 42.0"/><path d="M66 18 Q200 52 334 18"/><path d="M92 25 q8 10 16 0 M136 30 q8 10 16 0 M184 33 q8 10 16 0 M232 30 q8 10 16 0 M276 25 q8 10 16 0"/><path d="M40 66 H360 M40 72 H360"/></svg>
+          <svg class="capital" viewBox="0 0 400 74" aria-hidden="true"><use href="#col-cap"/></svg>
           <div class="shaft">
             <span class="k mono">Pillar I</span>
             <h3 class="cap">Deliver</h3>
             <p class="cg">Make every media buyer 10x sharper</p>
             <ul>
-              <li><h4>7am profit checks</h4><p>Every client audited on real profit across Meta and Google, with ranked pause, scale, and wasted-keyword cuts ready.</p></li>
-              <li><h4>Smarter budget shifts</h4><p>See monthly pacing across Meta, Google, and real store sales so budget always moves to the highest-margin winners.</p></li>
-              <li><h4>Winning creative briefs</h4><p>Fresh static concepts and video scripts drafted from the formats and hooks bringing back the highest real profit.</p></li>
-              <li><h4>Stock &amp; tracking alerts</h4><p>Sold-out best-sellers burning spend and broken tracking get caught before a client ever messages you.</p></li>
+              <li><h4>7am profit checks &amp; 72-hour ad shield</h4><p>Audits every client on real profit, shields new ads for 72 hours so winners aren't cut early, and ranks pause and scale moves.</p></li>
+              <li><h4>Concept spend &amp; weekly 3-move read</h4><p>Shows which ad ideas actually print profit per client and hands buyers 3 clear creative moves every week.</p></li>
+              <li><h4>Always-on leak guard &amp; drop diagnosis</h4><p>Catches broken links, sold-out sizes, missing promo end-dates, and tracking drops before a client ever messages you.</p></li>
+              <li><h4>Safe draft-only campaign launches</h4><p>Builds new Meta campaigns as pre-checked, paused drafts following each client's naming and safety rules before a buyer publishes.</p></li>
             </ul>
           </div>
           <svg class="base" viewBox="0 0 400 44" aria-hidden="true"><path d="M40 2 H360"/><rect x="28" y="6" width="344" height="13" rx="6.5"/><rect x="18" y="22" width="364" height="9" rx="4.5"/><rect x="6" y="34" width="388" height="9"/></svg>
         </div>
         <div class="col reveal">
-          <svg class="capital" viewBox="0 0 400 74" aria-hidden="true"><rect x="6" y="2" width="388" height="11"/><path d="M40 17 H360"/><path d="M40.0 17.0 L33.6 18.2 L27.9 21.0 L23.2 25.2 L19.7 30.3 L17.8 36.0 L17.4 42.0 L18.5 47.7 L21.1 52.9 L24.9 57.1 L29.5 60.2 L34.7 61.9 L40.0 62.2 L45.1 61.1 L49.7 58.8 L53.5 55.5 L56.1 51.3 L57.6 46.7 L57.8 42.0 L56.8 37.5 L54.8 33.5 L51.8 30.2 L48.1 27.9 L44.1 26.7 L40.0 26.6 L36.1 27.5 L32.7 29.3 L29.9 31.9 L28.0 35.1 L27.0 38.5 L26.9 42.0 L27.8 45.3 L29.4 48.1 L31.6 50.4 L34.3 51.9 L37.1 52.7 L40.0 52.7 L42.7 51.9 L44.9 50.5 L46.7 48.7 L47.9 46.5 L48.4 44.2 L48.3 42.0 L47.6 40.0 L46.5 38.3 L45.0 37.0 L43.3 36.2 L41.6 35.9 L40.0 36.1 L38.6 36.7 L37.5 37.6 L36.7 38.7 L36.3 39.9 L36.2 41.0 L36.5 42.0"/><path d="M360.0 17.0 L366.4 18.2 L372.1 21.0 L376.8 25.2 L380.3 30.3 L382.2 36.0 L382.6 42.0 L381.5 47.7 L378.9 52.9 L375.1 57.1 L370.5 60.2 L365.3 61.9 L360.0 62.2 L354.9 61.1 L350.3 58.8 L346.5 55.5 L343.9 51.3 L342.4 46.7 L342.2 42.0 L343.2 37.5 L345.2 33.5 L348.2 30.2 L351.9 27.9 L355.9 26.7 L360.0 26.6 L363.9 27.5 L367.3 29.3 L370.1 31.9 L372.0 35.1 L373.0 38.5 L373.1 42.0 L372.2 45.3 L370.6 48.1 L368.4 50.4 L365.7 51.9 L362.9 52.7 L360.0 52.7 L357.3 51.9 L355.1 50.5 L353.3 48.7 L352.1 46.5 L351.6 44.2 L351.7 42.0 L352.4 40.0 L353.5 38.3 L355.0 37.0 L356.7 36.2 L358.4 35.9 L360.0 36.1 L361.4 36.7 L362.5 37.6 L363.3 38.7 L363.7 39.9 L363.8 41.0 L363.5 42.0"/><path d="M66 18 Q200 52 334 18"/><path d="M92 25 q8 10 16 0 M136 30 q8 10 16 0 M184 33 q8 10 16 0 M232 30 q8 10 16 0 M276 25 q8 10 16 0"/><path d="M40 66 H360 M40 72 H360"/></svg>
+          <svg class="capital" viewBox="0 0 400 74" aria-hidden="true"><use href="#col-cap"/></svg>
           <div class="shaft">
             <span class="k mono">Pillar II</span>
             <h3 class="cap">Retain</h3>
@@ -302,7 +305,7 @@
           <svg class="base" viewBox="0 0 400 44" aria-hidden="true"><path d="M40 2 H360"/><rect x="28" y="6" width="344" height="13" rx="6.5"/><rect x="18" y="22" width="364" height="9" rx="4.5"/><rect x="6" y="34" width="388" height="9"/></svg>
         </div>
         <div class="col reveal">
-          <svg class="capital" viewBox="0 0 400 74" aria-hidden="true"><rect x="6" y="2" width="388" height="11"/><path d="M40 17 H360"/><path d="M40.0 17.0 L33.6 18.2 L27.9 21.0 L23.2 25.2 L19.7 30.3 L17.8 36.0 L17.4 42.0 L18.5 47.7 L21.1 52.9 L24.9 57.1 L29.5 60.2 L34.7 61.9 L40.0 62.2 L45.1 61.1 L49.7 58.8 L53.5 55.5 L56.1 51.3 L57.6 46.7 L57.8 42.0 L56.8 37.5 L54.8 33.5 L51.8 30.2 L48.1 27.9 L44.1 26.7 L40.0 26.6 L36.1 27.5 L32.7 29.3 L29.9 31.9 L28.0 35.1 L27.0 38.5 L26.9 42.0 L27.8 45.3 L29.4 48.1 L31.6 50.4 L34.3 51.9 L37.1 52.7 L40.0 52.7 L42.7 51.9 L44.9 50.5 L46.7 48.7 L47.9 46.5 L48.4 44.2 L48.3 42.0 L47.6 40.0 L46.5 38.3 L45.0 37.0 L43.3 36.2 L41.6 35.9 L40.0 36.1 L38.6 36.7 L37.5 37.6 L36.7 38.7 L36.3 39.9 L36.2 41.0 L36.5 42.0"/><path d="M360.0 17.0 L366.4 18.2 L372.1 21.0 L376.8 25.2 L380.3 30.3 L382.2 36.0 L382.6 42.0 L381.5 47.7 L378.9 52.9 L375.1 57.1 L370.5 60.2 L365.3 61.9 L360.0 62.2 L354.9 61.1 L350.3 58.8 L346.5 55.5 L343.9 51.3 L342.4 46.7 L342.2 42.0 L343.2 37.5 L345.2 33.5 L348.2 30.2 L351.9 27.9 L355.9 26.7 L360.0 26.6 L363.9 27.5 L367.3 29.3 L370.1 31.9 L372.0 35.1 L373.0 38.5 L373.1 42.0 L372.2 45.3 L370.6 48.1 L368.4 50.4 L365.7 51.9 L362.9 52.7 L360.0 52.7 L357.3 51.9 L355.1 50.5 L353.3 48.7 L352.1 46.5 L351.6 44.2 L351.7 42.0 L352.4 40.0 L353.5 38.3 L355.0 37.0 L356.7 36.2 L358.4 35.9 L360.0 36.1 L361.4 36.7 L362.5 37.6 L363.3 38.7 L363.7 39.9 L363.8 41.0 L363.5 42.0"/><path d="M66 18 Q200 52 334 18"/><path d="M92 25 q8 10 16 0 M136 30 q8 10 16 0 M184 33 q8 10 16 0 M232 30 q8 10 16 0 M276 25 q8 10 16 0"/><path d="M40 66 H360 M40 72 H360"/></svg>
+          <svg class="capital" viewBox="0 0 400 74" aria-hidden="true"><use href="#col-cap"/></svg>
           <div class="shaft">
             <span class="k mono">Pillar III</span>
             <h3 class="cap">Win</h3>
@@ -329,21 +332,20 @@
     </header>
 
     <div class="screen-pills" role="tablist" aria-label="Jump to agency screen">
-      <button type="button" class="screen-pill on"><b>I</b> Profit Ads View</button>
-      <button type="button" class="screen-pill"><b>II</b> Buyer Queue</button>
-      <button type="button" class="screen-pill"><b>III</b> Kill or Scale</button>
-      <button type="button" class="screen-pill"><b>IV</b> Sales Pipeline</button>
-      <button type="button" class="screen-pill"><b>V</b> Call Coaching</button>
-      <button type="button" class="screen-pill"><b>VI</b> Format Profit</button>
+      <button type="button" role="tab" aria-selected="true" class="screen-pill on"><b>I</b> Profit Ads View</button>
+      <button type="button" role="tab" aria-selected="false" class="screen-pill"><b>II</b> Buyer Queue</button>
+      <button type="button" role="tab" aria-selected="false" class="screen-pill"><b>III</b> Kill or Scale</button>
+      <button type="button" role="tab" aria-selected="false" class="screen-pill"><b>IV</b> Sales Pipeline</button>
+      <button type="button" role="tab" aria-selected="false" class="screen-pill"><b>V</b> Call Coaching</button>
+      <button type="button" role="tab" aria-selected="false" class="screen-pill"><b>VI</b> Concept Profit</button>
     </div>
 
     <div class="bento" tabindex="0" role="region" aria-label="Agency app screens, scroll or drag sideways">
       <article class="tile reveal" data-n="I">
         <span class="tn mono">I</span>
         <h3>Manage ads on real profit, not guesswork</h3>
-        <p>See every campaign's spend, ROAS, real profit per ad dollar, and recommended next move side by side.</p>
-        <div class="fact-bar"><span class="fact-chip"><b>Account ROAS</b> 3.67x</span><span class="fact-chip"><b>Real Profit / $1</b> 1.77x</span><span class="fact-chip"><b>Outcome</b> Smarter scaling</span></div>
-        <p class="tile-outcome"><b>What your buyers get:</b> Make faster, higher-profit budget calls across every client without exporting a single spreadsheet.</p>
+        <p>Make faster, higher-profit budget calls across every client with spend, ROAS, real profit per dollar, and paused drafts side by side.</p>
+        <div class="fact-bar"><span class="fact-chip"><b>Account ROAS</b> 3.67x</span><span class="fact-chip"><b>Real Profit / $1</b> 1.77x</span><span class="fact-chip"><b>Launches</b> Paused drafts</span></div>
         <button class="shot" type="button" data-full="/d2c/shots/v2/manager-2296" aria-label="Inspect larger: Manage ads on real profit, not guesswork">
           <picture><source type="image/avif" srcset="/d2c/shots/v2/manager-800.avif 800w, /d2c/shots/v2/manager-1200.avif 1200w, /d2c/shots/v2/manager-1600.avif 1600w" sizes="(max-width: 640px) 86vw, 780px" /><img src="/d2c/shots/v2/manager-1200.webp" srcset="/d2c/shots/v2/manager-800.webp 800w, /d2c/shots/v2/manager-1200.webp 1200w, /d2c/shots/v2/manager-1600.webp 1600w" sizes="(max-width: 640px) 86vw, 780px" alt="Ads Manager screen showing campaigns with spend, ROAS, real profit per ad dollar, and scale calls" width="1148" height="610" loading="lazy" decoding="async" draggable="false" /></picture>
           <span class="shot-zoom-tag">Inspect screen</span>
@@ -353,9 +355,8 @@
       <article class="tile reveal" data-n="II">
         <span class="tn mono">II</span>
         <h3>Clear every client's top moves in minutes</h3>
-        <p>Pause, scale, and budget proposals ranked by exact dollars at stake, with safety checks and 1-click undo.</p>
-        <div class="fact-bar"><span class="fact-chip"><b>Top Move</b> +$1,030</span><span class="fact-chip"><b>Efficiency</b> 10x faster triage</span><span class="fact-chip"><b>Safety</b> 1-click undo</span></div>
-        <p class="tile-outcome"><b>What your buyers get:</b> Finish morning account checks before 9:30am so each buyer can manage more retainers cleanly.</p>
+        <p>Finish morning account checks before 9:30am with ranked pause, scale, and leak-guard calls backed by 72-hour protection and 1-click undo.</p>
+        <div class="fact-bar"><span class="fact-chip"><b>Top Move</b> +$1,030</span><span class="fact-chip"><b>Speed</b> 10x faster morning checks</span><span class="fact-chip"><b>Shield</b> 72h new-ad protection</span></div>
         <button class="shot" type="button" data-full="/d2c/shots/v2/actions-2296" aria-label="Inspect larger: Clear every client's top moves in minutes">
           <picture><source type="image/avif" srcset="/d2c/shots/v2/actions-800.avif 800w, /d2c/shots/v2/actions-1200.avif 1200w, /d2c/shots/v2/actions-1600.avif 1600w" sizes="(max-width: 640px) 86vw, 780px" /><img src="/d2c/shots/v2/actions-1200.webp" srcset="/d2c/shots/v2/actions-800.webp 800w, /d2c/shots/v2/actions-1200.webp 1200w, /d2c/shots/v2/actions-1600.webp 1600w" sizes="(max-width: 640px) 86vw, 780px" alt="Buyer approval queue with ranked proposals and exact money at stake" width="1148" height="610" loading="lazy" decoding="async" draggable="false" /></picture>
           <span class="shot-zoom-tag">Inspect screen</span>
@@ -365,9 +366,8 @@
       <article class="tile reveal" data-n="III">
         <span class="tn mono">III</span>
         <h3>Show clients what to kill and what to scale on Day 1</h3>
-        <p>Every ad mapped against the brand's real target CPA so wasted spend jumps off the page instantly.</p>
-        <div class="fact-bar"><span class="fact-chip"><b>Scale Zone</b> 80% spend</span><span class="fact-chip"><b>Wasted</b> $816 spotted</span><span class="fact-chip"><b>Target CPA</b> $23</span></div>
-        <p class="tile-outcome"><b>What your agency gets:</b> Win instant founder trust on kickoff calls and prove every cut with clean visual evidence.</p>
+        <p>Every ad mapped against real target CPA with instant drop diagnosis so your buyers win founder trust with clean visual proof.</p>
+        <div class="fact-bar"><span class="fact-chip"><b>Scale Zone</b> 80% spend</span><span class="fact-chip"><b>Wasted</b> $816 spotted</span><span class="fact-chip"><b>Clarity</b> Instant drop diagnosis</span></div>
         <button class="shot" type="button" data-full="/d2c/shots/v2/lessons-2296" aria-label="Inspect larger: Show clients what to kill and what to scale on Day 1">
           <picture><source type="image/avif" srcset="/d2c/shots/v2/lessons-800.avif 800w, /d2c/shots/v2/lessons-1200.avif 1200w, /d2c/shots/v2/lessons-1600.avif 1600w" sizes="(max-width: 640px) 86vw, 780px" /><img src="/d2c/shots/v2/lessons-1200.webp" srcset="/d2c/shots/v2/lessons-800.webp 800w, /d2c/shots/v2/lessons-1200.webp 1200w, /d2c/shots/v2/lessons-1600.webp 1600w" sizes="(max-width: 640px) 86vw, 780px" alt="Kill-or-scale chart across 86 ads comparing cost per purchase against target CPA" width="1148" height="610" loading="lazy" decoding="async" draggable="false" /></picture>
           <span class="shot-zoom-tag">Inspect screen</span>
@@ -377,9 +377,8 @@
       <article class="tile reveal" data-n="IV">
         <span class="tn mono">IV</span>
         <h3>Never let a warm retainer lead go cold</h3>
-        <p>Today's booked calls, overdue follow-ups, open proposals, and client onboarding links all in one view.</p>
+        <p>Close more prospects without messy sheets - booked calls, overdue follow-ups, proposals, and one-click onboarding links in one view.</p>
         <div class="fact-bar"><span class="fact-chip"><b>Open Deals</b> 12 leads</span><span class="fact-chip"><b>Won Month</b> 2 retainers</span><span class="fact-chip"><b>Outcome</b> Faster onboarding</span></div>
-        <p class="tile-outcome"><b>What your agency gets:</b> Close more prospects without messy spreadsheets and onboard signed clients in one click.</p>
         <button class="shot" type="button" data-full="/d2c/shots/v2/crm-today-2296" aria-label="Inspect larger: Never let a warm retainer lead go cold">
           <picture><source type="image/avif" srcset="/d2c/shots/v2/crm-today-800.avif 800w, /d2c/shots/v2/crm-today-1200.avif 1200w, /d2c/shots/v2/crm-today-1600.avif 1600w" sizes="(max-width: 640px) 86vw, 780px" /><img src="/d2c/shots/v2/crm-today-1200.webp" srcset="/d2c/shots/v2/crm-today-800.webp 800w, /d2c/shots/v2/crm-today-1200.webp 1200w, /d2c/shots/v2/crm-today-1600.webp 1600w" sizes="(max-width: 640px) 86vw, 780px" alt="Agency sales screen showing calls booked today, late follow-ups, and active pipeline" width="1148" height="610" loading="lazy" decoding="async" draggable="false" /></picture>
           <span class="shot-zoom-tag">Inspect screen</span>
@@ -389,21 +388,19 @@
       <article class="tile reveal" data-n="V">
         <span class="tn mono">V</span>
         <h3>Lift rep close rates without listening to hours of calls</h3>
-        <p>Every discovery and proposal call scored 0 to 100 against your sales playbook, backed by exact quotes.</p>
+        <p>Coach reps in 5 minutes a week with every discovery call scored 0 to 100 against your sales playbook and backed by exact quotes.</p>
         <div class="fact-bar"><span class="fact-chip"><b>Calls Reviewed</b> 37 calls</span><span class="fact-chip"><b>Proof</b> Exact quotes</span><span class="fact-chip"><b>Outcome</b> Higher close rate</span></div>
-        <p class="tile-outcome"><b>What your agency gets:</b> Coach sales reps in 5 minutes a week using real call moments so more discovery calls turn into retainers.</p>
         <button class="shot" type="button" data-full="/d2c/shots/v2/crm-calls-2296" aria-label="Inspect larger: Lift rep close rates without listening to hours of calls">
-          <picture><source type="image/avif" srcset="/d2c/shots/v2/crm-calls-800.avif 800w, /d2c/shots/v2/crm-calls-1200.avif 1200w, /d2c/shots/v2/crm-calls-1600.avif 1600w" sizes="(max-width: 640px) 86vw, 780px" /><img src="/d2c/shots/v2/crm-calls-1200.webp" srcset="/d2c/shots/v2/crm-calls-800.webp 800w, /d2c/shots/v2/crm-calls-1200.webp 1200w, /d2c/shots/v2/crm-calls-1600.webp 1600w" sizes="(max-width: 640px) 86vw, 780px" alt="Agency call coaching screen showing recorded discovery calls scored against your rubric" width="1148" height="610" loading="lazy" decoding="async" draggable="false" /></picture>
+          <picture><source type="image/avif" srcset="/d2c/shots/v2/crm-calls-800.avif 800w, /d2c/shots/v2/crm-calls-1200.avif 1200w, /d2c/shots/v2/crm-calls-1600.avif 1600w" sizes="(max-width: 640px) 86vw, 780px" /><img src="/d2c/shots/v2/crm-calls-1200.webp" srcset="/d2c/shots/v2/crm-calls-800.webp 800w, /d2c/shots/v2/crm-calls-1200.webp 1200w, /d2c/shots/v2/crm-calls-1600.webp 1600w" sizes="(max-width: 640px) 86vw, 780px" alt="Agency call coaching screen showing recorded discovery calls scored against your sales playbook" width="1148" height="610" loading="lazy" decoding="async" draggable="false" /></picture>
           <span class="shot-zoom-tag">Inspect screen</span>
         </button>
       </article>
 
       <article class="tile reveal" data-n="VI">
         <span class="tn mono">VI</span>
-        <h3>Brief winning creatives backed by real profit</h3>
-        <p>See which ad formats, audiences, and placements earn the highest real profit per dollar spent.</p>
-        <div class="fact-bar"><span class="fact-chip"><b>Metric</b> Profit / $1 spent</span><span class="fact-chip"><b>View</b> Format &amp; Audience</span><span class="fact-chip"><b>Outcome</b> Faster winners</span></div>
-        <p class="tile-outcome"><b>What your buyers get:</b> Stop briefing random creative tests and double down on the formats actually growing client revenue.</p>
+        <h3>Brief winning concepts backed by real profit</h3>
+        <p>See concept-level spend share, winning formats, and weekly 3-move creative reads so buyers scale what actually grows client profit.</p>
+        <div class="fact-bar"><span class="fact-chip"><b>Clarity</b> Concept-level spend</span><span class="fact-chip"><b>Cadence</b> Weekly 3-move read</span><span class="fact-chip"><b>Outcome</b> Faster winners</span></div>
         <button class="shot" type="button" data-full="/d2c/shots/v2/analysis-2296" aria-label="Inspect larger: Brief winning creatives backed by real profit">
           <picture><source type="image/avif" srcset="/d2c/shots/v2/analysis-800.avif 800w, /d2c/shots/v2/analysis-1200.avif 1200w, /d2c/shots/v2/analysis-1600.avif 1600w" sizes="(max-width: 640px) 86vw, 780px" /><img src="/d2c/shots/v2/analysis-1200.webp" srcset="/d2c/shots/v2/analysis-800.webp 800w, /d2c/shots/v2/analysis-1200.webp 1200w, /d2c/shots/v2/analysis-1600.webp 1600w" sizes="(max-width: 640px) 86vw, 780px" alt="Creative and format analysis screen showing real profit per dollar spent by format and placement" width="1148" height="610" loading="lazy" decoding="async" draggable="false" /></picture>
           <span class="shot-zoom-tag">Inspect screen</span>
@@ -432,7 +429,7 @@
         <div class="viz viz-connect" aria-hidden="true"><span>Meta</span><span>Google</span><span>Store</span><span>Brand 01</span><span>Brand 02</span><b class="node">ATLAS</b></div>
         <span class="n mono">Step 2</span>
         <h3>2-client view-only pilot</h3>
-        <p>We connect two clients cleanly (even if they use Metabase or spreadsheets) and train your buyers.</p>
+        <p>We connect two clients cleanly (even if they use custom reports or spreadsheets) and train your buyers.</p>
       </li>
       <li class="step reveal">
         <div class="viz viz-pdf" aria-hidden="true"><div class="doc"><b>Brand 02: what to fix first</b><i></i><i></i><i class="r"></i><i></i></div></div>
@@ -458,9 +455,9 @@
     </header>
     <ol class="tl reveal">
       <li><time>Overnight</time><div><b>Every client closes cleanly</b><span>Store sales, refunds, costs, and ad spend settle automatically for each brand with zero manual pulls.</span></div></li>
-      <li><time>07:00</time><div><b>Uniform multi-brand audit</b><span>Profit, pacing, stock, and tracking are checked the exact same way on every client before your team logs in.</span></div></li>
+      <li><time>07:00</time><div><b>Uniform multi-brand leak &amp; profit audit</b><span>Broken links, sold-out items, missing promo end-dates, tracking health, and sudden profit drops are checked identically on every client.</span></div></li>
       <li class="you"><time>09:00</time><div><b>One short buyer queue</b><span>Brands on track stay quiet. Only the moves that save or grow real dollars arrive for one-tap approval.</span></div></li>
-      <li><time>Monday</time><div><b>Client reviews &amp; rep coaching ready</b><span>Weekly client summaries and sales rep coaching notes are ready before your Monday standup even starts.</span></div></li>
+      <li><time>Monday</time><div><b>Weekly 3-move reads, drafts &amp; rep coaching ready</b><span>Concept-level creative reads, paused launch drafts, client summaries, and rep coaching notes are ready before Monday standup.</span></div></li>
     </ol>
   </section>
 
@@ -472,11 +469,11 @@
       <p class="lede">Six hard safety rules built into the product so your client accounts and reputation stay protected.</p>
     </header>
     <ol class="laws">
-      <li class="reveal"><span class="num">I</span><b>Starts view-only</b><span>Every new client starts completely read-only so you deliver Day-1 profit proof with zero account risk.</span></li>
+      <li class="reveal"><span class="num">I</span><b>Starts view-only</b><span>Every new client starts completely view-only so you deliver Day-1 profit proof with zero account risk.</span></li>
       <li class="reveal"><span class="num">II</span><b>Nothing moves without a buyer's yes</b><span>Every pause or scale waits for your team's approval and includes one-click undo if you ever change course.</span></li>
-      <li class="reveal"><span class="num">III</span><b>Safe budget limits on every account</b><span>Budgets never jump more than 20% at a time, never exceed a client's cap, and silent platform auto-edits stay off.</span></li>
+      <li class="reveal"><span class="num">III</span><b>72-hour ad shield &amp; leak guard</b><span>New ads stay protected for 72 hours; broken links, sold-out items, and missing promo end-dates get caught early; budgets never jump over 20%.</span></li>
       <li class="reveal"><span class="num">IV</span><b>Every client kept strictly separate</b><span>One client's data, winning creatives, and learnings can never cross into another client's workspace.</span></li>
-      <li class="reveal"><span class="num">V</span><b>Drafts only &amp; consent-first calls</b><span>Client emails, pages, and follow-ups stay drafts. Sales call coaching stays off until recording consent is confirmed.</span></li>
+      <li class="reveal"><span class="num">V</span><b>Draft-only launches &amp; consent-first calls</b><span>New Meta campaigns, emails, and pages stay paused drafts until published. Call coaching stays off until recording consent is confirmed.</span></li>
       <li class="reveal"><span class="num">VI</span><b>Your agency stays in control</b><span>Run it in-house or in your own 24/7 cloud setup. Your clients see only the branded reports and access you choose to share.</span></li>
     </ol>
   </section>
@@ -489,7 +486,7 @@
     </header>
     <div class="qa reveal">
       <details><summary>How does this help us handle more clients without hiring?</summary><p>Instead of each buyer spending hours opening ad accounts, exporting sheets, and building Friday decks, every client is checked before 7am and Monday reviews are already drafted. Buyers focus only on flagged accounts, creative direction, and client calls.</p></details>
-      <details><summary>What if a client uses Metabase, spreadsheets, or a custom store?</summary><p>No problem and no waiting weeks for their developer. It works with Shopify, WooCommerce, Meta Ads, Google Ads, shipping platforms, Metabase reports, Google Sheets cost lists, or simple exports.</p></details>
+      <details><summary>What if a client uses custom reports, spreadsheets, or a custom store?</summary><p>No problem and no waiting weeks for their developer. It works with Shopify, WooCommerce, Meta Ads, Google Ads, shipping platforms, custom reports, Google Sheets cost lists, or simple exports.</p></details>
       <details><summary>Do we run this in our office or 24/7 in the cloud?</summary><p>Whichever fits your agency best. Keep everything on your agency's own computer or server, or turn on the 24/7 cloud option so distributed buyers log into one live workspace from anywhere.</p></details>
       <details><summary>Can one client's data or winning ads ever reach another client?</summary><p>Never. Every brand is kept completely separate with its own workspace, brand guide, and history. Nothing ever crosses between clients.</p></details>
       <details><summary>What do our clients see?</summary><p>Only what you share with them: branded Day-1 profit audits, Monday reviews, or view-only logins if you choose. Your agency owns the client relationship 100%.</p></details>

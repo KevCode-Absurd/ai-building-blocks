@@ -134,6 +134,16 @@
 /og/*
   Cache-Control: public, max-age=86400
 
+# Atlas AI D2C pages: fast static caching with background revalidation
+/d2c/atlas-img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/d2c/shots/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/d2c/*.css
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/d2c/*.js
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
 # Supporting package files are downloads, never executable pages on this origin.
 # These paths have at least three segments; public item pages keep their normal headers.
 /skills/:slug/:file

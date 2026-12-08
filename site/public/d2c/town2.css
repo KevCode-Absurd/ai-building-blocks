@@ -632,3 +632,9 @@ html[data-font="atlas"] body.v2 h1,html[data-font="atlas"] body.v2 h2,html[data-
 .v2 .stat:hover,.v2 .ql:hover,.v2 .truths li:hover,.v2 .src li:hover{translate:0 -4px}
 @media (max-width:700px){.client-sign{top:9%;font-size:9px}.r-leak{width:32px}}
 @media (prefers-reduced-motion:reduce){.r-zz,.r-alert,.r-leak,.cs-v.flip,.roster-g li.done,.roster-say.pop{animation:none}.rv{opacity:1;transform:none}}
+/* Skyfin, the legendary sky whale over the closing town */
+.dawn.skyfin{aspect-ratio:177/107}
+.close .dawn.skyfin{--bw:clamp(120px,13vw,220px)}
+.dawn.skyfin .dq{background-image:url("/d2c/v2town/x/skyfin.webp");animation-duration:1s}
+.dawn.skyfin .trail{display:none}
+[data-theme="night"] .dawn.skyfin .dq{filter:drop-shadow(0 0 .9cqw rgba(140,255,210,.7))}

@@ -41,6 +41,7 @@
     this.stage = stage;
     this.layer = $(".actors", stage);
     this.scale = (opts && opts.scale) || 2;
+    this.roads = !!(opts && opts.roads);   /* people here walk on the roads only (v2town/roads.js) */
     this.actors = [];
     this.active = false;
     worlds.push(this);
@@ -64,6 +65,8 @@
   function Actor(world, sprite, x, y, o) {
     this.w = world; this.sprite = sprite; this.x = x; this.y = y;
     this.speed = o.speed || 60; this.path = []; this.done = null; this.dir = 1; this.paused = false;
+    this.road = !o.html && !o.offRoad && (o.road || world.roads) && !!window.TOWN_PATHS;
+    if (this.road) { var p0 = window.TOWN_PATHS.onRoad([x, y]); this.x = p0[0]; this.y = p0[1]; }
     var el;
     if (o.html) {
       el = document.createElement("div");
@@ -95,7 +98,12 @@
   Actor.prototype.go = function (pts, speed) {
     var self = this;
     if (speed) this.speed = speed;
-    this.path = pts.map(function (p) { return [p[0], p[1]]; });
+    if (this.road) {   /* each leg follows the roads; a start off the road steps onto it first */
+      var P = window.TOWN_PATHS, cur = [this.x, this.y], out = [];
+      if (!P.isRoad(this.x, this.y)) { cur = P.onRoad(cur); this.x = cur[0]; this.y = cur[1]; this.place(); }
+      pts.forEach(function (p) { out = out.concat(P.route(cur, p)); cur = p; });
+      this.path = out;
+    } else this.path = pts.map(function (p) { return [p[0], p[1]]; });
     if (reduce) { var last = this.path[this.path.length - 1]; if (last) { this.x = last[0]; this.y = last[1]; } this.path = []; this.place(); return sleep(30); }
     this.el.classList.add("walk"); this.el.classList.remove("idle");
     return new Promise(function (res) { self.done = res; });
@@ -106,6 +114,8 @@
     if (Math.abs(dx) > 1) this.face(dx < 0 ? -1 : 1);
     if (dist <= step) { this.x = t[0]; this.y = t[1]; this.path.shift(); }
     else { this.x += dx / dist * step; this.y += dy / dist * step; }
+    var tr = this.trail || (this.trail = []), lt = tr[tr.length - 1];   /* footsteps, for a pet that follows */
+    if (!lt || Math.hypot(this.x - lt[0], this.y - lt[1]) > 4) { tr.push([this.x, this.y]); if (tr.length > 40) tr.shift(); }
     this.place();
     if (!this.path.length) {
       this.el.classList.remove("walk"); this.el.classList.add("idle");
@@ -151,7 +161,20 @@
       for (var j = 0; j < w.actors.length; j++) {
         var a = w.actors[j];
         if (a.lead) {
-          var tx = a.lead.x - a.lead.dir * a.fx, ty = a.lead.y + a.fy, dx = tx - a.x, dy = ty - a.y, d = Math.hypot(dx, dy);
+          var tx = a.lead.x - a.lead.dir * a.fx, ty = a.lead.y + a.fy;
+          if (a.road) {   /* on the roads a pet trots along its person's own footsteps */
+            var tr = a.lead.trail || [], need = a.fx, px = a.lead.x, py = a.lead.y;
+            if (tr.length) {
+              tx = px; ty = py;
+              for (var q = tr.length - 1; q >= 0 && need > 0; q--) {
+                var seg = Math.hypot(px - tr[q][0], py - tr[q][1]);
+                if (seg >= need) { tx = px + (tr[q][0] - px) * need / seg; ty = py + (tr[q][1] - py) * need / seg; need = 0; }
+                else { need -= seg; tx = px = tr[q][0]; ty = py = tr[q][1]; }
+              }
+              ty += a.fy;
+            } else if (!window.TOWN_PATHS.isRoad(tx, ty)) { tx = a.lead.x; ty = a.lead.y + a.fy; }
+          }
+          var dx = tx - a.x, dy = ty - a.y, d = Math.hypot(dx, dy);
           if (d > 2) {
             var sp = Math.max(40, d * 3) * dt;
             if (Math.abs(dx) > 1) a.face(dx < 0 ? -1 : 1);
@@ -309,16 +332,16 @@
 
   /* ---------------- hero town ---------------- */
   var stage = $("#hero-stage");
-  var hero = new World(stage, { scale: 2 });
+  var hero = new World(stage, { scale: 2, roads: 1 });
   var spotsEl = $("#spots"), packEl = $("#packets");
   spotsEl.innerHTML = BLD.map(function (b) {
     return '<button class="spot" type="button" data-b="' + b.id + '" aria-label="' + b.n + ": " + b.sub + '" style="--x0:' + b.box[0] + ";--y0:" + b.box[1] + ";--x1:" + b.box[2] + ";--y1:" + b.box[3] + ";--sy:" + b.sy + (b.sx ? ";--sx:" + b.sx : "") + '"><span class="sp-sign' + (b.hq ? " sp-sign-hq" : "") + '">' + logo(b.logo) + b.n + "</span></button>";
   }).join("");
 
   var H = {};
-  function person(id, x, y) {
+  function person(id, x, y, o) {
     var c = CR[id];
-    var a = hero.add(c.s, x, y, { tap: 1, label: "Talk to " + c.n + ", " + c.role, shadow: 1 });
+    var a = hero.add(c.s, x, y, { tap: 1, label: "Talk to " + c.n + ", " + c.role, shadow: 1, offRoad: o && o.offRoad });
     a.crew = c; H[id] = a; return a;
   }
   person("atlas", 795, 402).patrol([[795, 402, 4200], [765, 455, 3000], [735, 402, 3600], [765, 455, 2600]]);
@@ -330,19 +353,19 @@
   person("coco", 245, 560).patrol([[245, 560, 3400], [262, 612, 0], [450, 630, 0], [520, 520, 0], [535, 474, 3400], [520, 520, 0], [450, 630, 0], [262, 612, 0]]);
   person("wren", 990, 482).patrol([[990, 482, 4200], [930, 500, 3000], [1030, 470, 2600]]);
   person("sable", 1100, 878).patrol([[1100, 878, 4000], [1040, 902, 2600], [1150, 902, 2200]]);
-  person("bram", 150, 132).patrol([[150, 132, 2600], [222, 150, 2200], [110, 150, 2000]]);
+  person("bram", 150, 132, { offRoad: 1 });   /* on watch at the top of the tower */
   person("kit", 830, 410);
   person("you", 1440, 872);
   var pets = [["mossy", "atlas", 24], ["parrot", "remy", 24, 0, 18], ["mole", "juno", 24], ["piggy", "penny", 22], ["boxcrab", "otto", 24], ["moth", "pip", 22, 0, 22], ["slime", "coco", 24], ["bookworm", "wren", 24], ["foxlet", "sable", 24], ["owl", "bram", 22, 0, 24], ["crane", "kit", 24, 0, 20], ["sheep", "you", 30]];
   var PA = {};
   pets.forEach(function (p) {
     var owner = H[p[1]], c = CR[p[1]];
-    var a = hero.add(p[0], owner.x - p[2], owner.y + (p[3] || 0), { tap: 1, label: c.petn + ", " + c.n + "'s buddy", lift: p[4] || 0, shadow: !p[4] });
+    var a = hero.add(p[0], owner.x - p[2], owner.y + (p[3] || 0), { tap: 1, label: c.petn + ", " + c.n + "'s buddy", lift: p[4] || 0, shadow: !p[4], offRoad: p[1] === "bram" });
     a.buddy = { n: c.petn, of: c, sprite: p[0] };
     a.follow(owner, p[2], p[3] || 0);
     PA[p[1]] = a;
   });
-  PA.you.lead = null; PA.you.x = 1472; PA.you.y = 878; PA.you.place(); PA.you.face(-1);
+  PA.you.lead = null; (function () { var q = window.TOWN_PATHS ? window.TOWN_PATHS.onRoad([1472, 878]) : [1472, 878]; PA.you.x = q[0]; PA.you.y = q[1]; })(); PA.you.place(); PA.you.face(-1);
 
   /* shoppers walk into the store and come out with a bag */
   var SHOP_IN = [
@@ -631,13 +654,6 @@
   heroBird.el.addEventListener("click", function () {
     openTalk({ face: "/d2c/v2town/x/dawnquill-face.webp", name: "Dawnquill", role: "The legendary bird of Atlas Town", pages: ["Dawnquill! The legendary bird of Atlas Town.", "Locals say it only flies over when every number in town agrees: the store, the ads, the costs and the bank.", "Since Atlas HQ put one database behind every screen, it shows up most mornings."], acts: [{ label: "See the one database", fn: function () { $("#truth").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); } }] }, null, heroBird.el);
   });
-  /* Emberlark, the second legendary bird, skims low over the rooftops the other way */
-  var emberBird = makeBird(stage, { tap: 1, dur: 9500, y: 70, amp: 1.4, dir: -1, cls: "ember", label: "Emberlark, the second legendary bird. Tap to talk." });
-  emberBird.el.style.setProperty("--bw", "6cqw");
-  emberBird.el.addEventListener("click", function () {
-    openTalk({ face: "/d2c/v2town/x/emberlark-face.webp", name: "Emberlark", role: "The second legendary bird of Atlas Town", pages: ["Emberlark! It skims the rooftops, low and fast.", "It only shows up when the crew catches a leak before it burns money: a sold-out size, a broken link or tracking that stopped counting.", "Want to see one get caught? It happens at 9am."], acts: [{ label: "See the 9am turn", fn: function () { $("#nine").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); } }] }, null, emberBird.el);
-  });
-  if (!reduce) (async function emberLoop() { await sleep(19000); for (;;) { await hero.until(); await flyBird(emberBird, 66 + Math.random() * 10); await sleep(38000 + Math.random() * 22000); } })();
   if (!reduce) (async function birdLoop() { await sleep(7000); for (;;) { await hero.until(); await flyBird(heroBird, 8 + Math.random() * 10); await sleep(32000 + Math.random() * 20000); } })();
 
   /* ---------------- inside the app: the real screens ---------------- */
@@ -779,7 +795,7 @@
   function startAfter() {
     if (afterCast.length) { afterCast.forEach(function (a) { a.el.style.display = ""; }); return; }
     RUNNERS.forEach(function (d, i) {
-      var r = ROUTES[d[0]], a = route.add(d[1], r[0][0], r[0][1], { scale: 2.4 });
+      var r = ROUTES[d[0]], a = route.add(d[1], r[0][0], r[0][1], { scale: 2.4, road: 1 });
       afterCast.push(a); a.el.style.transition = "opacity .3s";
       (async function loop() {
         await sleep(i * 450);
@@ -1368,11 +1384,15 @@
   var close = new World($("#close-stage"), { scale: 2.6 });
   var line = ["mayor", "adbuyer", "scout", "clerk", "keeper", "postie", "painter", "librarian", "oracle", "watch", "courier", "founder"];
   var CA = line.map(function (s, i) { return close.add(s, 500 + i * 49, 640); });
-  var closeBird = makeBird(close.layer, { dur: 9000, y: 44, amp: 3 });
+  /* Skyfin, the second legendary: a sky whale that glides over the town at the end of the page */
+  var closeBird = makeBird($("#close-stage"), { tap: 1, dur: 12000, y: 80, amp: 2.4, cls: "skyfin", label: "Skyfin, the legendary sky whale. Tap to talk." });
+  closeBird.el.addEventListener("click", function () {
+    openTalk({ face: "/d2c/v2town/x/skyfin-face.webp", name: "Skyfin", role: "The legendary sky whale of Atlas Town", pages: ["Skyfin! The legendary sky whale of Atlas Town.", "It glides over at the end of a good day: every call made, nothing leaking, the brief ready for 9am.", "Want days like that? Book a call and we'll walk through your numbers."], acts: [{ label: "Meet the crew", fn: function () { $("#crew").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); } }] }, null, closeBird.el);
+  });
   (async function () {
     for (;;) {
       await close.until();
-      if (reduce) { await sleep(4000); } else await flyBird(closeBird, 40 + Math.random() * 10);
+      if (reduce) { await sleep(4000); } else await flyBird(closeBird, 76 + Math.random() * 8);
       CA[CA.length - 1].emote("♥", 1400);
       await CA[0].say("See you at 9am.", 2200);
       await sleep(2500);

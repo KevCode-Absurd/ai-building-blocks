@@ -32,7 +32,7 @@
     doc.dataset.theme = t;
     if (themeMeta) themeMeta.setAttribute("content", light ? "#f4f1ea" : "#08080b");
     if (themeBtn) themeBtn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
-    if (save) try { localStorage.setItem("aib-atlas-theme", t); } catch {}
+    if (save) try { localStorage.setItem("aib-atlas-theme-v2", t); } catch {}
   };
   setTheme(light ? "light" : "dark", false);
   if (themeBtn) themeBtn.addEventListener("click", () => setTheme(light ? "dark" : "light", true));

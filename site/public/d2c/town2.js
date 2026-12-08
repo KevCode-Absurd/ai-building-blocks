@@ -125,6 +125,7 @@
       var r = b.getBoundingClientRect(), R = stg.getBoundingClientRect(), sh = 0;
       if (r.left < R.left + 6) sh = R.left + 6 - r.left; else if (r.right > R.right - 6) sh = R.right - 6 - r.right;
       if (sh) b.style.marginLeft = sh + "px";
+      if (r.bottom - b.offsetHeight - 14 < R.top + 6) b.classList.add("below");
     });
     clearTimeout(this._t);
     this._t = setTimeout(function () { b.classList.remove("on"); }, ms || 2400);
@@ -206,6 +207,15 @@
       chat: ["Brief goes out at 9.", "Three calls today."] }
   ];
   var CR = {}; CREW.forEach(function (c) { CR[c.id] = c; });
+  /* the agency page runs the same town for every client brand */
+  var AGENCY = document.body.dataset.aud === "agency";
+  if (AGENCY) {
+    var me = CR.you;
+    me.role = "The agency lead"; me.say = "I set the standard. The crew runs it on every client.";
+    me.watch = "Every client, every buyer, every retainer"; me.hand = "A yes or a no from the right buyer";
+    me.run = "A few minutes per buyer at 9am"; me.get = "Buyers who look after more clients, with time for strategy";
+    me.rule = "Nothing goes live on a client account without a buyer's yes.";
+  }
   var BUDDY = {
     mossy: "Hexling hums when the numbers agree.", parrot: "Blazcaw squawks the moment spend jumps.", mole: "Burrowlens digs up search terms that waste money.",
     piggy: "Coinbuck keeps every coin counted.", boxcrab: "Cratecrab counts boxes all day long.", moth: "Envelynx carries drafts. It never sends them.",
@@ -597,11 +607,11 @@
   var BIRDS = [];
   function makeBird(layer, opts) {
     var el = document.createElement(opts.tap ? "button" : "div");
-    el.className = "dawn" + (opts.tap ? " tap" : "");
-    if (opts.tap) { el.type = "button"; el.setAttribute("aria-label", "Dawnquill, the legendary bird. Tap to talk."); el.tabIndex = -1; } else el.setAttribute("aria-hidden", "true");
+    el.className = "dawn" + (opts.cls ? " " + opts.cls : "") + (opts.tap ? " tap" : "");
+    if (opts.tap) { el.type = "button"; el.setAttribute("aria-label", opts.label || "Dawnquill, the legendary bird. Tap to talk."); el.tabIndex = -1; } else el.setAttribute("aria-hidden", "true");
     el.innerHTML = '<span class="trail"></span><span class="dq"></span>';
     layer.appendChild(el);
-    var bd = { el: el, on: false, t0: 0, dur: opts.dur, y: opts.y, amp: opts.amp || 2 };
+    var bd = { el: el, on: false, t0: 0, dur: opts.dur, y: opts.y, amp: opts.amp || 2, dir: opts.dir || 1 };
     BIRDS.push(bd); return bd;
   }
   function flyBird(bd, y) { bd.y = y == null ? bd.y : y; bd.t0 = performance.now(); bd.on = true; bd.el.classList.add("on"); return sleep(bd.dur); }
@@ -611,7 +621,7 @@
       if (!bd.on) return;
       var p = (now - bd.t0) / bd.dur;
       if (p >= 1) { bd.on = false; bd.el.classList.remove("on"); return; }
-      bd.el.style.left = (-14 + 128 * p) + "%";
+      bd.el.style.left = (bd.dir > 0 ? -14 + 128 * p : 114 - 128 * p) + "%";
       bd.el.style.top = (bd.y + Math.sin(p * Math.PI * 3) * bd.amp) + "%";
       bd.el.style.transform = "translate(-50%,-50%) rotate(" + (Math.cos(p * Math.PI * 3) * -4).toFixed(1) + "deg)";
     });
@@ -621,9 +631,17 @@
   heroBird.el.addEventListener("click", function () {
     openTalk({ face: "/d2c/v2town/x/dawnquill-face.webp", name: "Dawnquill", role: "The legendary bird of Atlas Town", pages: ["Dawnquill! The legendary bird of Atlas Town.", "Locals say it only flies over when every number in town agrees: the store, the ads, the costs and the bank.", "Since Atlas HQ put one database behind every screen, it shows up most mornings."], acts: [{ label: "See the one database", fn: function () { $("#truth").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); } }] }, null, heroBird.el);
   });
+  /* Emberlark, the second legendary bird, skims low over the rooftops the other way */
+  var emberBird = makeBird(stage, { tap: 1, dur: 9500, y: 70, amp: 1.4, dir: -1, cls: "ember", label: "Emberlark, the second legendary bird. Tap to talk." });
+  emberBird.el.style.setProperty("--bw", "6cqw");
+  emberBird.el.addEventListener("click", function () {
+    openTalk({ face: "/d2c/v2town/x/emberlark-face.webp", name: "Emberlark", role: "The second legendary bird of Atlas Town", pages: ["Emberlark! It skims the rooftops, low and fast.", "It only shows up when the crew catches a leak before it burns money: a sold-out size, a broken link or tracking that stopped counting.", "Want to see one get caught? It happens at 9am."], acts: [{ label: "See the 9am turn", fn: function () { $("#nine").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); } }] }, null, emberBird.el);
+  });
+  if (!reduce) (async function emberLoop() { await sleep(19000); for (;;) { await hero.until(); await flyBird(emberBird, 66 + Math.random() * 10); await sleep(38000 + Math.random() * 22000); } })();
   if (!reduce) (async function birdLoop() { await sleep(7000); for (;;) { await hero.until(); await flyBird(heroBird, 8 + Math.random() * 10); await sleep(32000 + Math.random() * 20000); } })();
 
   /* ---------------- inside the app: the real screens ---------------- */
+  var SCR_STORE = document.body.dataset.store || "Sample Card Co";
   var SCR = [
     { id: "brand-overview", n: "Brand overview", c: "atlas", d: "store", t: "Sales, ad spend, store return and profit after all ads, on one screen, for any date range.", p: ["Revenue from real orders, not ad platform claims", "Profit after every ad, with the trend", "Shopify, Meta and Google side by side"] },
     { id: "profit", n: "Campaign profit", c: "penny", d: "bank", t: "Every campaign judged on the profit it really leaves you, against your own break-even.", p: ["Profit after ads for each campaign", "The campaigns that drag your account down", "How returns spread across winners and losers"] },
@@ -635,36 +653,40 @@
     { id: "analysis", n: "Account analysis", c: "sable", d: "observatory", t: "What really drives results in your account, split by format and creative.", p: ["Return on every $1 of ads", "Video, image and catalog ads side by side", "Plain-English findings and the next test"] },
     { id: "lessons", n: "Kill or scale", c: "remy", d: "meta", t: "Every ad on one chart, by spend and cost per sale, so the cut and grow calls are clear.", p: ["Ads over your target cost get flagged", "Winners grouped and sized by spend", "Budget steps learned from your own history"] }
   ];
-  var scrTabs = $("#scr-tabs"), scrImg = $("#scr-img"), scrCard = $("#scr-card"), scrProg = $("#scr-prog"), scrI = 0, scrAuto = true, scrT0 = 0, scrSeen = false;
-  scrTabs.innerHTML = SCR.map(function (x, i) { return '<button type="button" role="tab" id="st-' + x.id + '" aria-controls="scr-view" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + sprHD(CR[x.c].s, 0.55) + "<span>" + x.n + "</span></button>"; }).join("");
+  var scrImg = $("#scr-img"), scrCard = $("#scr-card"), scrProg = $("#scr-prog"), scrI = 0, scrAuto = true, scrT0 = 0;
   function scrSrc(x, w) { return shotDir() + x.id + "-" + w + ".webp"; }
   function scrSet(x) { return scrSrc(x, 800) + " 800w, " + scrSrc(x, 1200) + " 1200w, " + scrSrc(x, 1600) + " 1600w"; }
+  /* every card body sits in one grid cell, so the card is always as tall as the longest one and the arrows never move */
+  scrCard.innerHTML = '<div class="scr-stack">' + SCR.map(function (x) {
+    var c = CR[x.c];
+    return '<div class="scr-body" aria-hidden="true"><div class="scr-who">' + sprHD(c.s, 1.1) + "<div><b>" + c.n + "</b><span>" + c.role + "</span></div></div><h3>" + x.n + "</h3><p>" + x.t + "</p><ul>" + x.p.map(function (q) { return "<li>" + q + "</li>"; }).join("") + '</ul><div class="scr-acts"><button type="button" class="btn btn-go scr-go" data-d="' + x.d + '" tabindex="-1">Visit the ' + BI[x.d].n + '</button><a class="lnk" href="' + scrSrc(x, 2296) + '" target="_blank" rel="noopener" tabindex="-1">Open full size</a></div></div>';
+  }).join("") + '</div><div class="scr-nav"><button type="button" class="btn btn-ghost scr-p" aria-label="Previous screen">◀</button><span class="scr-count" aria-live="polite">1 of ' + SCR.length + '</span><button type="button" class="btn btn-ghost scr-n" aria-label="Next screen">▶</button></div>';
+  var scrBodies = $$(".scr-body", scrCard), scrCount = $(".scr-count", scrCard);
+  $$(".scr-go", scrCard).forEach(function (b) { b.addEventListener("click", function () { openDesk(b.dataset.d, true); }); });
+  $(".scr-p", scrCard).addEventListener("click", function () { showScr(scrI - 1, true); });
+  $(".scr-n", scrCard).addEventListener("click", function () { showScr(scrI + 1, true); });
   function showScr(i, user) {
     if (user) scrAuto = false;
-    scrI = (i + SCR.length) % SCR.length; var x = SCR[scrI], c = CR[x.c];
-    $$("button", scrTabs).forEach(function (b, j) { b.setAttribute("aria-selected", String(j === scrI)); b.tabIndex = j === scrI ? 0 : -1; });
-    var tb = $$("button", scrTabs)[scrI]; if (user && tb.scrollIntoView && scrTabs.scrollWidth > scrTabs.clientWidth) scrTabs.scrollTo({ left: tb.offsetLeft - 20, behavior: reduce ? "auto" : "smooth" });
-    $("#scr-view").setAttribute("aria-labelledby", "st-" + x.id);
-    $("#scr-url").textContent = "Atlas AI · Sample Card Co · " + x.n;
+    scrI = (i + SCR.length) % SCR.length; var x = SCR[scrI];
+    $("#scr-url").textContent = "Atlas AI · " + SCR_STORE + " · " + x.n;
     scrImg.classList.add("out");
     var nim = new Image(); nim.srcset = scrSet(x); nim.sizes = scrImg.sizes; nim.src = scrSrc(x, 1200);
-    var swap = function () { scrImg.srcset = scrSet(x); scrImg.src = scrSrc(x, 1200); scrImg.alt = "The " + x.n + " screen in Atlas AI"; scrImg.classList.remove("out"); };
+    var swap = function () { if (SCR[scrI] !== x) return; scrImg.srcset = scrSet(x); scrImg.src = scrSrc(x, 1200); scrImg.alt = "The " + x.n + " screen in Atlas AI"; scrImg.classList.remove("out"); };
     if (nim.decode) nim.decode().then(swap, swap); else nim.onload = swap;
-    scrCard.innerHTML = '<div class="scr-who">' + sprHD(c.s, 1.1) + "<div><b>" + c.n + "</b><span>" + c.role + "</span></div></div><h3>" + x.n + "</h3><p>" + x.t + "</p><ul>" + x.p.map(function (q) { return "<li>" + q + "</li>"; }).join("") + '</ul><div class="scr-acts"><button type="button" class="btn btn-go scr-go">Visit the ' + BI[x.d].n + '</button><a class="lnk" href="' + scrSrc(x, 2296) + '" target="_blank" rel="noopener">Open full size</a></div>' +
-      '<div class="scr-nav"><button type="button" class="btn btn-ghost scr-p" aria-label="Previous screen">◀</button><span>' + (scrI + 1) + " of " + SCR.length + '</span><button type="button" class="btn btn-ghost scr-n" aria-label="Next screen">▶</button></div>';
-    $(".scr-go", scrCard).addEventListener("click", function () { openDesk(x.d, true); });
-    $(".scr-p", scrCard).addEventListener("click", function () { showScr(scrI - 1, true); });
-    $(".scr-n", scrCard).addEventListener("click", function () { showScr(scrI + 1, true); });
+    scrBodies.forEach(function (b, j) {
+      var on = j === scrI; b.classList.toggle("on", on); b.setAttribute("aria-hidden", String(!on));
+      $$("a,button", b).forEach(function (el) { el.tabIndex = on ? 0 : -1; });
+    });
+    scrCount.textContent = (scrI + 1) + " of " + SCR.length;
     scrT0 = performance.now();
   }
-  $$("button", scrTabs).forEach(function (b, i) { b.addEventListener("click", function () { showScr(i, true); }); });
-  tabKeys($$("button", scrTabs), function (i) { showScr(i, true); });
   (function swipe(el) {
     var x0 = null;
     el.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
     el.addEventListener("pointerup", function (e) { if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 45) showScr(scrI + (dx < 0 ? 1 : -1), true); });
     el.addEventListener("pointercancel", function () { x0 = null; });
   })($("#scr-view"));
+  $("#scr-view").addEventListener("keydown", function (e) { if (e.key === "ArrowRight") showScr(scrI + 1, true); if (e.key === "ArrowLeft") showScr(scrI - 1, true); });
   var scrVis = false;
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { scrVis = es[0].isIntersecting; if (scrVis) scrT0 = performance.now(); }, { threshold: 0.4 }).observe($("#scr-mon"));
   onFrame.push(function () {
@@ -698,38 +720,38 @@
   var rStage = $("#route-stage");
   var route = new World(rStage, { scale: 3 });
   var STOPS = [
-    { n: "Cost sheet", p: [255, 765], sx: 255, sy: 705, say: "costs_v7_FINAL.xlsx… or v8?" },
-    { n: "Meta Ads", p: [132, 395], sx: 132, sy: 340, say: "ROAS 3.1. Looks great!" },
-    { n: "Shopify", p: [176, 112], sx: 176, sy: 58, say: "Sales down 8%. Wait, what?" },
-    { n: "GA4", p: [662, 458], sx: 662, sy: 402, say: "A different sales number again." },
-    { n: "Google Ads", p: [935, 122], sx: 935, sy: 66, say: "Claims the same orders as Meta." },
-    { n: "Klaviyo", p: [1392, 428], sx: 1392, sy: 374, say: "Email says it drove 30% too." },
-    { n: "Shipping", p: [897, 760], sx: 897, sy: 703, say: "The shipping bill jumped." },
-    { n: "Bank", p: [1404, 880], sx: 1404, sy: 823, say: "Cash is lower than all of them." }
+    { n: "Cost sheet", i: "sheets", p: [232, 778], sx: 232, sy: 702, a: "v7 or v8?", say: "costs_v7_FINAL.xlsx… or v8?" },
+    { n: "Meta Ads", i: "meta", p: [108, 398], sx: 110, sy: 334, a: "ROAS 3.1", say: "ROAS 3.1. Looks great!" },
+    { n: "Shopify", i: "shopify", p: [150, 104], sx: 172, sy: 52, a: "Sales −8%", say: "Sales down 8%. Wait, what?" },
+    { n: "GA4", i: "ga4", p: [637, 440], sx: 640, sy: 398, a: "Sales +2%", say: "A different sales number again." },
+    { n: "Google Ads", i: "gads", p: [908, 116], sx: 910, sy: 62, a: "ROAS 4.0", say: "Claims the same orders as Meta." },
+    { n: "Klaviyo", i: "klaviyo", p: [1365, 432], sx: 1368, sy: 372, a: "30% of sales", say: "Email says it drove 30% too." },
+    { n: "Shipping", i: "ship", p: [891, 748], sx: 893, sy: 698, a: "Cost +18%", say: "The shipping bill jumped." },
+    { n: "Bank", i: "bank", p: [1381, 878], sx: 1383, sy: 826, a: "Cash −$2,140", say: "Cash is lower than all of them." }
   ];
+  /* each leg follows the dirt roads, stairs and bridges painted on the map */
   var LEGS = [
-    [[60, 1000], [150, 960], [200, 880], [255, 765]],
-    [[300, 700], [410, 560], [175, 470], [132, 395]],
-    [[230, 300], [300, 150], [176, 112]],
-    [[300, 150], [430, 210], [545, 350], [662, 458]],
-    [[790, 420], [870, 280], [935, 122]],
-    [[1170, 160], [1420, 160], [1470, 290], [1392, 428]],
-    [[1300, 520], [1120, 565], [1000, 690], [897, 760]],
-    [[915, 860], [1100, 875], [1240, 875], [1404, 880]]
+    [[60, 995], [143, 992], [150, 935], [197, 922], [200, 885], [267, 872], [273, 819], [273, 785], [232, 778]],
+    [[232, 778], [292, 752], [300, 672], [307, 625], [407, 599], [400, 535], [180, 519], [160, 480], [153, 405], [108, 398]],
+    [[108, 398], [160, 368], [130, 300], [170, 230], [217, 172], [240, 128], [150, 104]],
+    [[150, 104], [200, 123], [300, 130], [310, 213], [413, 200], [447, 202], [453, 280], [527, 300], [533, 350], [587, 363], [593, 400], [637, 440]],
+    [[637, 440], [680, 462], [767, 452], [790, 402], [795, 375], [848, 360], [855, 287], [921, 267], [925, 187], [908, 116]],
+    [[908, 116], [968, 127], [1061, 133], [1068, 160], [1168, 160], [1368, 160], [1435, 153], [1488, 200], [1488, 280], [1461, 300], [1468, 427], [1421, 440], [1365, 432]],
+    [[1365, 432], [1295, 447], [1288, 512], [1180, 525], [1170, 560], [1100, 592], [1060, 668], [1012, 665], [1010, 750], [915, 765], [891, 748]],
+    [[891, 748], [901, 768], [908, 845], [975, 859], [981, 912], [1075, 912], [1081, 872], [1141, 872], [1248, 872], [1355, 872], [1381, 878]]
   ];
   var rSigns = $(".signs-route", rStage);
-  rSigns.innerHTML = '<span class="sign" style="--x:60;--y:950">Home</span>' + STOPS.map(function (s, i) { return '<span class="sign" data-i="' + i + '" style="--x:' + s.sx + ";--y:" + s.sy + '">' + s.n + "</span>"; }).join("");
-  var all = [[60, 1000]]; LEGS.forEach(function (l) { all = all.concat(l.slice(1)); });
-  $("#trail-path").setAttribute("d", "M" + all.map(function (p) { return p.join(" "); }).join(" L"));
-  var walker = route.add("founder", 60, 1000);
-  var walkerPet = route.add("sheep", 30, 1000); walkerPet.follow(walker, 34, 4);
+  function ico(k) { return '<svg aria-hidden="true"><use href="#lg-' + k + '"/></svg>'; }
+  rSigns.innerHTML = '<span class="sign sign-home" style="--x:56;--y:944">Home</span>' + STOPS.map(function (s, i) { return '<span class="sign" data-i="' + i + '" style="--x:' + s.sx + ";--y:" + s.sy + '">' + ico(s.i) + "<span>" + s.n + '</span><b class="ans">' + s.a + "</b></span>"; }).join("");
+  var walker = route.add("founder", 60, 995);
+  var walkerPet = route.add("sheep", 30, 995); walkerPet.follow(walker, 34, 4);
   var clock = $("#hud-clock"), label = $("#hud-label"), walkBtn = $("#walk-btn");
   var walking = false;
   function fmt(m) { var h = Math.floor(m / 60), mm = m % 60; return h + ":" + (mm < 10 ? "0" : "") + mm; }
   async function walkMorning() {
     if (walking) return; walking = true; walkBtn.disabled = true;
     $$(".sign", rSigns).forEach(function (s) { s.classList.remove("hit"); });
-    walker.x = 60; walker.y = 1000; walker.place();
+    walker.x = 60; walker.y = 995; walker.place();
     var t = 8 * 60; clock.textContent = fmt(t); label.textContent = "Stops 0 / 8";
     for (var i = 0; i < LEGS.length; i++) {
       if (rStage.dataset.mode !== "before") break;
@@ -931,7 +953,7 @@
   dotsEl.innerHTML = BLD.map(function (b, i) { return '<button type="button" data-i="' + i + '" aria-label="' + b.n + '"></button>'; }).join("");
   var cards = $$(".desk", track), dots = $$("button", dotsEl);
   $$(".dk-shot img", track).forEach(function (im) { im.addEventListener("error", function () { var a = im.closest(".dk-shot"); if (a) a.remove(); }); });
-  function fitTrack() { var c = cards[carI]; if (c) track.style.height = (c.offsetHeight + 22) + "px"; }
+  function fitTrack() { var h = 0; cards.forEach(function (c) { c.style.minHeight = ""; }); cards.forEach(function (c) { h = Math.max(h, c.offsetHeight); }); if (!h) return; cards.forEach(function (c) { c.style.minHeight = h + "px"; }); track.style.height = (h + 22) + "px"; }
   function setCur(i) {
     carI = i; var b = BLD[i];
     cards.forEach(function (c, j) { c.classList.toggle("cur", j === i); c.setAttribute("aria-hidden", String(j !== i)); c.inert = j !== i; });
@@ -1013,63 +1035,128 @@
       ADS.push({ g: g, name: HOOKS[Math.floor(rnd() * HOOKS.length)] + " · " + FMT[Math.floor(rnd() * FMT.length)], spend: Math.round(p[1] + rnd() * (p[2] - p[1])), roas: +(p[3] + rnd() * (p[4] - p[3])).toFixed(2), x: C[0] + (rnd() - .5) * .42, y: C[1] + (rnd() - .5) * .42, z: C[2] + (rnd() - .5) * .42 });
     }
   });
-  var view = "quad", rotY = 0.6, rotX = -0.35, drag = null, pick = null, pts = [];
+  var view = "quad", rotY = 0.6, rotX = -0.32, drag = null, pick = null, pickG = null, focusG = null, hover = null, hoverTag = null, pts = [], tags = [];
   var minL = Math.log(150), maxL = Math.log(20000);
   var spends = ADS.map(function (a) { return a.spend; }).sort(function (a, b) { return a - b; }), med = spends[Math.floor(spends.length / 2)];
-  $("#legend").innerHTML = Object.keys(GROUPS).map(function (k) { return '<li><i style="background:' + GROUPS[k].c + '"></i>' + GROUPS[k].n + "</li>"; }).join("");
+  var legend = $("#legend");
+  legend.innerHTML = Object.keys(GROUPS).map(function (k) { return '<li><button type="button" data-g="' + k + '" aria-pressed="false"><i style="background:' + GROUPS[k].c + '"></i>' + GROUPS[k].n + "<small>" + ADS.filter(function (a) { return a.g === k; }).length + "</small></button></li>"; }).join("");
+  $$("button", legend).forEach(function (b) {
+    b.addEventListener("click", function () { var k = b.dataset.g; if (focusG === k) { focusG = null; syncLegend(); return; } chooseGroup(k); });
+    b.addEventListener("pointerenter", function () { hoverTag = b.dataset.g; });
+    b.addEventListener("pointerleave", function () { hoverTag = null; });
+  });
+  function syncLegend() { $$("button", legend).forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.g === focusG)); }); }
   function sizeCanvas() {
     var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
   }
+  function pal() {
+    return theme() === "night"
+      ? { bg0: "#0b1222", bg1: "#111a33", star: "180,200,255", grid: "rgba(195,207,245,.16)", gridB: "rgba(195,207,245,.32)", txt: "#a9b8de", tagBg: "#141a2e", tagTx: "#f4f6ff", edge: "#050a16", shadow: "rgba(0,0,0,.45)", tipBg: "#f8f9ff", tipTx: "#141a2e", q: ["rgba(184,140,255,.09)", "rgba(63,207,110,.11)", "rgba(150,165,200,.05)", "rgba(227,86,74,.11)"], ql: ["#cdb6ff", "#7fe3a2", "#b8c3dc", "#ff9b8f"], ring: "#ffffff" }
+      : { bg0: "#f4f8ff", bg1: "#e6eefc", star: "", grid: "rgba(52,72,130,.12)", gridB: "rgba(52,72,130,.28)", txt: "#4a5a78", tagBg: "#ffffff", tagTx: "#1f2b37", edge: "#1b2340", shadow: "rgba(30,40,80,.2)", tipBg: "#141a2e", tipTx: "#ffffff", q: ["rgba(124,92,255,.09)", "rgba(31,154,79,.10)", "rgba(90,100,130,.05)", "rgba(200,64,47,.09)"], ql: ["#5b3fd1", "#16804a", "#5a6478", "#b8382a"], ring: "#141a2e" };
+  }
+  function rr(x, y, w, h, r) { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); }
   function draw() {
-    var W = cv.width, Hh = cv.height, u = W / 760;
-    cx.imageSmoothingEnabled = false;
-    cx.fillStyle = "#0b1222"; cx.fillRect(0, 0, W, Hh);
-    for (var s = 0; s < 70; s++) { var sx = (s * 97 % 760) * u, sy = (s * 53 % 520) * u; cx.fillStyle = "rgba(180,200,255," + (0.08 + (s % 5) * 0.03) + ")"; cx.fillRect(sx, sy, 2 * u, 2 * u); }
-    pts = [];
+    var W = cv.width, Hh = cv.height, u = W / 760, C = pal(), now = performance.now();
+    var dprC = W / Math.max(1, cv.getBoundingClientRect().width), narrow = W / dprC < 480, uf = Math.max(u, 0.72 * dprC);
+    var f = function (sz, wt) { return (wt || 600) + " " + Math.round(sz * uf) + "px " + mapFont(); };
+    var bgG = cx.createLinearGradient(0, 0, 0, Hh); bgG.addColorStop(0, C.bg0); bgG.addColorStop(1, C.bg1);
+    cx.fillStyle = bgG; cx.fillRect(0, 0, W, Hh);
+    if (C.star) for (var s = 0; s < 70; s++) { var sx = (s * 97 % 760) * u, sy = (s * 53 % 520) * u, tw = 0.5 + 0.5 * Math.sin(now / 900 + s); cx.fillStyle = "rgba(" + C.star + "," + (0.06 + (s % 5) * 0.03 + tw * 0.08) + ")"; cx.fillRect(sx, sy, 2 * u, 2 * u); }
+    pts = []; tags = [];
     if (view === "quad") {
-      var L = 60 * u, R = W - 24 * u, T = Math.max(64 * u, 50 * W / Math.max(1, cv.getBoundingClientRect().width)), B = Hh - 44 * u;
+      var L = 60 * u, R = W - 24 * u, T = Math.max(64 * u, 50 * dprC), B = Hh - 44 * u;
       var X = function (sp) { return L + (Math.log(sp) - minL) / (maxL - minL) * (R - L); };
       var Y = function (ro) { return B - (ro - 0.8) / (5.2 - 0.8) * (B - T); };
       var xm = X(med), yb = Y(2.7);
-      cx.fillStyle = "rgba(184,140,255,.08)"; cx.fillRect(L, T, xm - L, yb - T);
-      cx.fillStyle = "rgba(63,207,110,.10)"; cx.fillRect(xm, T, R - xm, yb - T);
-      cx.fillStyle = "rgba(150,165,200,.05)"; cx.fillRect(L, yb, xm - L, B - yb);
-      cx.fillStyle = "rgba(227,86,74,.10)"; cx.fillRect(xm, yb, R - xm, B - yb);
-      cx.strokeStyle = "rgba(195,207,245,.45)"; cx.lineWidth = 2 * u; cx.setLineDash([6 * u, 6 * u]);
+      cx.fillStyle = C.q[0]; cx.fillRect(L, T, xm - L, yb - T);
+      cx.fillStyle = C.q[1]; cx.fillRect(xm, T, R - xm, yb - T);
+      cx.fillStyle = C.q[2]; cx.fillRect(L, yb, xm - L, B - yb);
+      cx.fillStyle = C.q[3]; cx.fillRect(xm, yb, R - xm, B - yb);
+      cx.strokeStyle = C.gridB; cx.lineWidth = 2 * u; cx.setLineDash([6 * u, 6 * u]);
       cx.beginPath(); cx.moveTo(L, yb); cx.lineTo(R, yb); cx.moveTo(xm, T); cx.lineTo(xm, B); cx.stroke(); cx.setLineDash([]);
-      var dprC = W / Math.max(1, cv.getBoundingClientRect().width), narrow = W / dprC < 480, uf = Math.max(u, 0.72 * dprC);
-      var f = function (sz) { return "600 " + Math.round(sz * uf) + "px " + mapFont(); };
-      cx.font = f(13); cx.fillStyle = "#9fb0d8"; cx.textAlign = "left"; cx.fillText(narrow ? "Break-even 2.7" : "Break-even ROAS 2.7", L + 10 * u, yb - 8 * u);
+      cx.font = f(13); cx.fillStyle = C.txt; cx.textAlign = "left"; cx.fillText(narrow ? "Break-even 2.7" : "Break-even ROAS 2.7", L + 10 * u, yb - 8 * u);
       cx.font = f(16);
-      cx.textAlign = "left"; cx.fillStyle = "#cdb6ff"; cx.fillText(narrow ? "Hidden gems" : "Hidden gems · scale up", L + 10 * u, T + 24 * uf);
-      cx.textAlign = "right"; cx.fillStyle = "#7fe3a2"; cx.fillText(narrow ? "Scale" : "Scale & protect", R - 10 * u, T + 24 * uf);
-      cx.textAlign = "left"; cx.fillStyle = "#b8c3dc"; cx.fillText("Small tests", L + 10 * u, B - 12 * u);
-      cx.textAlign = "right"; cx.fillStyle = "#ff9b8f"; cx.fillText(narrow ? "Leaks" : "Money leaks · pause or fix", R - 10 * u, B - 12 * u);
-      cx.font = f(13); cx.fillStyle = "#9fb0d8"; cx.textAlign = "center"; cx.fillText("Spend →", (L + R) / 2, B + 28 * u);
+      cx.textAlign = "left"; cx.fillStyle = C.ql[0]; cx.fillText(narrow ? "Hidden gems" : "Hidden gems · scale up", L + 10 * u, T + 24 * uf);
+      cx.textAlign = "right"; cx.fillStyle = C.ql[1]; cx.fillText(narrow ? "Scale" : "Scale & protect", R - 10 * u, T + 24 * uf);
+      cx.textAlign = "left"; cx.fillStyle = C.ql[2]; cx.fillText("Small tests", L + 10 * u, B - 12 * u);
+      cx.textAlign = "right"; cx.fillStyle = C.ql[3]; cx.fillText(narrow ? "Leaks" : "Money leaks · pause or fix", R - 10 * u, B - 12 * u);
+      cx.font = f(13); cx.fillStyle = C.txt; cx.textAlign = "center"; cx.fillText("Spend →", (L + R) / 2, B + 28 * u);
       cx.save(); cx.translate(26 * u, (T + B) / 2); cx.rotate(-Math.PI / 2); cx.fillText("ROAS →", 0, 0); cx.restore(); cx.textAlign = "left";
       ADS.forEach(function (a) { pts.push({ a: a, x: X(a.spend), y: Y(a.roas), r: (5 + Math.sqrt(a.spend) / 22) * u, d: 0 }); });
     } else {
-      if (!drag && !reduce) rotY += 0.004;
-      var cy = Math.cos(rotY), sy2 = Math.sin(rotY), cxr = Math.cos(rotX), sxr = Math.sin(rotX), sc = Math.min(W, Hh) * 0.42;
-      var P = function (x, y, z) { var x1 = x * cy - z * sy2, z1 = x * sy2 + z * cy, y1 = y * cxr - z1 * sxr, z2 = y * sxr + z1 * cxr; var f = 2.6 / (2.6 + z2); return [W / 2 + x1 * sc * f, Hh / 2 - y1 * sc * f, z2, f]; };
-      cx.strokeStyle = "rgba(195,207,245,.22)"; cx.lineWidth = 2 * u;
-      var c8 = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]].map(function (p) { return P(p[0] * .9, p[1] * .9, p[2] * .9); });
-      [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(function (e) { cx.beginPath(); cx.moveTo(c8[e[0]][0], c8[e[0]][1]); cx.lineTo(c8[e[1]][0], c8[e[1]][1]); cx.stroke(); });
-      Object.keys(GROUPS).forEach(function (k) { var C = GROUPS[k].ctr, p = P(C[0], C[1], C[2]); cx.fillStyle = GROUPS[k].c + "22"; cx.beginPath(); cx.arc(p[0], p[1], 70 * u * p[3], 0, 7); cx.fill(); });
-      ADS.forEach(function (a) { var p = P(a.x, a.y, a.z); pts.push({ a: a, x: p[0], y: p[1], r: (4 + Math.sqrt(a.spend) / 26) * u * p[3], d: p[2] }); });
-      pts.sort(function (m, n) { return n.d - m.d; });
-      cx.fillStyle = "#9fb0d8"; cx.font = Math.round(12 * Math.max(u, 0.72 * W / Math.max(1, cv.getBoundingClientRect().width))) + "px " + mapFont(); cx.fillText("Drag to turn · close dots look alike", 14 * u, Hh - 16 * u);
+      if (!drag && !reduce && !hover) rotY += 0.003;
+      var cy = Math.cos(rotY), sy2 = Math.sin(rotY), cxr = Math.cos(rotX), sxr = Math.sin(rotX), sc = Math.min(W, Hh) * 0.4;
+      var P = function (x, y, z) { var x1 = x * cy - z * sy2, z1 = x * sy2 + z * cy, y1 = y * cxr - z1 * sxr, z2 = y * sxr + z1 * cxr; var k = 2.6 / (2.6 + z2); return [W / 2 + x1 * sc * k, Hh * 0.54 - y1 * sc * k, z2, k]; };
+      var FL = -0.95, n = 8;
+      /* a pixel floor grid gives the map depth */
+      for (var gi = 0; gi <= n; gi++) {
+        var t = -1 + 2 * gi / n, e = gi === 0 || gi === n;
+        cx.strokeStyle = e ? C.gridB : C.grid; cx.lineWidth = (e ? 2 : 1.2) * u;
+        var a0 = P(t, FL, -1), a1 = P(t, FL, 1), b0 = P(-1, FL, t), b1 = P(1, FL, t);
+        cx.beginPath(); cx.moveTo(a0[0], a0[1]); cx.lineTo(a1[0], a1[1]); cx.moveTo(b0[0], b0[1]); cx.lineTo(b1[0], b1[1]); cx.stroke();
+      }
+      Object.keys(GROUPS).forEach(function (k) {
+        var G = GROUPS[k], c0 = G.ctr, p = P(c0[0], c0[1], c0[2]), fl = P(c0[0], FL, c0[2]), dim = focusG && focusG !== k;
+        cx.globalAlpha = dim ? 0.25 : 1;
+        var hg = cx.createRadialGradient(p[0], p[1], 0, p[0], p[1], 78 * u * p[3]); hg.addColorStop(0, G.c + "40"); hg.addColorStop(1, G.c + "00");
+        cx.fillStyle = hg; cx.beginPath(); cx.arc(p[0], p[1], 78 * u * p[3], 0, 7); cx.fill();
+        cx.fillStyle = G.c + "30"; cx.beginPath(); cx.ellipse(fl[0], fl[1], 58 * u * fl[3], 18 * u * fl[3], 0, 0, 7); cx.fill();
+        cx.globalAlpha = 1;
+      });
+      ADS.forEach(function (a) { var p = P(a.x, a.y, a.z), fl = P(a.x, FL, a.z); pts.push({ a: a, x: p[0], y: p[1], r: (4 + Math.sqrt(a.spend) / 26) * u * p[3], d: p[2], fx: fl[0], fy: fl[1] }); });
+      pts.sort(function (m, q) { return q.d - m.d; });
+      /* each gem casts a stem and a shadow onto the floor */
+      pts.forEach(function (p) {
+        cx.globalAlpha = focusG && focusG !== p.a.g ? 0.2 : 1;
+        cx.strokeStyle = C.grid; cx.lineWidth = 1.2 * u; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.fx, p.fy); cx.stroke();
+        cx.fillStyle = C.shadow; cx.beginPath(); cx.ellipse(p.fx, p.fy, p.r * 0.9, p.r * 0.3, 0, 0, 7); cx.fill();
+      });
+      cx.globalAlpha = 1;
     }
     pts.forEach(function (p) {
-      var s = Math.max(5, Math.round(p.r * 1.2)), g = GROUPS[p.a.g], o = 3 * u;
+      var s = Math.max(5, Math.round(p.r * 1.2)), g = GROUPS[p.a.g], o = 3 * u, dim = focusG && focusG !== p.a.g, hv = hover === p.a;
+      if (hv) s = Math.round(s * 1.3);
       var dia = function (r) { cx.beginPath(); cx.moveTo(p.x, p.y - r); cx.lineTo(p.x + r, p.y); cx.lineTo(p.x, p.y + r); cx.lineTo(p.x - r, p.y); cx.closePath(); };
-      cx.fillStyle = "#050a16"; dia(s + o); cx.fill();
+      cx.globalAlpha = dim ? 0.18 : 1;
+      cx.fillStyle = C.edge; dia(s + o); cx.fill();
       cx.fillStyle = g.c; dia(s); cx.fill();
-      cx.fillStyle = "rgba(0,0,0,.28)"; cx.beginPath(); cx.moveTo(p.x, p.y + s); cx.lineTo(p.x + s, p.y); cx.lineTo(p.x, p.y); cx.closePath(); cx.fill();
-      cx.fillStyle = "rgba(255,255,255,.75)"; cx.fillRect(p.x - s * .45, p.y - s * .35, Math.max(2, s * .28), Math.max(2, s * .28));
-      if (pick === p.a) { cx.strokeStyle = "#fff"; cx.lineWidth = 3 * u; dia(s + 8 * u); cx.stroke(); }
+      cx.fillStyle = "rgba(0,0,0,.26)"; cx.beginPath(); cx.moveTo(p.x, p.y + s); cx.lineTo(p.x + s, p.y); cx.lineTo(p.x, p.y); cx.closePath(); cx.fill();
+      cx.fillStyle = "rgba(255,255,255,.8)"; cx.fillRect(p.x - s * .45, p.y - s * .35, Math.max(2, s * .28), Math.max(2, s * .28));
+      cx.globalAlpha = 1;
+      if (pick === p.a) { cx.strokeStyle = C.ring; cx.lineWidth = 3 * u; dia(s + 8 * u + Math.sin(now / 220) * 1.5 * u); cx.stroke(); }
     });
+    if (view === "3d") {
+      /* group name tags float over each cluster; tap one to read the whole group */
+      Object.keys(GROUPS).forEach(function (k) {
+        var G = GROUPS[k], c0 = G.ctr, cy3 = Math.cos(rotY), sy3 = Math.sin(rotY), cxr3 = Math.cos(rotX), sxr3 = Math.sin(rotX), sc3 = Math.min(W, Hh) * 0.4;
+        var x1 = c0[0] * cy3 - c0[2] * sy3, z1 = c0[0] * sy3 + c0[2] * cy3, yy = c0[1] + 0.34, y1 = yy * cxr3 - z1 * sxr3, z2 = yy * sxr3 + z1 * cxr3, kk = 2.6 / (2.6 + z2);
+        var tx = W / 2 + x1 * sc3 * kk, ty = Hh * 0.54 - y1 * sc3 * kk;
+        cx.font = f(12, 700); var label = narrow ? G.n.split(" ")[0] : G.n, tw2 = cx.measureText(label).width, pw = tw2 + 26 * uf, ph = 22 * uf, on = focusG === k || hoverTag === k;
+        tx = Math.max(pw / 2 + 6 * u, Math.min(W - pw / 2 - 6 * u, tx)); ty = Math.max(ph + 56 * dprC, ty);
+        cx.globalAlpha = focusG && focusG !== k ? 0.45 : 1;
+        cx.fillStyle = "rgba(0,0,0,.25)"; rr(tx - pw / 2, ty - ph + 3 * uf, pw, ph, 6 * uf); cx.fill();
+        cx.fillStyle = on ? G.c : C.tagBg; rr(tx - pw / 2, ty - ph, pw, ph, 6 * uf); cx.fill();
+        cx.strokeStyle = G.c; cx.lineWidth = 2 * uf; cx.stroke();
+        cx.fillStyle = on ? "#10131f" : G.c; cx.fillRect(tx - pw / 2 + 8 * uf, ty - ph / 2 - 3 * uf, 6 * uf, 6 * uf);
+        cx.fillStyle = on ? "#10131f" : C.tagTx; cx.textAlign = "left"; cx.fillText(label, tx - pw / 2 + 18 * uf, ty - ph / 2 + 4.5 * uf);
+        cx.globalAlpha = 1;
+        tags.push({ k: k, x: tx - pw / 2, y: ty - ph, w: pw, h: ph });
+      });
+      cx.fillStyle = C.txt; cx.font = f(12, 500); cx.textAlign = "left"; cx.fillText(narrow ? "Drag to turn" : "Drag to turn · similar ads sit close together", 14 * u, Hh - 16 * u);
+    }
+    if (hover) {
+      var hp = pts.filter(function (q) { return q.a === hover; })[0];
+      if (hp) {
+        cx.font = f(13, 700); var l1 = hover.name, l2 = "ROAS " + hover.roas.toFixed(1) + " · $" + hover.spend.toLocaleString("en-US");
+        var bw = Math.max(cx.measureText(l1).width, (cx.font = f(12, 500), cx.measureText(l2).width)) + 22 * uf, bh = 44 * uf;
+        var bx = Math.max(6 * u, Math.min(W - bw - 6 * u, hp.x - bw / 2)), by = hp.y - hp.r * 1.6 - bh - 8 * uf; if (by < 6 * u) by = hp.y + hp.r * 1.6 + 8 * uf;
+        cx.fillStyle = C.tipBg; rr(bx, by, bw, bh, 7 * uf); cx.fill();
+        cx.fillStyle = GROUPS[hover.g].c; cx.fillRect(bx, by + 8 * uf, 4 * uf, bh - 16 * uf);
+        cx.fillStyle = C.tipTx; cx.textAlign = "left"; cx.font = f(13, 700); cx.fillText(l1, bx + 12 * uf, by + 18 * uf);
+        cx.font = f(12, 500); cx.globalAlpha = 0.8; cx.fillText(l2, bx + 12 * uf, by + 35 * uf); cx.globalAlpha = 1;
+      }
+    }
   }
   function mapFont() { return (getComputedStyle(document.body).getPropertyValue("--ui") || "sans-serif").trim(); }
   var mapOn = false;
@@ -1079,27 +1166,54 @@
   window.addEventListener("resize", function () { if (mapOn) sizeCanvas(); });
   requestAnimationFrame(mapLoop);
   function evPt(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; }
-  function choose(a) {
-    pick = a; var g = GROUPS[a.g];
-    $("#map-card").querySelector(".map-title").textContent = a.name;
-    $("#map-card").querySelector(".map-body").innerHTML = '<span style="color:' + g.c + ';font-weight:700">' + g.n + "</span> · " + g.v;
-    $("#map-card").querySelector(".map-detail").innerHTML = '<div class="map-stats"><span>30-day spend<b>$' + a.spend.toLocaleString("en-US") + "</b></span><span>ROAS<b>" + a.roas.toFixed(1) + '</b></span></div><p class="map-body"><b>Next:</b> ' + g.next + "</p>";
+  function hitAt(p) {
+    for (var i = 0; i < tags.length; i++) { var t = tags[i]; if (p[0] >= t.x && p[0] <= t.x + t.w && p[1] >= t.y && p[1] <= t.y + t.h) return { tag: t.k }; }
+    var best = null, bd = 1e9;
+    pts.forEach(function (q) { if (focusG && focusG !== q.a.g) return; var dd = Math.hypot(q.x - p[0], q.y - p[1]); if (dd < bd) { bd = dd; best = q; } });
+    return best && bd < Math.max(18 * (cv.width / 760), best.r * 1.8) ? { ad: best.a } : null;
   }
-  cv.addEventListener("pointerdown", function (e) { drag = { p: evPt(e), moved: 0 }; cv.setPointerCapture(e.pointerId); });
+  var mapCard = $("#map-card");
+  function choose(a) {
+    pick = a; pickG = null; var g = GROUPS[a.g];
+    $(".map-title", mapCard).textContent = a.name;
+    $(".map-body", mapCard).innerHTML = '<span style="color:' + g.c + ';font-weight:700">' + g.n + "</span> · " + g.v;
+    $(".map-detail", mapCard).innerHTML = '<div class="map-stats"><span>30-day spend<b>$' + a.spend.toLocaleString("en-US") + "</b></span><span>ROAS<b>" + a.roas.toFixed(1) + '</b></span></div><p class="map-body"><b>Next:</b> ' + g.next + '</p><button type="button" class="lnk map-grp" data-g="' + a.g + '">See all ' + g.n.toLowerCase() + " ads →</button>";
+    $(".map-grp", mapCard).addEventListener("click", function () { chooseGroup(a.g); });
+  }
+  function chooseGroup(k) {
+    var g = GROUPS[k], list = ADS.filter(function (a) { return a.g === k; }), tot = 0, wr = 0;
+    list.forEach(function (a) { tot += a.spend; wr += a.spend * a.roas; });
+    focusG = k; pickG = k; pick = null; syncLegend();
+    $(".map-title", mapCard).textContent = g.n;
+    $(".map-body", mapCard).innerHTML = '<span style="color:' + g.c + ';font-weight:700">' + list.length + " ads</span> · " + g.v;
+    var top3 = list.slice().sort(function (m, q) { return q.spend - m.spend; }).slice(0, 3);
+    $(".map-detail", mapCard).innerHTML = '<div class="map-stats"><span>30-day spend<b>$' + tot.toLocaleString("en-US") + "</b></span><span>ROAS<b>" + (wr / tot).toFixed(1) + '</b></span></div><p class="map-body"><b>Next:</b> ' + g.next + '</p><div class="map-top">' + top3.map(function (a, i) { return '<button type="button" data-i="' + ADS.indexOf(a) + '"><span>' + a.name + "</span><b>" + a.roas.toFixed(1) + "</b></button>"; }).join("") + "</div>";
+    $$(".map-top button", mapCard).forEach(function (b) { b.addEventListener("click", function () { choose(ADS[+b.dataset.i]); }); });
+  }
+  cv.addEventListener("pointerdown", function (e) { drag = { p: evPt(e), moved: 0 }; cv.setPointerCapture(e.pointerId); if (view === "3d") cv.style.cursor = "grabbing"; });
   cv.addEventListener("pointermove", function (e) {
-    if (!drag) return; var p = evPt(e), dx = p[0] - drag.p[0], dy = p[1] - drag.p[1];
+    var p = evPt(e);
+    if (!drag) {
+      var h = e.pointerType === "mouse" ? hitAt(p) : null;
+      hover = h && h.ad ? h.ad : null; hoverTag = h && h.tag ? h.tag : null;
+      cv.style.cursor = h ? "pointer" : view === "3d" ? "grab" : "default";
+      return;
+    }
+    var dx = p[0] - drag.p[0], dy = p[1] - drag.p[1];
     drag.moved += Math.abs(dx) + Math.abs(dy);
-    if (view === "3d") { rotY += dx * 0.008; rotX = Math.max(-1.2, Math.min(1.2, rotX + dy * 0.008)); }
+    if (view === "3d") { rotY += dx * 0.008; rotX = Math.max(-1.1, Math.min(0.15, rotX + dy * 0.006)); }
     drag.p = p;
   });
+  cv.addEventListener("pointerleave", function () { hover = null; hoverTag = null; });
   cv.addEventListener("pointerup", function (e) {
-    var moved = drag ? drag.moved : 0; drag = null;
+    var moved = drag ? drag.moved : 0; drag = null; cv.style.cursor = view === "3d" ? "grab" : "default";
     if (moved > 8) return;
-    var p = evPt(e), best = null, bd = 1e9;
-    pts.forEach(function (q) { var d = Math.hypot(q.x - p[0], q.y - p[1]); if (d < bd) { bd = d; best = q; } });
-    if (best && bd < 40 * (cv.width / 760)) { choose(best.a); $("#map-hint").textContent = "Tap another dot"; }
+    var h = hitAt(evPt(e));
+    if (!h) { if (focusG) { focusG = null; syncLegend(); } return; }
+    if (h.tag) chooseGroup(h.tag); else choose(h.ad);
+    $("#map-hint").textContent = view === "3d" ? "Tap a gem or a group name" : "Tap another gem";
   });
-  $$(".map-tabs button").forEach(function (b) { b.addEventListener("click", function () { view = b.dataset.view; $$(".map-tabs button").forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); }); }); });
+  $$(".map-tabs button").forEach(function (b) { b.addEventListener("click", function () { view = b.dataset.view; hover = null; $$(".map-tabs button").forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); }); $("#map-hint").textContent = view === "3d" ? "Tap a gem or a group name" : "Tap any gem"; cv.style.cursor = view === "3d" ? "grab" : "default"; }); });
   tabKeys($$(".map-tabs button"), function (i) { $$(".map-tabs button")[i].click(); });
   choose(ADS[0]);
 
@@ -1108,6 +1222,25 @@
   onSeen($("#battle"), function () { var bt = $("#battle"); bt.classList.add("enter"); setTimeout(function () { bt.classList.remove("enter"); }, 1200); });
   foeHP.style.width = "82%"; meHP.style.width = "58%";
   var typing = 0;
+  /* Hexling, Atlas's crystal buddy, fights the leak for you */
+  var petEl = $("#pet-img"), btFx = $(".bt2-fx"), attacking = false;
+  function centreIn(el, box) { var r = el.getBoundingClientRect(), R = box.getBoundingClientRect(); return [r.left + r.width / 2 - R.left, r.top + r.height / 2 - R.top]; }
+  async function hexAttack() {
+    var stg = $(".bt2-stage");
+    petEl.classList.add("atk");
+    await sleep(reduce ? 0 : 240);
+    var a = centreIn(petEl, stg), b = centreIn(foeImg, stg);
+    var beam = document.createElement("span"); beam.className = "hexbeam"; btFx.appendChild(beam);
+    if (!reduce && beam.animate) {
+      await beam.animate([{ transform: "translate(" + a[0] + "px," + a[1] + "px) translate(-50%,-50%) scale(.5) rotate(0deg)" }, { transform: "translate(" + b[0] + "px," + b[1] + "px) translate(-50%,-50%) scale(1.5) rotate(240deg)" }], { duration: 460, easing: "cubic-bezier(.4,0,.6,1)" }).finished.catch(function () {});
+    }
+    beam.remove();
+    var burst = document.createElement("span"); burst.className = "hexburst"; burst.style.left = b[0] + "px"; burst.style.top = b[1] + "px";
+    burst.innerHTML = "<i></i><i></i><i></i><i></i><i></i><i></i>"; btFx.appendChild(burst);
+    foeImg.classList.add("hit");
+    setTimeout(function () { burst.remove(); }, 900);
+    petEl.classList.remove("atk");
+  }
   async function type(t) {
     var id = ++typing; bText.textContent = "";
     if (reduce) { bText.textContent = t; return; }
@@ -1119,19 +1252,24 @@
       var act = b.dataset.act;
       if (act === "approve") {
         if (approved) { type("Already paused. Bram keeps watching in case anything changes."); return; }
-        approved = true; foeImg.classList.add("hit");
-        await type("You said yes. Remy paused the ad, then read it back from Meta to be sure.");
+        if (attacking) return;
+        approved = true; attacking = true;
+        await type("You said yes. Go, Hexling! Use Crystal Pause!");
+        await hexAttack();
         foeHP.style.width = "0%"; meHP.style.width = "78%";
-        await sleep(900); foeImg.classList.remove("hit"); foeImg.classList.add("down");
+        await type("It's super effective! Remy paused the ad, then read it back from Meta to be sure.");
+        await sleep(500); foeImg.classList.remove("hit"); foeImg.classList.add("down");
         $("#foe-sub").textContent = "Paused"; $("#me-sub").textContent = "+ about $1,150 a week";
-        await sleep(400); type("The leak is gone. That saves about $1,150 a week (example). Changed your mind? Press Undo.");
+        await sleep(500); attacking = false;
+        type("The Leakling fainted! That saves about $1,150 a week (example). Changed your mind? Press Undo.");
       } else if (act === "proof") {
         type("Otto: size M sold out at 6:40am. Remy: $380 spent since, no sales. Penny: your break-even ROAS is 2.7.");
       } else if (act === "hold") {
         type(approved ? "Done. It stays paused. You can still undo it any time." : "Held. Bram keeps an eye on it, and it comes back in tomorrow's brief.");
       } else if (act === "undo") {
         if (!approved) { type("Nothing to undo yet. Every change you approve can be undone in one click."); return; }
-        approved = false; foeImg.classList.remove("down"); foeHP.style.width = "82%"; meHP.style.width = "58%";
+        if (attacking) return;
+        approved = false; foeImg.classList.remove("down", "hit"); foeHP.style.width = "82%"; meHP.style.width = "58%";
         $("#foe-sub").textContent = "−$380 a day"; $("#me-sub").textContent = "72-hour shield on new ads";
         type("Undone. The ad is back exactly as it was. What will you do?");
       }
@@ -1139,8 +1277,8 @@
   });
   var CH = {
     email: ["Atlas AI · Your 9am brief", "Tue 9:00 · 3 calls today · yesterday is final", "Reply: <b>YES 1 2</b> · or tell us why not"],
-    slack: ["#founder-brief · Atlas AI", "9:00 AM · approval card", "Tap Approve, or reply <b>YES 1 2</b> in the thread"],
-    teams: ["Atlas AI in Microsoft Teams", "9:00 AM · Founder channel", "Approve on the card, or reply <b>YES 1 2</b>"],
+    slack: [AGENCY ? "#buyer-standup · Atlas AI" : "#founder-brief · Atlas AI", "9:00 AM · approval card", "Tap Approve, or reply <b>YES 1 2</b> in the thread"],
+    teams: ["Atlas AI in Microsoft Teams", AGENCY ? "9:00 AM · Buyers channel" : "9:00 AM · Founder channel", "Approve on the card, or reply <b>YES 1 2</b>"],
     wa: ["Atlas AI", "9:00 · WhatsApp", "Reply <b>YES 1 2</b> · or “no to 2, launch is Friday”"]
   };
   $$(".chan button").forEach(function (b) {
@@ -1151,6 +1289,80 @@
     });
   });
   tabKeys($$(".chan button"), function (i) { $$(".chan button")[i].click(); });
+
+  /* ---------------- agency: the 7am client board ---------------- */
+  (function roster() {
+    var box = $(".roster"); if (!box) return;
+    var tiles = $$(".roster-g li", box), head = $(".roster-h span", box), FOUNDERS = ["shop1", "shop2", "shop3", "shop4", "shop5", "shop6"];
+    var HOT = {
+      "Brand 04": { c: "remy", say: "Brand 04, the jewelry store. One ad shows a 2.3 ROAS in Ads Manager, but after product cost, shipping and returns it loses money on every order. Their break-even is 2.7. The pause is drafted for a buyer's yes.", act: ["See the profit maths", "#profit"] },
+      "Brand 08": { c: "otto", say: "Brand 08, the haircare store. Size M sold out at 6:40am and the Summer Sale ad is still spending $380 a day on it. This one is today's 9am turn.", act: ["Fight the Leakling", "#battle"] },
+      "Brand 12": { c: "bram", say: "Brand 12, the snacks store. Orders kept coming in, but Meta stopped counting them at 2am. The ads look broken when they aren't, so every budget rise is on hold until tracking is fixed." , act: ["See how the crew checks", "#truth"] }
+    };
+    /* a tiny profit line per client: calm climbs for quiet ones, a drop for the three that need a buyer */
+    function spark(i, hot) {
+      var p = [], v = 10;
+      for (var k = 0; k < 9; k++) { v += hot && k > 5 ? -4 - (k % 2) * 2 : 1 + ((i * 7 + k * 3) % 5) * 0.6 - 1.2; p.push((k * 7.5).toFixed(1) + "," + Math.max(1, Math.min(19, 20 - v)).toFixed(1)); }
+      return '<svg class="spark" viewBox="0 0 60 20" aria-hidden="true"><polyline points="' + p.join(" ") + '"/></svg>';
+    }
+    tiles.forEach(function (li, i) {
+      var hot = li.classList.contains("hot"), b = $("b", li).textContent;
+      li.insertAdjacentHTML("afterbegin", '<span class="r-who" aria-hidden="true"><img class="px" src="' + SH + FOUNDERS[i % 6] + '.png" alt="" width="' + HD[FOUNDERS[i % 6]][0] * 0.62 + '" height="' + HD[FOUNDERS[i % 6]][1] * 0.62 + '" loading="lazy"><i class="' + (hot ? "r-alert" : "r-zz") + '">' + (hot ? "!" : "z<i>z</i>") + "</i></span>");
+      li.insertAdjacentHTML("beforeend", spark(i, hot));
+      if (hot && HOT[b]) {
+        li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-label", b + ": " + $("em", li).textContent + ". Hear what the crew found.");
+        li.insertAdjacentHTML("beforeend", '<img class="px r-leak" src="/d2c/v2town/x/leakling.webp" alt="" width="40" height="43" loading="lazy">');
+        var go = function () { sayRoster(b); };
+        li.addEventListener("click", go);
+        li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+      }
+    });
+    var sayBox = document.createElement("div"); sayBox.className = "roster-say"; sayBox.setAttribute("aria-live", "polite");
+    $(".roster-f", box).before(sayBox);
+    function sayRoster(b) {
+      var h = HOT[b], c = CR[h.c];
+      tiles.forEach(function (t) { t.classList.toggle("sel", $("b", t).textContent === b); });
+      sayBox.innerHTML = '<img class="px" src="' + SH + c.s + '.png" alt="" width="' + HD[c.s][0] + '" height="' + HD[c.s][1] + '"><div><p><b>' + c.n + "</b> · " + c.role + "</p><p>" + h.say + '</p><a class="lnk" href="' + h.act[1] + '">' + h.act[0] + " →</a></div>";
+      sayBox.classList.remove("pop"); void sayBox.offsetWidth; sayBox.classList.add("pop");
+    }
+    sayRoster("Brand 08");
+    /* the 7am check sweeps every client in turn */
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var final = head.textContent;
+    tiles.forEach(function (t) { t.classList.add("wait"); });
+    head.textContent = "Checking 0 of " + tiles.length + "…";
+    onSeen(box, async function () {
+      for (var i = 0; i < tiles.length; i++) { await sleep(150); tiles[i].classList.remove("wait"); tiles[i].classList.add("done"); head.textContent = "Checking " + (i + 1) + " of " + tiles.length + "…"; }
+      await sleep(250); head.textContent = final;
+    });
+  })();
+
+  /* agency hero: the same town runs for every client, so the sign over HQ flips through them */
+  (function clientSign() {
+    if (!AGENCY) return;
+    var w = $(".world", $("#town")); if (!w) return;
+    var NAMES = [["Brand 01", "Skincare"], ["Brand 02", "Coffee"], ["Brand 03", "Pet food"], ["Brand 04", "Jewelry", 1], ["Brand 05", "Sneakers"], ["Brand 06", "Tea"], ["Brand 07", "Home decor"], ["Brand 08", "Haircare", 1], ["Brand 09", "Supplements"], ["Brand 10", "Kidswear"], ["Brand 11", "Candles"], ["Brand 12", "Snacks", 1]];
+    var el = document.createElement("div"); el.className = "client-sign"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<span class="cs-k">Client</span><span class="cs-v"><i></i><b></b><small></small></span>';
+    w.appendChild(el);
+    var i = 0, v = $(".cs-v", el);
+    function show() { var n = NAMES[i % NAMES.length]; $("b", el).textContent = n[0]; $("small", el).textContent = n[1]; el.classList.toggle("hot", !!n[2]); v.classList.remove("flip"); void v.offsetWidth; v.classList.add("flip"); i++; }
+    show();
+    if (!reduce) setInterval(function () { if (!document.hidden) show(); }, 2400);
+  })();
+
+  /* sections and cards ease in as they scroll into view */
+  (function reveal() {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var SEL = ".sec-head,.scr,.ba,.ba-pane,.ba-copy,.src li,.dbox,.truths li,.hq-grid>*,.car,.profit-grid>*,.map-grid>*,.roster,.bt2,.deliver>*,.stat,.ql,.rules li,.faq details,.close .wrap>*";
+    var els = $$(SEL).filter(function (el) { return !el.closest(".town-shell,.car-track,.talk") && el.getBoundingClientRect().top > window.innerHeight * 0.9; });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function (el) {
+      var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+      el.style.setProperty("--rvd", Math.min(sib, 6) * 0.07 + "s");
+      el.classList.add("rv"); io.observe(el);
+    });
+  })();
 
   /* ---------------- closing scene ---------------- */
   var close = new World($("#close-stage"), { scale: 2.6 });

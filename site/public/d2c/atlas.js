@@ -124,9 +124,11 @@
       return img.animate(back ? k.reverse() : k, { duration: reduce ? 0 : 520, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" });
     };
     const fill = (i) => {
-      const s = shots[i], base = s.dataset.full, img = $(".lbx-img", box), small = $("img", s), t = tiles[i];
+      const s = shots[i], img = $(".lbx-img", box), t = tiles[i];
+      const small = $(light ? ".shot-light img" : ".shot-dark img", s) || $("img", s);
+      const base = (light ? s.dataset.fullLight : s.dataset.fullDark) || s.dataset.full;
       img.src = small.currentSrc || small.src;
-      img.alt = small.alt;
+      img.alt = small.alt || ($("img", s) && $("img", s).alt) || "";
       if (base) {
         const hi = new Image();
         hi.decoding = "async";

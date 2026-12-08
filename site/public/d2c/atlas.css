@@ -462,8 +462,10 @@ main, header, footer { position: relative; z-index: 2; }
 }
 
 #screens.c-strip .tile .shot { display: block; width: 100%; height: auto; aspect-ratio: 1148 / 610; margin-top: 18px; padding: 0; text-align: left; cursor: zoom-in; border-radius: 12px 12px 0 0; border: 1px solid var(--line); border-bottom: 0; background: #0c0c0e; position: relative; overflow: hidden; }
-[data-theme="light"] #screens.c-strip .tile .shot { border-color: rgba(22, 19, 14, .18); box-shadow: 0 -2px 24px -12px rgba(22, 19, 14, .22); }
+[data-theme="light"] #screens.c-strip .tile .shot { background: #f6f7f9; border-color: rgba(22, 19, 14, .14); box-shadow: 0 -2px 24px -12px rgba(22, 19, 14, .18); }
 #screens.c-strip .tile .shot picture, #screens.c-strip .tile .shot img { display: block; width: 100%; height: 100%; }
+[data-theme="light"] #screens.c-strip .tile .shot picture.shot-dark { display: none; }
+:root:not([data-theme="light"]) #screens.c-strip .tile .shot picture.shot-light { display: none; }
 #screens.c-strip .tile .shot img { object-fit: cover; object-position: left top; transition: transform .9s var(--ease); }
 #screens.c-strip .tile:hover .shot img { transform: scale(1.018); }
 .shot-zoom-tag { position: absolute; right: 12px; bottom: 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border-radius: 6px; background: rgba(10, 10, 14, .84); color: #f5f3ee; border: 1px solid rgba(255, 255, 255, .22); opacity: .88; transition: opacity .25s, transform .25s; }
@@ -484,6 +486,7 @@ main, header, footer { position: relative; z-index: 2; }
 .lbx.on::backdrop { opacity: 1; }
 .lbx-stage { position: absolute; inset: 0; display: grid; place-items: center; padding: 76px clamp(12px, 4vw, 64px) 96px; }
 .lbx-img { display: block; width: min(100%, calc((100vh - 172px) * 1148 / 610)); height: auto; aspect-ratio: 1148 / 610; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 40px 120px -20px rgba(0, 0, 0, .9); background: #0c0c0e; transform-origin: 0 0; }
+[data-theme="light"] .lbx-img { background: #f6f7f9; border-color: rgba(22, 19, 14, .14); }
 .lbx-bar { position: absolute; left: 0; right: 0; bottom: 26px; display: flex; align-items: center; justify-content: center; gap: 14px; opacity: 0; transition: opacity .4s .15s; }
 .lbx.on .lbx-bar { opacity: 1; }
 .lbx-cap { font-size: 15px; color: rgba(255, 255, 255, .85); min-width: 14em; text-align: center; }

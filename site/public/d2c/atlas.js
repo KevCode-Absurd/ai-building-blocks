@@ -72,7 +72,7 @@
       count.textContent = ROMANS[at] || String(at + 1);
       rail.style.setProperty("--p", (max > 0 ? (sl / max) * (1 - 1 / tiles.length) + 1 / tiles.length : 1).toFixed(3));
       prev.disabled = sl < 8; next.disabled = sl > max - 8;
-      pills.forEach((p, i) => { p.classList.toggle("on", i === at); p.setAttribute("aria-selected", i === at ? "true" : "false"); });
+      pills.forEach((p, i) => p.classList.toggle("on", i === at));
     };
     const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
     const goTo = (idx) => {
@@ -321,42 +321,24 @@ void main(){
       gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uM, 2);
     } catch (e) { console.warn("Atlas: WebGL off,", e.message); doc.classList.add("no-gl"); prog = null; }
   }
-  let loopId = 0, lastActiveAt = performance.now();
-  const wake = () => {
-    lastActiveAt = performance.now();
-    if (!loopId && !document.hidden) loopId = requestAnimationFrame(frame);
-  };
   const has = { A: false, B: false, M: false };
-  const loading = { A: false, B: false, M: false };
-  const load = (key, unit, src) => {
-    if (has[key] || loading[key]) return Promise.resolve();
-    loading[key] = true;
-    return new Promise((res) => {
-      const img = new Image(); img.decoding = "async"; img.src = src;
-      img.onload = () => {
-        if (!prog) return res();
-        gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex[key]);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        if (key === "M") sizes.M = [img.naturalWidth, img.naturalHeight];
-        has[key] = true; wake(); res();
-      };
-      img.onerror = () => res();
-    });
-  };
+  const load = (key, unit, src) => new Promise((res) => {
+    const img = new Image(); img.decoding = "async"; img.src = src;
+    img.onload = () => {
+      if (!prog) return res();
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex[key]);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (key === "M") sizes.M = [img.naturalWidth, img.naturalHeight];
+      has[key] = true; res();
+    };
+    img.onerror = () => res();
+  });
   if (prog) {
-    load("A", 0, ART.a).then(() => { ready = true; introT0 = performance.now(); wake(); });
-    const lazyTex = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      if (e.target.id === "weight") load("B", 1, ART.b);
-      else load("M", 2, ART.m);
-      lazyTex.unobserve(e.target);
-    }), { rootMargin: "600px 0px" });
-    const wEl = $("#weight"), scEl = $("#screens"), aEl = $("#arcadia");
-    if (wEl) lazyTex.observe(wEl);
-    if (scEl) lazyTex.observe(scEl);
-    else if (aEl) lazyTex.observe(aEl);
+    load("A", 0, ART.a).then(() => { ready = true; introT0 = performance.now(); });
+    const later = () => { load("B", 1, ART.b); load("M", 2, ART.m); };
+    addEventListener("load", () => ("requestIdleCallback" in window ? requestIdleCallback(later, { timeout: 1500 }) : setTimeout(later, 250)));
   }
 
   let W = 0, H = 0, dpr = 1;
@@ -365,43 +347,37 @@ void main(){
     W = innerWidth; H = innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     if (prog) gl.viewport(0, 0, cv.width, cv.height);
-    wake();
   };
   addEventListener("resize", resize); resize();
-  if (themeBtn) themeBtn.addEventListener("click", wake);
 
   const mouse = { x: -9999, y: -9999, s: 0, ts: 0 };
-  addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.ts = 1; wake(); }, { passive: true });
-  document.addEventListener("pointerleave", () => { mouse.ts = 0; wake(); });
-  addEventListener("scroll", wake, { passive: true });
+  addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.ts = 1; }, { passive: true });
+  document.addEventListener("pointerleave", () => (mouse.ts = 0));
 
   const weight = $("#weight"), lux = $("[data-dim]"), arc = $("#arcadia");
   const beats = $$(".beat"), frags = $$(".frag"), free = $(".free"), veil = $(".veil");
   const fragSeed = frags.map((f, i) => ({ el: f, d: (i * 0.037) % 0.16, rx: parseFloat(f.style.left) / 100, ry: parseFloat(f.style.top) / 100, ph: i * 1.7 }));
+  const progress = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - H)); };
   const S = { lift: 0, free: 0, color: 0, scene: 0, dim: 0, gold: 0, out: 0, bloomed: false };
 
   const frame = (now) => {
-    loopId = 0;
     const t = now / 1000;
     const mobile = W < 760;
+    hd.classList.toggle("scrolled", scrollY > 10);
 
-    // Batch ALL layout reads before any DOM writes (zero forced reflows)
-    const sy = scrollY;
-    const wr = weight.getBoundingClientRect();
-    const lr = lux.getBoundingClientRect();
-    const ar = arc.getBoundingClientRect();
-
-    const q = clamp(-wr.top / Math.max(1, wr.height - H));
-    const inWeight = wr.top < H * .5 && wr.bottom > H * .4;
+    const q = progress(weight);
+    const inWeight = weight.getBoundingClientRect().top < H * .5;
     const lift = smooth(.5, .8, q);
     const freeT = smooth(.56, .93, q);
     const gold = smooth(.6, .92, q);
+    // Keep statue stationary in x, then zoom out & dissolve cleanly as content sections enter (#profit..#questions stay calm)
+    const lr = lux.getBoundingClientRect();
     const outT = smooth(H * .95, H * .18, lr.top);
     const dim = outT;
-    const a = clamp(-ar.top / Math.max(1, ar.height - H));
+    const a = progress(arc);
     const scene = smooth(.02, .34, a);
+    // Stay Bayer8-dithered while meadow enters at a = .02..22, then bloom full oil color before .free headline appears
     const color = Math.max(smooth(.52, .96, q) * .72 * (1 - outT), smooth(.22, .46, a));
-    if (a > 0 && !has.M) load("M", 2, ART.m);
 
     const k = reduce || SNAP ? 1 : .14;
     S.lift = mix(S.lift, lift, k); S.free = mix(S.free, freeT, k); S.gold = mix(S.gold, gold, k);
@@ -409,54 +385,46 @@ void main(){
     S.out = mix(S.out, outT, k);
     mouse.s = mix(mouse.s, mouse.ts, .1);
     const ts = 1 - S.out * .36;
-    const intro = SNAP || reduce ? 1 : (introT0 ? 1 - Math.pow(1 - clamp((now - introT0) / 1800), 3) : 0);
-
-    hd.classList.toggle("scrolled", sy > 10);
+    const intro = SNAP || reduce ? 1 : (introT0 ? 1 - Math.pow(1 - clamp((now - introT0) / 2200), 3) : 0);
 
     const shrink = (1 - S.lift * (mobile ? .12 : .2)) * ts;
     const sh = (mobile ? H * .62 : Math.min(H * .94, W * .62)) * shrink;
     const sw = sh * 2 / 3;
     const cx = mobile ? W * .5 : W * .69;
     const drop = S.lift * H * (mobile ? .12 : .2);
-    const rx = cx - sw / 2, ry = (mobile ? mix(H * .44, H * .07, smooth(0, H * .45, sy)) : H * .075) + drop + Math.sin(t * .6) * 2;
+    const rx = cx - sw / 2, ry = (mobile ? mix(H * .44, H * .07, smooth(0, H * .45, scrollY)) : H * .075) + drop + Math.sin(t * .6) * 2;
     const g0x = rx + .4932 * sw, g0y = ry + .1888 * sh, g0r = .293 * sw;
     const e = S.lift;
     const gr = mix(g0r, (mobile ? H * .085 : H * .11) * ts, e);
     const gx = mix(g0x, cx, e), gy = mix(g0y, ry - (mobile ? H * .015 : H * .08) * ts, e) - Math.sin(e * Math.PI) * H * .04;
 
-    // Only mutate #weight DOM elements when near or inside #weight
-    const weightVisible = wr.top < H && wr.bottom > 0;
     let on = 0; beats.forEach((b, i) => { if (q >= parseFloat(b.dataset.at)) on = i; });
-    beats.forEach((b, i) => b.classList.toggle("on", inWeight && i === on && q < .999));
+    beats.forEach((b, i) => b.classList.toggle("on", inWeight && i === on && q < .999 && weight.getBoundingClientRect().bottom > H * .4));
 
-    if (weightVisible) {
-      const pull = smooth(.46, .7, q);
-      fragSeed.forEach((f) => {
-        const appear = smooth(f.d, f.d + .12, q);
-        const fx = f.rx * W, fy = f.ry * H;
-        const jx = Math.sin(t * 1.3 + f.ph) * 6 * (1 - pull), jy = Math.cos(t * 1.1 + f.ph) * 5 * (1 - pull);
-        const tx = mix(0, gx - fx, pull * pull), ty = mix(0, gy - fy, pull * pull);
-        const sc = 1 - pull * .85;
-        f.el.style.opacity = (appear * (1 - smooth(.62, .7, q)) * (mobile && f.rx < .5 ? .55 : 1)).toFixed(3);
-        f.el.style.transform = `translate(${(tx + jx).toFixed(1)}px, ${(ty + jy).toFixed(1)}px) translate(-50%, -50%) scale(${sc.toFixed(3)}) rotate(${((1 - appear) * 8 - pull * 30).toFixed(1)}deg)`;
-      });
-    }
+    const pull = smooth(.46, .7, q);
+    fragSeed.forEach((f) => {
+      const appear = smooth(f.d, f.d + .12, q);
+      const fx = f.rx * W, fy = f.ry * H;
+      const jx = Math.sin(t * 1.3 + f.ph) * 6 * (1 - pull), jy = Math.cos(t * 1.1 + f.ph) * 5 * (1 - pull);
+      const tx = mix(0, gx - fx, pull * pull), ty = mix(0, gy - fy, pull * pull);
+      const sc = 1 - pull * .85;
+      f.el.style.opacity = (appear * (1 - smooth(.62, .7, q)) * (mobile && f.rx < .5 ? .55 : 1)).toFixed(3);
+      f.el.style.transform = `translate(${(tx + jx).toFixed(1)}px, ${(ty + jy).toFixed(1)}px) translate(-50%, -50%) scale(${sc.toFixed(3)}) rotate(${((1 - appear) * 8 - pull * 30).toFixed(1)}deg)`;
+    });
 
-    const ringOn = weightVisible && q > .74 && q < .999 && outT < .4;
+    const ringOn = q > .74 && q < .999 && outT < .4;
     ring.classList.toggle("on", ringOn);
-    if (ringOn) {
-      ring.style.transform = `translate(${gx}px, ${gy}px)`;
-      const rr = Math.min(gr * (mobile ? 1.85 : 2.05), Math.max(130, W - gx - 96));
-      ringSpans.forEach((s, i) => {
-        const ang = (i / ringSpans.length) * Math.PI * 2 + t * .08;
-        s.style.transform = `translate(${(Math.cos(ang) * rr).toFixed(1)}px, ${(Math.sin(ang) * rr * .5).toFixed(1)}px) translate(-50%, -50%)`;
-      });
-    }
+    ring.style.transform = `translate(${gx}px, ${gy}px)`;
+    const rr = Math.min(gr * (mobile ? 1.85 : 2.05), Math.max(130, W - gx - 96));
+    ringSpans.forEach((s, i) => {
+      const ang = (i / ringSpans.length) * Math.PI * 2 + t * .08;
+      s.style.transform = `translate(${(Math.cos(ang) * rr).toFixed(1)}px, ${(Math.sin(ang) * rr * .5).toFixed(1)}px) translate(-50%, -50%)`;
+    });
 
     const freeOn = a > .42;
     free.classList.toggle("on", freeOn); veil.classList.toggle("on", freeOn);
     if (freeOn && !S.bloomed) { S.bloomed = true; petals.burst(); }
-    petals.on(a > .25 && a < 1.01 && ar.top < H);
+    petals.on(a > .25 && a < 1.01 && arc.getBoundingClientRect().top < H);
 
     if (prog && ready) {
       gl.uniform2f(U.uRes, cv.width, cv.height);
@@ -473,14 +441,7 @@ void main(){
     }
     hd.classList.toggle("light", S.scene > .5);
     window.__atlas = S;
-
-    const settled = Math.abs(S.lift - lift) < .002 && Math.abs(S.free - freeT) < .002
-      && Math.abs(S.dim - dim) < .002 && Math.abs(S.scene - scene) < .002
-      && Math.abs(S.color - color) < .002 && Math.abs(mouse.s - mouse.ts) < .005
-      && intro >= .999;
-    const flatMiddle = S.dim > .995 && S.scene < .005;
-    const keepAnimating = !settled || (!flatMiddle && (now - lastActiveAt < 2500 || ringOn || ar.top < H));
-    if (!document.hidden && keepAnimating) loopId = requestAnimationFrame(frame);
+    if (!document.hidden) requestAnimationFrame(frame);
   };
 
   // ---------- Petals (Arcadia only) ----------
@@ -548,6 +509,10 @@ void main(){
     });
   }), { threshold: .3 });
   $$(".panel").forEach((p) => { $$(".vt td.n", p).forEach(inner); cio.observe(p); });
+  $$(".hero .rc li").forEach((li) => {
+    const v = li.lastElementChild, d = Math.max(0, ((parseFloat(getComputedStyle(li).animationDelay) || 0) - 0.6) * 1000);
+    if (countUp(v, li.classList.contains("keep") ? 560 : 340, d) && li.classList.contains("keep")) stampOn(v);
+  });
 
   // ---------- Temple mobile tabs ----------
   const cols = $("#handle .cols");
@@ -580,12 +545,11 @@ void main(){
   // ---------- Roman spine & Gold top progress bar ----------
   const secs = $$("main > section").filter((s) => s.id && (s.classList.contains("sec") || s.id === "arcadia"));
   const label = (s) => $(".sh .mono, .free .mono", s);
-  const rawLabels = secs.map((s) => ((label(s) || s).textContent || "").trim());
   secs.forEach((s, i) => { const m = label(s); if (m && !m.dataset.n) { m.dataset.n = ROMANS[i]; m.innerHTML = `<b class="rn">${ROMANS[i]}</b>${m.innerHTML}`; } });
   const spine = document.createElement("nav");
   spine.className = "spine";
   spine.setAttribute("aria-label", "Sections on this page");
-  spine.innerHTML = '<span class="sp-col" aria-hidden="true"><i></i></span>' + secs.map((s, i) => `<a href="#${s.id}"><b>${ROMANS[i]}</b><span>${rawLabels[i]}</span></a>`).join("");
+  spine.innerHTML = '<span class="sp-col" aria-hidden="true"><i></i></span>' + secs.map((s, i) => `<a href="#${s.id}"><b>${ROMANS[i]}</b><span>${(label(s) || s).textContent.replace(ROMANS[i], "").trim()}</span></a>`).join("");
   document.body.appendChild(spine);
   const marks = $$("a", spine), spFill = $(".sp-col i", spine);
   const hdProg = document.createElement("i");
@@ -619,7 +583,7 @@ void main(){
   onScroll();
 
   // ---------- Card tilt glint ----------
-  $$(".panel, .step, .laws li, #screens .tile, .qa, .deliv-card, .mode-card").forEach((el) => {
+  $$(".panel, .step, .laws li, #screens .tile, .qa, .hero .scroll.s-glass .sheet, .deliv-card, .mode-card").forEach((el) => {
     el.classList.add("tilt");
     const move = (e) => {
       const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, m = Math.min(3.2, 760 / r.width);
@@ -635,6 +599,6 @@ void main(){
     el.addEventListener("pointerdown", (e) => { if (reduce || e.pointerType === "mouse") return; move(e); el.classList.add("press"); setTimeout(rest, 700); }, { passive: true });
   });
 
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
-  wake();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) requestAnimationFrame(frame); });
+  requestAnimationFrame(frame);
 })();

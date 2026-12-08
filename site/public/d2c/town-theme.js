@@ -1,0 +1,2 @@
+(function(){try{var t=localStorage.getItem("atlas-town-theme");if(t!=="day"&&t!=="night"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","day")}})();
+(function(){try{var f=/[?&]font=(atlas|grotesk|mono|pixel)(?![a-z])/.exec(location.search);if(f)document.documentElement.setAttribute("data-font",f[1])}catch(e){}})();

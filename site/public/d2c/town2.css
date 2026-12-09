@@ -444,6 +444,7 @@ html[data-font="atlas"] body.v2 h1,html[data-font="atlas"] body.v2 h2,html[data-
 .foot-scene .lamp-glow{position:absolute;bottom:96px;width:70px;height:70px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgba(255,226,140,.7),rgba(255,226,140,0) 65%);display:none}
 [data-theme="night"] .foot-scene .lamp-glow{display:block}
 .foot2 .foot-in{padding:24px 20px 34px}
+.foot2 .foot-in nav{margin-left:auto}
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){

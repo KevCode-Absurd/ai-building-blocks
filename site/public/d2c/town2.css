@@ -372,6 +372,9 @@ html[data-font="atlas"] body.v2 h1,html[data-font="atlas"] body.v2 h2,html[data-
 .scr-acts a.lnk{font:600 14px/1.2 var(--ui);color:var(--go)}
 .scr-nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px;padding-top:14px;border-top:2px dashed var(--line2)}
 .scr-nav span{font:600 14px/1 var(--px);color:var(--ink2)}
+.scr-nav .scr-count{flex:none}
+.scr-jump{flex:1;min-width:0;max-width:240px;font:600 14px/1.2 var(--ui);color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:7px 8px;cursor:pointer}
+.scr-jump:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 
 /* ---------- building cards: swipe between them ---------- */
 .car{position:relative}

@@ -414,8 +414,10 @@ for (const mobile of [false, true]) {
     const rect = await menu.boundingBox();
     expect(rect!.y).toBeGreaterThanOrEqual(64);
     expect(rect!.y + rect!.height).toBeLessThanOrEqual((page.viewportSize()!.height) + 1);
+    const wasDark = await page.locator('html').getAttribute('data-theme') === 'dark';
     await menu.getByTestId('theme-toggle').click();
-    await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'dark');
+    if (wasDark) await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'dark');
+    else await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await page.keyboard.press('Escape');
     await expect(menu).toHaveCount(0); await expect(trigger).toBeFocused();
     await trigger.press('Enter');

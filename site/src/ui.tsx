@@ -44,9 +44,16 @@ const MoonIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>
 );
 
-/** Light by default; dark when the person picks it, and the choice is remembered. */
+/** Light from 6 a.m. to 6 p.m. on the visitor's clock and dark otherwise (index.html); a pick here is remembered and wins.
+ *  The icon follows the page, so it stays right when the time rule switches the theme while the page is open. */
 export function ThemeToggle() {
   const [theme, setTheme] = useState<"dark" | "light">(() => (document.documentElement.dataset.theme === "dark" ? "dark" : "light"));
+  useEffect(() => {
+    const root = document.documentElement;
+    const watch = new MutationObserver(() => setTheme(root.dataset.theme === "dark" ? "dark" : "light"));
+    watch.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => watch.disconnect();
+  }, []);
   const next = theme === "dark" ? "light" : "dark";
   return (
     <button

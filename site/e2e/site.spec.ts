@@ -46,19 +46,54 @@ test("no brands, no jargon labels, no business split", async ({ page }) => {
   await expect(page.locator("img")).toHaveCount(0);
 });
 
-test("dark by default, even on a light system; light on request, and remembered", async ({ page }) => {
+/** The theme button lives in the More menu; once the app is ready, open the menu if the button is not already showing. */
+async function themeToggle(page: Page) {
+  await expect(page.locator("html")).toHaveAttribute("data-boot", "ready");
+  const toggle = page.getByTestId("theme-toggle").filter({ visible: true });
+  if (!(await toggle.count())) await page.getByTestId("menu-btn").filter({ visible: true }).click();
+  await expect(toggle).toBeVisible();
+  return toggle;
+}
+
+test("light from 6 a.m. to 6 p.m. on the visitor's clock, whatever the system setting", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.clock.install({ time: "2026-12-09T10:00:00" });
+  await page.goto("/");
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await expect(page.locator("html")).not.toHaveAttribute("data-theme", "dark");
+  expect(await bg()).toBe("rgb(250, 250, 250)");
+  await expect(await themeToggle(page)).toHaveAttribute("aria-label", "Switch to dark mode");
+});
+
+test("dark from 6 p.m. to 6 a.m.; the toggle wins and is remembered", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
+  await page.clock.install({ time: "2026-12-09T22:00:00" });
   await page.goto("/");
   const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   expect(await bg()).toBe("rgb(10, 10, 10)");
-  await page.getByTestId("theme-toggle").click();
+  await (await themeToggle(page)).click();
   await expect(page.locator("html")).not.toHaveAttribute("data-theme", "dark");
   expect(await bg()).toBe("rgb(250, 250, 250)");
   await page.reload();
   await expect(page.locator("html")).not.toHaveAttribute("data-theme", "dark");
-  await page.getByTestId("theme-toggle").click();
+  await (await themeToggle(page)).click();
   expect(await bg()).toBe("rgb(10, 10, 10)");
+});
+
+test("an open page with no saved pick turns dark at 6 p.m., and a pick stops the switch", async ({ page }) => {
+  await page.clock.install({ time: "2026-12-09T17:59:00" });
+  await page.goto("/");
+  const html = page.locator("html");
+  await expect(html).not.toHaveAttribute("data-theme", "dark");
+  await page.clock.fastForward("01:30");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  const toggle = await themeToggle(page);
+  await expect(toggle).toHaveAttribute("aria-label", "Switch to light mode");
+  await toggle.click();
+  await expect(html).not.toHaveAttribute("data-theme", "dark");
+  await page.clock.fastForward("05:00");
+  await expect(html).not.toHaveAttribute("data-theme", "dark");
 });
 
 test("header links jump to the library and the builder", async ({ page }) => {

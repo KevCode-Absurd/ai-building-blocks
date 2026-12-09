@@ -30,9 +30,24 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <script>
-      // Dark by default; a saved choice of light is applied before first paint.
-      document.documentElement.dataset.theme = "dark";
-      try { if (localStorage.getItem("abb:theme") === "light") delete document.documentElement.dataset.theme; } catch (e) {}
+      // Runs before first paint. A theme the visitor picked with the toggle (abb:theme) always wins. With no pick, the
+      // visitor's own clock decides: light from 6 a.m. to 6 p.m., dark from 6 p.m. to 6 a.m. It checks again each minute
+      // and when the tab comes back, and stops once the toggle changes the theme on this visit.
+      (function () {
+        var root = document.documentElement, last = null;
+        function apply() {
+          var now = root.dataset.theme === "dark" ? "dark" : "light", pick = null, hour;
+          if (last && now !== last) return;
+          try { pick = localStorage.getItem("abb:theme"); } catch (e) {}
+          if (pick !== "light" && pick !== "dark") { hour = new Date().getHours(); pick = hour >= 6 && hour < 18 ? "light" : "dark"; }
+          if (pick === "dark") { if (root.dataset.theme !== "dark") root.dataset.theme = "dark"; }
+          else if (root.dataset.theme === "dark") delete root.dataset.theme;
+          last = pick;
+        }
+        apply();
+        setInterval(apply, 60000);
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) apply(); });
+      })();
     </script>
     <!-- APP_BOOT_START: only interactive pages use this first-paint screen. -->
     <style>

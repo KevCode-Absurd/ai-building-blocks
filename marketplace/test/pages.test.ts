@@ -363,3 +363,24 @@ test("an agent's raw files are downloads, not pages: soul.md says noindex", asyn
   const headers = readFileSync(new URL("../public/_headers", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   assert.match(headers, /^\/packs\/\*\n {2}X-Robots-Tag: noindex$/m, "the packs the assets serve say noindex too");
 });
+
+test("every page names the library's Organization, so search engines read both sites as one entity", async () => {
+  const t = await testEnv(PROD);
+  for (const path of ["/", "/agents", `/agents/${agent.id}`, "/guides"]) {
+    const html = String((await t.api("GET", path)).body);
+    const orgs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap(m => JSON.stringify(JSON.parse(m[1])).match(/\{"@type":"Organization"[^{}]*(?:\{[^{}]*\}[^{}]*)*\}/g) ?? [])
+      .map(s => JSON.parse(s));
+    assert.ok(orgs.length, `${path} has an Organization`);
+    for (const org of orgs) {
+      assert.equal(org["@id"], "https://useaiblocks.com/#org", path);
+      assert.equal(org.name, "AI Blocks", path);
+      assert.deepEqual(org.alternateName, ["Use AI Blocks", "useaiblocks", "useaiblocks.com"], path);
+      assert.equal(org.logo, "https://useaiblocks.com/og/logo.png", path);
+      assert.deepEqual(org.sameAs, ["https://github.com/KevCode-Absurd/ai-building-blocks"], path);
+    }
+    assert.ok(!html.includes("icon-512.png\",\"potentialAction"), path);
+    assert.match(html, /<a href="https:\/\/useaiblocks\.com">AI Blocks<\/a><\/nav>/, `${path}: the library link reads "AI Blocks"`);
+    assert.match(html, /<footer><p>AI Blocks \(useaiblocks\.com\)<\/p><\/footer>/, `${path}: the footer line`);
+  }
+});

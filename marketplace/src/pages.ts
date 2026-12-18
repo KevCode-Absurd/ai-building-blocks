@@ -36,6 +36,12 @@ const SITE = "AI Blocks";
 const HOME_TITLE = "Free AI agents that work in your own AI | AI Blocks";
 const HOME_DESCRIPTION = "Hire a named AI agent for a job role, free. Download it or connect your AI, and it works in Claude, ChatGPT, Gemini, Codex or Cursor, on your own plan.";
 const LIBRARY = "https://useaiblocks.com";
+/** The same Organization the library describes (site/src/lib/site-info-nav.mjs, BRAND_ALTERNATE_NAMES), so search engines
+ *  read both sites as one entity, "AI Blocks". Keep @id, names and logo in step with that file. */
+const ORG = {
+  "@type": "Organization", "@id": `${LIBRARY}/#org`, name: SITE, alternateName: ["Use AI Blocks", "useaiblocks", "useaiblocks.com"],
+  url: `${LIBRARY}/`, logo: `${LIBRARY}/og/logo.png`, sameAs: ["https://github.com/KevCode-Absurd/ai-building-blocks"],
+} as const;
 
 /** Pages only the app draws (sign-in, accounts, ops, studio): served, never indexed. /oauth/consent is in mcp/routes.ts. */
 const APP_ONLY = [
@@ -117,7 +123,7 @@ export function textHtml(md: string, maxWords = 2500): string {
 }
 
 function frame(inner: string): string {
-  return `<div class="seo-page"><header><a href="/">AI Blocks agents</a> <nav><a href="/agents">Agents</a> <a href="/connect">Connect your AI</a> <a href="/guides">Guides</a> <a href="${LIBRARY}">AI Blocks library</a></nav></header><main class="page">${inner}</main></div>`;
+  return `<div class="seo-page"><header><a href="/">AI Blocks agents</a> <nav><a href="/agents">Agents</a> <a href="/connect">Connect your AI</a> <a href="/guides">Guides</a> <a href="${LIBRARY}">AI Blocks</a></nav></header><main class="page">${inner}</main><footer><p>AI Blocks (useaiblocks.com)</p></footer></div>`;
 }
 
 /** "Makes: landing page copy and homepage copy", the same line the cards show under an agent's title. "" when the agent lists no outcomes. */
@@ -174,7 +180,7 @@ async function homePage(env: Env): Promise<PageView> {
   return {
     status: 200, index: true, path: "/", title: HOME_TITLE, description: HOME_DESCRIPTION,
     jsonLd: [
-      { "@context": "https://schema.org", "@type": "WebSite", name: "AI Blocks agents", url: `${origin}/`, publisher: { "@type": "Organization", name: SITE, url: LIBRARY, logo: `${origin}/icon-512.png` },
+      { "@context": "https://schema.org", "@type": "WebSite", name: "AI Blocks agents", url: `${origin}/`, publisher: ORG,
         potentialAction: { "@type": "SearchAction", target: `${origin}/agents?q={search_term_string}`, "query-input": "required name=search_term_string" } },
     ],
     body: `<h1>Hire an AI agent. It works in your own AI.</h1><p>${count} named AI agents, each hired for a job role: SEO, sales, bookkeeping, support and more. Every agent is free. Download one, or connect your AI and load it there. It works on your own AI plan.</p>${SEARCH_FORM}<p><a href="/agents">Meet the agents</a> · <a href="/connect">Connect your AI</a> · <a href="/guides">Read the guides</a></p>${featuredList.length ? `<h2>Agents to start with</h2><ul>${featuredList.map(agentLine).join("")}</ul>` : ""}<h2>How it works</h2><ol><li>Pick an agent for the job, such as an SEO strategist or a bookkeeper.</li><li>Download its free pack, or connect your AI and load the agent there.</li><li>Tell it about your business. It asks what it needs, then does the work in your own AI.</li></ol><p><a href="${ECOMMERCE_PATH}">Run an online store? Meet the e-commerce team</a></p>`,
@@ -215,7 +221,7 @@ async function agentsPage(env: Env, url: URL): Promise<PageView> {
       description: clip(`${role.summary} Each agent is free to download or load into your own AI.`, 160),
       jsonLd: [
         { "@context": "https://schema.org", "@type": "CollectionPage", name: `${role.name} agents`, description: role.summary, url: `${origin}${path}`,
-          isAccessibleForFree: true, publisher: { "@type": "Organization", name: SITE, url: LIBRARY },
+          isAccessibleForFree: true, publisher: ORG,
           mainEntity: { "@type": "ItemList", numberOfItems: inRole.length,
             itemListElement: inRole.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: `${p.name}, ${p.title}`, url: `${origin}/agents/${p.id}` })) } },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -232,7 +238,7 @@ async function agentsPage(env: Env, url: URL): Promise<PageView> {
     description: clip(`${everyone.length} named AI agents for marketing, sales, finance, operations and more. Each one is free to download or load into your own AI.`, 160),
     jsonLd: [
       { "@context": "https://schema.org", "@type": "CollectionPage", name: "AI agents", url: `${origin}/agents`, isAccessibleForFree: true,
-        description: `${everyone.length} named AI agents, each hired for a job role. Every one is free.`, publisher: { "@type": "Organization", name: SITE, url: LIBRARY },
+        description: `${everyone.length} named AI agents, each hired for a job role. Every one is free.`, publisher: ORG,
         hasPart: [{ "@type": "CollectionPage", name: "AI agents for e-commerce stores", url: `${origin}${ECOMMERCE_PATH}` }] },
     ],
     body: `<h1>AI agents</h1><p>${everyone.length} named agents, each hired for a job role. Every one is free.</p><p><a href="${ECOMMERCE_PATH}">Run an online store? Meet the e-commerce team</a></p>${agentsByArea(everyone)}`,
@@ -260,7 +266,7 @@ async function agentPage(env: Env, id: string): Promise<PageView> {
     jsonLd: [
       { "@context": "https://schema.org", "@type": "SoftwareApplication", name: `${a.name}, ${a.title}`, description: a.tagline, url: `${origin}${path}`,
         image: `${origin}${a.portrait}`, applicationCategory: "BusinessApplication", operatingSystem: "Any AI app that reads files: Claude, ChatGPT, Gemini, Codex, Cursor",
-        isAccessibleForFree: true, publisher: { "@type": "Organization", name: SITE, url: LIBRARY } },
+        isAccessibleForFree: true, publisher: ORG },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Agents", item: `${origin}/agents` },
         ...(a.role ? [{ "@type": "ListItem", position: 2, name: a.role.name, item: `${origin}/agents?role=${encodeURIComponent(a.role.id)}` }] : []),
@@ -304,7 +310,7 @@ function guidesPage(env: Env): PageView {
     status: 200, index: true, path: "/guides",
     title: GUIDES_TITLE,
     description: "How to load a free AI Blocks agent into the AI you use, and how to train your own version of an agent.",
-    jsonLd: [{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Guides", url: `${origin}/guides`, publisher: { "@type": "Organization", name: SITE, url: LIBRARY },
+    jsonLd: [{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Guides", url: `${origin}/guides`, publisher: ORG,
       mainEntity: { "@type": "ItemList", itemListElement: GUIDES.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `${origin}/guides/${g.slug}`, name: g.title })) } }],
     body: `<h1>Guides</h1><ul>${GUIDES.map(g => `<li><a href="/guides/${g.slug}">${esc(g.title)}</a>: ${esc(g.description)}</li>`).join("")}</ul>`,
   };
@@ -328,7 +334,7 @@ function connectPage(env: Env): PageView {
     title: CONNECT_TITLE,
     description,
     jsonLd: [{ "@context": "https://schema.org", "@type": "WebPage", name: "Connect your AI", url: `${origin}/connect`, description, isAccessibleForFree: true,
-      publisher: { "@type": "Organization", name: SITE, url: LIBRARY } }],
+      publisher: ORG }],
     body: `<h1>Connect your AI</h1><p>Add AI Blocks to Claude, ChatGPT or another AI app once. Then ask it to find an agent and load it into your chat. The agent is free and works on your own AI plan.</p><p>Developers can read every agent through the public API: <a href="/api/agents">/api/agents</a> and <a href="/packs/index.json">/packs/index.json</a>.</p>`,
   };
 }
@@ -384,7 +390,7 @@ async function ecommercePage(env: Env): Promise<PageView> {
     description: ECOMMERCE_DESCRIPTION,
     jsonLd: [
       { "@context": "https://schema.org", "@type": "CollectionPage", name: "AI agents for e-commerce stores", description: ECOMMERCE_DESCRIPTION, url: `${origin}${ECOMMERCE_PATH}`,
-        isAccessibleForFree: true, publisher: { "@type": "Organization", name: SITE, url: LIBRARY },
+        isAccessibleForFree: true, publisher: ORG,
         // The team as a list, so an answer engine can name the agent for each store job.
         mainEntity: { "@type": "ItemList", numberOfItems: team.length, itemListElement: team.map((p, i) => ({
           "@type": "ListItem", position: i + 1, url: `${origin}/agents/${p.id}`, name: `${p.name}, ${p.title}` })) } },
@@ -436,7 +442,7 @@ async function shelfItemPage(env: Env, kind: ShelfKind, slug: string): Promise<P
       ...(answer ? { [`/api/knowledge/${ECOMMERCE}/shelf/${kind}/${encodeURIComponent(slug)}`]: answer } : {}) },
     jsonLd: [
       { "@context": "https://schema.org", "@type": kind === "tools" ? "SoftwareApplication" : "CreativeWork", name: item.title, description: item.summary, url: `${origin}${path}`,
-        isAccessibleForFree: true, publisher: { "@type": "Organization", name: SITE, url: LIBRARY } },
+        isAccessibleForFree: true, publisher: ORG },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "E-commerce", item: `${origin}${ECOMMERCE_PATH}` },
         { "@type": "ListItem", position: 2, name: SHELF_LABELS[kind].many, item: `${origin}${ECOMMERCE_PATH}?tab=${kind}` },

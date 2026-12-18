@@ -159,13 +159,13 @@ function SiteFooter() {
           <Link href="/guides">Guides</Link>
           <Link href="/job-posts/new">Post a job for experts</Link>
           <Link href="/experts/apply">Apply as an expert</Link>
-          <a href={LIBRARY_URL}>AI Blocks library</a>
+          <a href={LIBRARY_URL}>AI Blocks</a>
         </nav>
         {FOOTER_GROUPS.map(group => <nav aria-label={`Footer ${group.label.toLowerCase()}`}><h2>{group.label}</h2>
           {group.links.map(([to, label]) => <a href={lib(to)}>{label}</a>)}
         </nav>)}
       </div>
-      <div class="footer-bottom"><span>© {new Date().getFullYear()} AI Blocks</span><nav aria-label="Policies">{POLICIES.map(([to, label]) => <a href={lib(to)}>{label}</a>)}</nav></div>
+      <div class="footer-bottom"><span>© {new Date().getFullYear()} AI Blocks (useaiblocks.com)</span><nav aria-label="Policies">{POLICIES.map(([to, label]) => <a href={lib(to)}>{label}</a>)}</nav></div>
     </div>
   </footer>;
 }

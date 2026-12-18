@@ -735,9 +735,9 @@
   "https://useaiblocks.com/workflows/turn-meetings-into-owned-actions": "ea1650527b49dec74646ff8fd575b97bdf9b75385998b85a735ce6e29947c33c",
   "https://useaiblocks.com/workflows/write-a-post-that-beats-the-pages-ranking-today": "ceeded4f4cfd792363145eda737c27e2c15b059d00b36f393526f52474267395"
  },
- "source_commit": "0b8811f696fefa05eb8695469f8005769bb78917",
+ "source_commit": "cf248d443c4ad79d10eb1cbcf3115e64ff2e1d81",
  "note": "The sitemap URLs and lastmod of the last build pinged by tools/indexnow-ping.mjs. Written after a successful ping.",
- "saved": "2026-12-18T08:18:05.015Z",
+ "saved": "2026-12-18T11:12:33.299Z",
  "count": 728,
  "urls": {
   "https://useaiblocks.com/": "2026-12-18T07:03:19.000Z",

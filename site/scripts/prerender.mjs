@@ -22,6 +22,7 @@ import { readPrerenderShell, injectPrerender } from "./lib/prerender-shell.mjs";
 import { AREAS as JOB_AREAS, FUNCTIONS, TASKS } from "../src/lib/catalogue-taxonomy.mjs";
 import { BROWSER_TOOLS } from "../src/tools/browser-tools.mjs";
 import { INFO_PAGES, OPERATOR, POLICY_DATE, SOCIAL_PROFILES, SUPPORT_EMAIL, emailLink, infoPage } from "../src/lib/site-info.mjs";
+import { BRAND_ALTERNATE_NAMES, BRAND_DESCRIPTION } from "../src/lib/site-info-nav.mjs";
 import { BLOG_DESCRIPTION, BLOG_PATH, BLOG_TITLE, GUIDES_DESCRIPTION, GUIDES_PATH, GUIDES_TITLE, GUIDE_SECTIONS, GUIDES, articleLd, blogIndexHtml, blogPostHtml, guidesIndexHtml, inOrder, postPath, readingMinutes } from "../src/lib/blog.mjs";
 import path from "node:path";
 import { normalizeSkillHtml } from "../src/lib/skill-html.mjs";
@@ -134,8 +135,14 @@ const byTask = {};
 for (const b of cat.blocks) if (hasPage(b) && b.type !== "mind" && b.task) (byTask[b.task] ??= []).push(b);
 for (const list of Object.values(byTask)) list.sort((a, b) => a.name.localeCompare(b.name));
 
-const ORG = { "@type": "Organization", "@id": `${SITE}/#org`, name: "AI Blocks", url: `${SITE}/`, logo: `${SITE}/og/logo.png`, email: SUPPORT_EMAIL, contactPoint: { "@type": "ContactPoint", email: SUPPORT_EMAIL, contactType: "customer support" }, founder: { "@type": "Person", name: OPERATOR }, ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES.map((p) => p.url) } : {}) };
-const WEBSITE = { "@type": "WebSite", "@id": `${SITE}/#site`, name: "AI Blocks", url: `${SITE}/`, inLanguage: "en", publisher: { "@id": `${SITE}/#org` }, description: "Free AI skills, workflows, prompts, minds and mini tools that do real work for you and your work.",
+// The brand as one entity: its other spellings, what it makes and where else it lives, so search engines and AI
+// assistants connect "use ai blocks", "useaiblocks" and the D2C product pages to this site.
+const ORG = { "@type": "Organization", "@id": `${SITE}/#org`, name: "AI Blocks", alternateName: BRAND_ALTERNATE_NAMES, url: `${SITE}/`, description: BRAND_DESCRIPTION,
+  logo: { "@type": "ImageObject", "@id": `${SITE}/#logo`, url: `${SITE}/og/logo.png`, contentUrl: `${SITE}/og/logo.png`, caption: "AI Blocks" }, image: { "@id": `${SITE}/#logo` },
+  email: SUPPORT_EMAIL, contactPoint: { "@type": "ContactPoint", email: SUPPORT_EMAIL, contactType: "customer support" }, founder: { "@type": "Person", "@id": `${SITE}/about#founder`, name: OPERATOR, url: `${SITE}/about` },
+  brand: [{ "@type": "Brand", name: "Atlas AI", url: `${SITE}/d2c/founders` }],
+  ...(SOCIAL_PROFILES.length ? { sameAs: SOCIAL_PROFILES.map((p) => p.url) } : {}) };
+const WEBSITE = { "@type": "WebSite", "@id": `${SITE}/#site`, name: "AI Blocks", alternateName: BRAND_ALTERNATE_NAMES, url: `${SITE}/`, inLanguage: "en", publisher: { "@id": `${SITE}/#org` }, description: "Free AI skills, workflows, prompts, minds and mini tools that do real work for you and your work.",
   // The library search on the home page takes ?q=, so Google can offer a search box for it.
   potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: `${SITE}/?q={search_term_string}` }, "query-input": "required name=search_term_string" } };
 
@@ -179,7 +186,7 @@ const SEO_PAGES = {
   "/me-md": ["me.md: one file that tells every AI who you are | AI Blocks", "Make one private file that tells ChatGPT, Claude and Gemini who you are. Get the template, three prompts to make it, and where to put it in each AI."],
   "/tools/growth-channel-planner": ["Growth channel planner: compare 19 channels | AI Blocks", "Prepare a growth brief for any business. Compare 19 channels, define customer outcomes and download a complete planning skill pack. No sign-in needed."],
   "/support": ["Get help with AI Blocks skills and workflows | AI Blocks", "Ask a question, report a broken skill or get help with your workflow. Write to Kevin Mark at hello@useaiblocks.com and get a reply from a person."],
-  "/about": ["About: free reusable AI skills and workflows | AI Blocks", "AI Blocks is a free library of AI skills, prompts, workflows, minds and mini tools, run by Kevin Mark. See what it is for and who makes it."],
+  "/about": ["About: free reusable AI skills and workflows | AI Blocks", "AI Blocks (useaiblocks.com) makes a free library of AI skills and workflows, and Atlas AI for D2C brands. Run by Kevin Mark. See who makes it and why."],
   "/privacy": ["Privacy policy: accounts, saved work and AI use | AI Blocks", "How AI Blocks handles saved work, accounts, AI requests and optional visitor analytics, and how to contact us about your data or ask for it to be deleted."],
   "/terms": ["Terms of service: accounts, licences, AI output | AI Blocks", "The terms for using AI Blocks, including free access, accounts, acceptable use, content licences, third-party tools and what to know about AI output."],
   "/cookies": ["Cookies and browser storage: what we save | AI Blocks", "What AI Blocks saves in your browser, which sign-in and security storage it uses, and how Google Analytics and Microsoft Clarity cookies work."],
@@ -701,7 +708,7 @@ function mostReadMinds() {
   return kept.length ? `<h2 class="hub-h2">Most-read minds</h2><ul class="hub-list">${kept.map((b) => `<li><a href="${hrefOf(b)}">${esc(b.name)}</a><span>${esc(b.summary)}</span></li>`).join("")}</ul>` : "";
 }
 fs.writeFileSync(path.join(DIST, "index.html"), render("/", {
-  documentTitle: "Free AI Skills & Custom Workflow Builder | AI Blocks",
+  documentTitle: "Use AI Blocks: Free AI Skills & Custom Workflow Builder",
   title: "Free AI skills, workflows and minds", desc: "Explore free AI skills, prompts and workflows. Build a custom workflow, edit the steps and download a pack to run in your AI. Try free browser tools too.", h1: "Use AI like the top 1%",
   body: [
     `<p class="bp-sub">Turn hours of work into minutes. Spend the time you save on the work only you can do. Or at the beach (we won't tell).</p>`,
@@ -711,9 +718,10 @@ fs.writeFileSync(path.join(DIST, "index.html"), render("/", {
     `<section id="home-workflows"><h2>Workflows and builder</h2><p><a href="/#build">Open the workflow builder</a> · <a href="/compose">Plan from a goal</a> · <a href="/apps">See an example</a></p>${list(homeFlows.slice(0, 6).map(link))}<p><a href="/?kind=workflow#library">Browse all workflows</a></p></section>`,
     `<section id="home-agents"><h2>Agents</h2>${list(homeAgents.slice(0, 4).map(link))}<p><a href="/?kind=agent#library">Browse all agents</a></p></section>`,
     `<section id="everyday-tools"><h2>Free everyday tools</h2><p><a href="/tools">Explore all tools</a></p></section>`,
+    `<section id="home-d2c"><h2>Atlas AI for D2C brands and agencies</h2><p>Atlas AI is the AI operating system for D2C brands, made by AI Blocks. It checks your store, Meta and Google ads, stock and real profit all day, and sends one short brief each morning.</p><p><a href="/d2c/founders">Atlas AI for D2C founders</a> · <a href="/d2c/agencies">Atlas AI for ad agencies</a></p></section>`,
     `<h2>Skills by job</h2>${list(tasks.map(([t, bs]) => `<a href="${jobHref(t)}">${esc(TASK_NAMES[t] ?? t)}</a> (${bs.length}): ${bs.slice(0, 3).map(link).join(", ")}`))}`,
   ].join(""),
-}).replace(/<title>[^<]*<\/title>/, "<title>Free AI Skills &amp; Custom Workflow Builder | AI Blocks</title>"));
+}).replace(/<title>[^<]*<\/title>/, "<title>Use AI Blocks: Free AI Skills &amp; Custom Workflow Builder</title>"));
 
 // Job hubs: /jobs lists every job; /jobs/<job> lists every page for it with its one line, 150 to a page.
 const PER = 150;

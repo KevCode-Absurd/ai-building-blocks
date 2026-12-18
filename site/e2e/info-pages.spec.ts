@@ -28,7 +28,7 @@ test("support and policies navigate without the catalogue and update page metada
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cookies and browser storage");
   await page.getByRole("link", { name: "AI Blocks, home", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Use AI like the top 1%");
-  await expect(page).toHaveTitle("Free AI Skills & Custom Workflow Builder | AI Blocks");
+  await expect(page).toHaveTitle("Use AI Blocks: Free AI Skills & Custom Workflow Builder");
 });
 
 test("support email works and copy failure gives a truthful fallback", async ({ page }) => {

@@ -1,0 +1,119 @@
+<h2 id="short-answer">How can a D2C brand use AI?</h2>
+<p>A D2C brand gets the most from AI when it hands over the daily checking work first: pulling sales, ad spend and costs into one place, working out real profit after every cost, and flagging the few things that need a decision today. Writing ads and product copy comes after that, and the founder should still approve every change to ads and every message that reaches a customer.</p>
+<p>This guide is for founders who sell through their own Shopify or WooCommerce store and run ads on Meta and Google. It covers what to automate first and in what order, what an AI agent needs to see before its advice is worth anything, and where the line sits between useful help and real risk. At the end there are two prompts that you can run today with your own exports, using Claude, ChatGPT or Gemini.</p>
+
+<h2 id="why-now">Why ad spend makes daily checks worth automating</h2>
+<p>For most direct-to-consumer brands, advertising is the biggest cost after the product itself. Honasa Consumer, the company behind Mamaearth, spent ₹743.65 crore on ads in the 2025 financial year, which was 36% of its revenue, according to <a href="https://www.storyboard18.com/amp/advertising/mamaearth-parent-ups-marketing-spend-to-rs-744-crore-in-fy25-eyes-rs-5000-crore-arr-milestone-80137.htm">Storyboard18's report on its annual results</a>.</p>
+<p>Allbirds, the American shoe brand, shows the same pressure from another side. Its marketing expense was $41.6 million in 2024, or 21.9% of net revenue, up from 19.3% the year before, because revenue fell by 25.3% while marketing spend fell more slowly, as its <a href="https://www.sec.gov/Archives/edgar/data/1653909/000162828025011965/allbirdsq42024earningsrelea.htm">full-year 2024 results</a> show.</p>
+<p>When a large share of every sale goes back into ads, a small leak adds up quickly. An ad that keeps spending on a sold-out size can run for days before anyone notices, and so can a campaign that looks fine on ROAS but loses money once shipping and returns are counted. Founders usually miss these leaks because the numbers live in different tools that rarely agree with each other.</p>
+<p>Shopify knows your orders, Meta and Google each claim credit for sales, often the same ones, and your product costs sit in a spreadsheet. Checking all of it by hand every morning takes an hour or two, so most founders do it once a week, if at all. AI suits this job well, because it can read many sources, do the same sums the same way every day and tell you only what changed.</p>
+
+<h2 id="automate-first">What to automate first</h2>
+<p>Start with the work that is repeated every day, easy to check and close to money, and leave the work that needs taste or judgement until the basics run well. Here is the order we suggest, ranked by how much money or time each step usually saves a small brand.</p>
+<ol>
+<li><strong>The daily profit check.</strong> This is one number each morning that shows what you kept yesterday after product cost, shipping, returns, payment fees, discounts, taxes and ad spend, and everything else on this list depends on it being right.</li>
+<li><strong>Ads that lose money after costs.</strong> The agent compares every live campaign with your break-even ROAS and flags the ones below it, which are often campaigns that look perfectly healthy in Ads Manager.</li>
+<li><strong>Spend on sold-out products.</strong> The agent matches your stock levels against the products your ads still promote, and it flags any ad that sends buyers to a page where they cannot buy anything.</li>
+<li><strong>A short morning brief.</strong> The checks above turn into three or four ranked calls, each with the money at stake, so you read a short list instead of studying a dashboard full of charts.</li>
+<li><strong>Creative test plans.</strong> The agent groups your ads by hook, format and offer, finds the ideas that keep paying and drafts the next tests, and our guide on how to <a href="/blog/plan-ad-creative-tests">plan ad creative tests</a> shows the method step by step.</li>
+<li><strong>First drafts of copy.</strong> Product pages, ad text and emails are written from your real reviews and product facts, and a person on your team reviews each one before it goes live.</li>
+</ol>
+<p>The first four items save time every day and protect your cash directly. The last two save hours each week, but they only pay off once you can measure what each ad really earns after costs, which is why they come later in the list.</p>
+
+<h2 id="what-it-needs">What an AI agent for a Shopify store needs to see</h2>
+<p>An AI agent is only as good as the data it can read. A chatbot that sees your Meta account but not your store will judge ads on Meta's own sales numbers, and those numbers leave out most of your real costs. Before you trust any advice, check that the agent can see each of these sources.</p>
+<ul>
+<li>Your store, such as Shopify or WooCommerce, which holds the real orders, refunds and stock levels.</li>
+<li>Meta Ads and Google Ads, which show the spend on each campaign, ad set and individual ad.</li>
+<li>GA4, which shows your sessions and where your visitors came from before they bought.</li>
+<li>Klaviyo or your email tool, which shows the sales that your emails and SMS messages bring in.</li>
+<li>Your shipping platform, which holds the courier bills and the cost of every returned parcel.</li>
+<li>A cost sheet that lists the product cost of each SKU, kept up to date when prices change.</li>
+</ul>
+<p>Two rules matter here. First, revenue should come from your store's orders and never from what an ad platform says it drove, because Meta and Google often count the same sale twice. Second, every connection should start view-only, since an agent that can only read your ad account cannot overspend it, and a store link that reads orders and stock does not need your customers' names or emails.</p>
+<p>The quality of AI agents also varies a great deal, which is why we published the full outputs of 80 ecommerce agents tested on real store jobs in <a href="/blog/ecommerce-ai-agents-output-benchmarks">what 80 ecommerce AI agents actually deliver</a>.</p>
+
+<h2 id="real-profit">Work out real profit before you trust ROAS</h2>
+<p>ROAS tells you how much revenue came back for each unit of ad spend, but it does not tell you whether you kept any of it. The number that settles that question is your break-even ROAS, which is the point where the profit on an order exactly pays for the ad that brought it in.</p>
+<p>Here is a simple example. Out of every $100 in sales, say $30 goes on product cost, $12 on shipping, $8 on returns, $3 on payment fees and $10 on discounts, which leaves $37 before ads. Your break-even ROAS is 100 divided by 37, or about 2.7, so a campaign with a ROAS of 2.3 looks fine in Ads Manager while it quietly loses money on every order.</p>
+<p>A good AI setup does this sum for every campaign every day, using your own costs, and it tells you whether each margin is exact or estimated, since a guessed product cost can move the answer a lot. The maths itself should be done by ordinary code, so the same inputs always give the same answer, and the AI's job is to explain the result in clear words and rank what to do about it.</p>
+
+<h2 id="not-on-its-own">What AI should not do on its own</h2>
+<p>The fastest way to lose trust in an AI tool is to let it act before it has earned that trust. These are the limits we think every D2C founder should set, whichever tool they choose and however good its early advice looks.</p>
+<ul>
+<li><strong>Ad changes wait for a yes.</strong> Budget moves, pauses and new campaigns should arrive as proposals that show what will change and why, so you can approve or reject each one.</li>
+<li><strong>Every change can be undone.</strong> After a change, the tool should read the campaign back from Meta to confirm it really happened, and one click should put it back the way it was.</li>
+<li><strong>Budgets move in small steps.</strong> Big jumps can send an ad set back into Meta's learning phase, so a cap such as 20% in 48 hours keeps scaling steady and predictable.</li>
+<li><strong>New ads get a fair test.</strong> An ad that is one day old has not proved anything yet, and a waiting period before any pause stops the tool from killing a future winner too early.</li>
+<li><strong>Customer messages stay drafts.</strong> Emails, SMS and WhatsApp messages should go to a person first, because a wrong offer sent to ten thousand buyers cannot be pulled back.</li>
+<li><strong>No made-up facts.</strong> Any price, offer or claim that is not in your own product facts should be removed before you ever see the draft, rather than left for you to catch.</li>
+</ul>
+<p>Some founders will later want the tool to handle small, safe moves by itself within strict daily limits. That can make sense once its past advice has been checked against what really happened in the account, but until then every automatic action should stay switched off.</p>
+
+<h2 id="choosing-tools">How to choose AI tools for D2C founders</h2>
+<p>Most AI tools for D2C brands do one job well, such as ad creatives, email, support replies or reports. That is fine, but each new tool adds another place where the numbers can disagree, so ask the seller these questions before you buy.</p>
+<ul>
+<li>Does it read revenue from my store's orders, or from what the ad platforms report?</li>
+<li>Does it include product cost, shipping, returns, fees and taxes when it works out profit?</li>
+<li>Can it read my cost sheet and my shipping data, or does it only see my ad accounts?</li>
+<li>Does every change to my ads need my approval first, and can I undo it in one step?</li>
+<li>Do customer emails and messages stay as drafts until someone on my team sends them?</li>
+<li>Where does my data live, who else can see it, and is it ever shared with anyone outside my business?</li>
+<li>What exactly will I see on day one, before I agree to change anything in my accounts?</li>
+</ul>
+<p>A tool that cannot answer the first two questions will give you confident advice based on the wrong number, which is worse than having no advice at all.</p>
+
+<h2 id="atlas">How Atlas AI does this for D2C founders</h2>
+<p>We built <a href="/d2c/founders">Atlas AI for D2C founders</a> around the order above. It connects view-only to Shopify or WooCommerce, Meta Ads, Google Ads, GA4, Klaviyo, your shipping platform and your cost sheets, and all of it lands in one private database for your brand. It works out profit after product cost, shipping, returns, payment fees, discounts, taxes and ad spend, and each number says whether its margin is exact or estimated.</p>
+<p>Specialist agents run their checks all day, with a quick refresh every two hours from 8am to 11pm, and yesterday is marked final only when every source has the full day. You then get one short brief at 9am by email, Slack, Teams or WhatsApp, ranked by the money at stake, and you reply in your own words, such as "YES 1 3" or "no to 2, launch is Friday".</p>
+<p>Every ad change waits for your yes, is read back from Meta to confirm it and can be undone in one click, and new campaigns are created paused. Emails, SMS and WhatsApp messages stay drafts until your team sends them. After setup, you get a day-one profit audit that shows which campaigns made real money, which lost it and what to fix first.</p>
+<p>Pricing is scoped on a 30-minute call, once we have seen your store size and your channels, and you can book that call from the <a href="/d2c/founders">Atlas AI page for founders</a>. If an agency runs your ads, it can use <a href="/d2c/agencies">Atlas AI for agencies</a> to work from exactly the same numbers you see.</p>
+
+<h2 id="prompts">Two prompts to start today</h2>
+<p>You can run the first checks yourself with Claude, ChatGPT or Gemini and your own exports. These two prompts do the same sums by hand for one day of data, and they help you decide which tasks to hand over first.</p>
+<div class="prompt-box"><p class="prompt-label">Prompt: yesterday's real profit</p><pre id="prompt-1">You are a careful e-commerce analyst. Work out what my store really kept yesterday.
+
+I'll paste:
+- My store's orders for yesterday: order value, discount, shipping charged, refunds.
+- Ad spend for yesterday from Meta and Google, by campaign.
+- My cost sheet: product cost per SKU, average shipping cost per order, payment fee %.
+- My return rate, and what one return costs me.
+
+Steps:
+1. Revenue = my store's orders only. Ignore what Meta or Google say they drove.
+2. Take off product cost, discounts, shipping, payment fees, returns and taxes. Show each line.
+3. Take off total ad spend. Give me profit after ads as one number.
+4. Work out my break-even ROAS = revenue / profit before ads.
+5. List each campaign with its ROAS and say if it is above or below break-even.
+6. Mark every number you had to estimate as ESTIMATED.
+
+Use only my numbers. If something is missing, say what, and don't guess it silently.
+
+[paste data]</pre><button type="button" class="copy-btn" data-copy="prompt-1">Copy prompt</button></div>
+<div class="prompt-box"><p class="prompt-label">Prompt: what to automate first in my store</p><pre id="prompt-2">You are an operations advisor for a D2C brand. Help me decide what to hand to AI first.
+
+Here is what my team and I do in a normal week. For each task I give: who does it, how often, how long it takes and which tools it uses.
+[list your tasks]
+
+For each task:
+1. Rate it on three things, 1 to 5: how often it repeats, how easy the result is to check, and how close it is to money.
+2. Say whether AI should do it, draft it for review, or leave it to a person.
+3. Say what data the AI would need to see.
+
+Then:
+- Rank the top five tasks to automate first, with the hours saved each week.
+- List any task where AI should never act without approval, and why.
+- Name the one data gap I should fix before automating anything.</pre><button type="button" class="copy-btn" data-copy="prompt-2">Copy prompt</button></div>
+<p>If the first prompt shows a campaign below break-even, read <a href="/blog/ai-media-buyer-for-meta-ads">what an AI media buyer for Meta ads does every morning</a> for the checks that come next. When you reach the drafting step, our guide to <a href="/blog/product-descriptions-that-sell">product descriptions that sell</a> covers how to write pages from real product facts and customer words.</p>
+
+<h2 id="faq">Questions people ask</h2>
+<h3>What is the best way for a D2C brand to start with AI?</h3>
+<p>Start with a daily profit check that reads your store, your ad accounts and your cost sheet together. Once that number is right, add flags for ads that lose money after costs and for spend on sold-out stock, and leave copy and creative work until after that.</p>
+<h3>Can an AI agent run my Shopify store by itself?</h3>
+<p>It can watch the store all day and prepare decisions, but it should not act alone. Ad changes should wait for your approval and be easy to undo, and customer messages should stay drafts until a person on your team sends them.</p>
+<h3>Will AI replace my team or my agency?</h3>
+<p>No. It takes over the morning checks, the profit maths and the first drafts, so your people spend more of their time on products, creative and growth. If an agency runs your ads, it can read the same numbers you see, which makes those weekly calls much shorter.</p>
+<h3>What data does an AI tool need to work out real profit?</h3>
+<p>It needs your store's orders and refunds, ad spend from each platform, the product cost of each SKU, shipping and return costs, payment fees, discounts and taxes. Without the cost data, it can only report ROAS, which shows revenue for each unit of spend but not the profit you kept.</p>
+<h3>How fast will I see results from AI?</h3>
+<p>With Atlas AI, setup ends with a day-one profit audit that shows which campaigns earned real cash, which lost money and what to fix first. With the prompts above, you can have a first answer for yesterday's profit within an hour of pulling your exports.</p>

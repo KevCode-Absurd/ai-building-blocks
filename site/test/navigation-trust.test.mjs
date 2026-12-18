@@ -21,15 +21,16 @@ test('the menu reaches every main page in a few grouped links, and the footer st
   // The main sections and the blog show in the laptop header; the grouped menu reaches every main page.
   assert.deepEqual(MAIN_NAV.map(([to, label]) => [to, label]), [['/#library', 'Find a task'], ['/roles', 'Hire an AI specialist'], ['/compose', 'Build a workflow'], ['/tools', 'Tools'], ['/minds', 'Minds'], ['/blog', 'Blog']]);
   const links = MENU_GROUPS.flatMap((g) => g.links.map(([to]) => to));
-  for (const page of ['/#library', '/which-one', '/minds', '/tools', '/ai-tools', '/compose', '/get-it-done', '/from-a-source', '/apps', '/roles', '/train-your-own-ai-agent', '/blog', '/teams', '/api-and-mcp', '/me-md', '/space', '/how-it-works', '/support']) assert.ok(links.includes(page), `${page} is in the menu`);
-  assert.ok(links.length <= 20, `menu lists ${links.length} links`);
+  for (const page of ['/#library', '/which-one', '/minds', '/tools', '/ai-tools', '/compose', '/get-it-done', '/from-a-source', '/apps', '/roles', '/train-your-own-ai-agent', '/blog', '/teams', '/api-and-mcp', '/me-md', '/space', '/how-it-works', '/support', '/d2c/founders', '/d2c/agencies']) assert.ok(links.includes(page), `${page} is in the menu`);
+  assert.ok(links.length <= 22, `menu lists ${links.length} links`);
   for (const unfinished of ['/community', '/publish', '/people']) assert.ok(!links.includes(unfinished), `${unfinished} is not a menu link`);
   // The app header and the plain pages' header read the same lists.
   assert.match(read('../src/SiteHeader.tsx'), /from "\.\/lib\/site-nav\.mjs"/);
   assert.match(read('../scripts/lib/site-chrome.mjs'), /from "\.\.\/\.\.\/src\/lib\/site-nav\.mjs"/);
   const listed = FOOTER_GROUPS.flatMap((g) => g.links.map(([to]) => to));
   assert.ok(listed.includes('/minds'), 'Minds remains directly reachable from the footer');
-  assert.ok(FOOTER_GROUPS.length <= 3 && listed.length <= 14, `footer lists ${listed.length} links in ${FOOTER_GROUPS.length} columns`);
+  for (const d2c of ['/d2c/founders', '/d2c/agencies']) assert.ok(listed.includes(d2c), `${d2c} is in the footer, so search engines find it from every page`);
+  assert.ok(FOOTER_GROUPS.length <= 3 && listed.length <= 16, `footer lists ${listed.length} links in ${FOOTER_GROUPS.length} columns`);
   for (const folded of ['/from-a-source', '/tools/growth-channel-planner', '/apps/starter-pack', '/people']) assert.ok(!listed.includes(folded), `${folded} is not a footer link`);
   const footer = read('../src/SiteFooter.tsx');
   assert.match(footer, /usePeopleVisible\(\)/);

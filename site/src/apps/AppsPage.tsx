@@ -10,7 +10,7 @@ import { AREAS, REPO, SETUP_STEPS, TOUR, type Area } from "./data";
 import { FILES, STAGES, START_PROMPT, starterZip } from "./starter";
 import "./apps.css";
 
-const TITLE = "Free AI Skills & Custom Workflow Builder | AI Blocks";
+const TITLE = "Use AI Blocks: Free AI Skills & Custom Workflow Builder";
 const useTitle = (t: string) => useEffect(() => { document.title = `${t} · AI Blocks`; return () => { document.title = TITLE; }; }, [t]);
 
 function AreaCard({ a }: { a: Area }) {

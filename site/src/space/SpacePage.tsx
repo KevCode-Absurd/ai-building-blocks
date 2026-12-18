@@ -19,7 +19,7 @@ import { KIND_NAMES, type Item, type Kind, type NewItem, type PublicItem, SpaceE
 import "./space.css";
 
 type Toast = (m: string) => void;
-const TITLE = "Free AI Skills & Custom Workflow Builder | AI Blocks";
+const TITLE = "Use AI Blocks: Free AI Skills & Custom Workflow Builder";
 const useTitle = (t: string) => useEffect(() => { document.title = `${t} · AI Blocks`; return () => { document.title = TITLE; }; }, [t]);
 const KINDS: Kind[] = ["skill", "prompt", "workflow", "kit", "agent"];
 const errText = (e: unknown) => (e instanceof SpaceError ? e.message : "That didn't work. Try again.");

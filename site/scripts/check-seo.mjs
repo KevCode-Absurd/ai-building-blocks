@@ -34,6 +34,8 @@ const contentStamps = fs.existsSync(stampFile) ? JSON.parse(fs.readFileSync(stam
 const SITE = "https://useaiblocks.com";
 const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : null; };
 const KINDS = ["skills", "prompts", "workflows", "agents", "minds", "roles"]; // catalogue item pages and specialist (role) pages
+// Pages with a visible question list that may carry FAQPage markup (checked in checkLd).
+const FAQ_PAGES = new Set(["/d2c/founders", "/d2c/agencies"]);
 // Pages that must be noindex, and the only ones that may be.
 const NOINDEX = new Set(["/404", "/account", "/sign-in", "/sign-up", "/space", "/people", "/publish", "/my-submissions", "/admin/review", "/shared-space-shell", "/connect-mcp", "/support-chat-frame", "/analytics-privacy", "/councils", "/plan-team", "/d2c/founders-town", "/d2c/founders-v2", "/d2c/agencies-v2"]);
 const SKIP_DIRS = new Set(["assets", "data", "metadata", "example-app", "example-app-shots", "mini-tools", "fonts", "og", "llms", "examples", "templates"]);
@@ -223,7 +225,17 @@ function checkLd(j, pg, want, desc) {
   if (mt === "ItemList" && (!main.itemListElement?.length || main.numberOfItems !== main.itemListElement.length)) bad("ItemList count does not match its items", url);
   if (mt === "WebApplication" && (!main.name || !main.offers)) bad("WebApplication without a name or offer", url);
   if (mt === "CreativeWork" && (!main.name || !main.description)) bad("CreativeWork without a name or description", url);
-  if (g.some((x) => ["FAQPage", "Review", "AggregateRating", "Product"].includes(x["@type"]))) bad("FAQPage, Review, Rating or Product markup on a page that is not one", url);
+  // The D2C pages end in a visible question list, so they may mark it up as a FAQPage: every question and answer in it
+  // must be on the page word for word. Nowhere else.
+  const faq = g.find((x) => x["@type"] === "FAQPage");
+  if (faq && FAQ_PAGES.has(url)) {
+    const flat = (t) => un(String(t ?? "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").replace(/ ([.,;:!?)])/g, "$1").trim();
+    const visible = flat(pg.body);
+    const qs = faq.mainEntity ?? [];
+    if (!qs.length) bad("FAQPage with no questions", url);
+    for (const q of qs) if (!visible.includes(flat(q.name)) || !visible.includes(flat(q.acceptedAnswer?.text))) bad("a FAQPage question or answer is not on the page word for word", `${url} ${q.name}`);
+  }
+  if (g.some((x) => ["Review", "AggregateRating", "Product"].includes(x["@type"]) || (x["@type"] === "FAQPage" && !FAQ_PAGES.has(url)))) bad("FAQPage, Review, Rating or Product markup on a page that is not one", url);
   if (JSON.stringify(j).includes("undefined")) bad("JSON-LD contains the text undefined", url);
 }
 
@@ -295,8 +307,11 @@ if (home) {
   try {
     const g = JSON.parse(home.h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
     const org = g.find((x) => x["@type"] === "Organization"), site = g.find((x) => x["@type"] === "WebSite");
-    if (!org?.name || !org.url || !org.logo || !org.email) bad("home Organization lacks a name, url, logo or email", "/");
-    else if (!exists(path.join(DIST, org.logo.replace(`${SITE}/`, "")))) bad("the Organization logo file is missing", org.logo);
+    const logo = typeof org?.logo === "string" ? org.logo : org?.logo?.url;
+    if (!org?.name || !org.url || !logo || !org.email) bad("home Organization lacks a name, url, logo or email", "/");
+    else if (!exists(path.join(DIST, logo.replace(`${SITE}/`, "")))) bad("the Organization logo file is missing", logo);
+    // The other spellings people search for, so "use ai blocks" and "useaiblocks" lead to this site.
+    if (!org?.alternateName?.includes?.("Use AI Blocks") || !site?.alternateName?.includes?.("useaiblocks.com")) bad("home Organization or WebSite lacks the brand's alternate names", "/");
     if (site?.potentialAction?.["@type"] !== "SearchAction" || !String(site.potentialAction.target?.urlTemplate).includes("{search_term_string}")) bad("home WebSite has no SearchAction", "/");
     if (org?.sameAs && org.sameAs.some((u) => !/^https:\/\//.test(u))) bad("sameAs holds a non-https profile", "/");
   } catch { bad("home page structured data could not be read", "/"); }

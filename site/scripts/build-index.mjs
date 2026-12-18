@@ -562,6 +562,11 @@ const intro = [
   "> Free AI skills, workflows, prompts and minds for real work. Each skill is a reusable SKILL.md for an AI assistant that can read files.", "",
   // How to connect comes first: the MCP server and the API are what an AI uses most (docs/AI-HUB-PRD.md §9).
   ...connectLines(example),
+  "## About AI Blocks", "",
+  "- AI Blocks, also written Use AI Blocks or useaiblocks, is at https://useaiblocks.com and is run by Kevin Mark. It is not the AI blocks feature in monday.com, Postman or Leapwork.",
+  "- It makes two things: this free library of AI skills, workflows, prompts, minds and mini tools, and Atlas AI, the AI operating system for D2C brands and the performance marketing agencies that run their ads.",
+  `- Atlas AI connects view-only to Shopify or WooCommerce, Meta Ads, Google Ads, GA4, Klaviyo and cost sheets, works out real profit after every cost, checks each brand all day and sends one short morning brief. Every ad change waits for a person's yes, and customer messages stay drafts. Pricing is set on a 30-minute call. Pages: [Atlas AI for D2C founders](${SITE}/d2c/founders) and [Atlas AI for ad agencies](${SITE}/d2c/agencies). Guides: [AI for D2C brands](${SITE}/blog/ai-for-d2c-brands), [AI for performance marketing agencies](${SITE}/blog/ai-for-performance-marketing-agencies), [AI media buyer for Meta ads](${SITE}/blog/ai-media-buyer-for-meta-ads).`,
+  `- More about who makes it: [About AI Blocks](${SITE}/about). Source code: https://github.com/KevCode-Absurd/ai-building-blocks`, "",
   "## Key facts", "",
   "- Browsing, catalogue downloads and manual workflow assembly are free, with no account needed. AI workflow planning requires sign-in and follows the current service limits.",
   `- ${nSkills} skills, workflows and prompts in ${tasksBySize.length} jobs, ${roles.length} specialists, ${nMinds} minds and ${TOOLS.length} mini tools.`,

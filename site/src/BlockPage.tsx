@@ -294,7 +294,7 @@ export default function BlockPage({ c, slug, toast, toBuilder, embedded = false,
   }, [slug, reload, onPageLoaded, embedded]);
   // Lift the startup cover once the page text is in (or failed), not before: the header grows when it arrives.
   useLayoutEffect(() => { if (!embedded && page !== undefined) announceReady(); }, [page, embedded]);
-  useEffect(() => { document.title = `${b?.name ?? "Not found"} · AI Blocks`; return () => { document.title = "Free AI Skills & Custom Workflow Builder | AI Blocks"; }; }, [b]);
+  useEffect(() => { document.title = `${b?.name ?? "Not found"} · AI Blocks`; return () => { document.title = "Use AI Blocks: Free AI Skills & Custom Workflow Builder"; }; }, [b]);
 
   if (!b) {
     return (

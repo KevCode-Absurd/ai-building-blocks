@@ -89,7 +89,7 @@ const TOC: [string, string][] = [
 ];
 
 export default function HowItWorks({ toast }: { toast: (m: string) => void }) {
-  useEffect(() => { document.title = "How it works · AI Blocks"; return () => { document.title = "Free AI Skills & Custom Workflow Builder | AI Blocks"; }; }, []);
+  useEffect(() => { document.title = "How it works · AI Blocks"; return () => { document.title = "Use AI Blocks: Free AI Skills & Custom Workflow Builder"; }; }, []);
   return (
     <main className="bp hiw" data-testid="how-it-works">
       <header className="wrap bp-hero">

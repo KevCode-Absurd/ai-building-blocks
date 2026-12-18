@@ -16,7 +16,7 @@ import NEXT_STEPS from "virtual:tool-next-steps";
 import { E, EXAMPLES, SITE, TOOLS, filesOf, saveSteps, type Input, type Line, type Tool } from "./registry";
 import { STARTER_TOOLS, searchTools } from "./tool-search";
 
-const TITLE = "Free AI Skills & Custom Workflow Builder | AI Blocks";
+const TITLE = "Use AI Blocks: Free AI Skills & Custom Workflow Builder";
 const store = {
   get<T>(key: string, fallback: T): T { try { const v = localStorage.getItem(key); return v ? (JSON.parse(v) as T) : fallback; } catch { return fallback; } },
   set(key: string, v: unknown) { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* private mode: still works for this visit */ } },

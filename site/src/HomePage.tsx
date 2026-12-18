@@ -271,7 +271,7 @@ export default function Home({ c, toast, error, retry, complete, onNeedFull }: {
     setSearch({ workflow: "" });
   }, [c, complete, selectedWorkflow, toast]);
   useEffect(() => {
-    document.title = "Free AI Skills & Custom Workflow Builder | AI Blocks";
+    document.title = "Use AI Blocks: Free AI Skills & Custom Workflow Builder";
     const description = "Explore free AI skills, prompts and workflows. Build a custom workflow, edit the steps and download a pack to run in your AI. Try free browser tools too.";
     document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) document.querySelector(selector)?.setAttribute("content", document.title);

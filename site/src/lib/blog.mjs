@@ -44,11 +44,11 @@ export const ORDER = [
   "analyse-spreadsheet-with-ai",
   "ai-team-of-experts", "run-an-ai-council", "get-variety-from-ai", "use-ai-blocks-skills", "use-ai-blocks-workflows", "use-ai-blocks-prompts",
   "hire-ai-specialists", "use-ai-minds",
-  "facebook-ad-copy-with-ai", "why-facebook-ads-stopped-working", "ai-media-buyer-for-meta-ads", "ai-media-buyer-every-screen", "plan-ad-creative-tests", "video-ad-script-template", "turn-reviews-into-ads",
+  "facebook-ad-copy-with-ai", "why-facebook-ads-stopped-working", "ai-media-buyer-for-meta-ads", "ai-media-buyer-every-screen", "ai-for-performance-marketing-agencies", "plan-ad-creative-tests", "video-ad-script-template", "turn-reviews-into-ads",
   "ai-product-photos", "google-ads-with-ai",
   "landing-page-checklist", "product-descriptions-that-sell", "seo-content-with-ai", "get-found-in-ai-search",
   "welcome-email-series", "cold-emails-with-ai", "social-media-content-calendar", "repurpose-content-with-ai",
-  "ai-customer-support-replies", "ai-meeting-notes-action-items", "pricing-strategy-with-ai", "competitor-analysis-with-ai", "hiring-with-ai",
+  "ai-for-d2c-brands", "ai-customer-support-replies", "ai-meeting-notes-action-items", "pricing-strategy-with-ai", "competitor-analysis-with-ai", "hiring-with-ai",
 ];
 
 export const DEFAULT_DATE = "2026-11-05";
@@ -82,16 +82,30 @@ export function blogPostHtml(post, body, posts, minutes = readingMinutes(body)) 
 <p class="eyebrow"><a href="${BLOG_PATH}">Blog</a> <span aria-hidden="true">/</span> <a href="${BLOG_PATH}#${categoryId(post.category)}">${esc(post.category)}</a></p>
 <h1>${esc(post.title)}</h1>
 <p class="lede">${esc(post.lede)}</p>
-<p class="byline">By ${esc(OPERATOR)} · Updated <time datetime="${date}">${niceDate(date)}</time> · ${minutes} min read</p>
+<p class="byline">By <a href="/about" rel="author">${esc(OPERATOR)}</a> · Updated <time datetime="${date}">${niceDate(date)}</time> · ${minutes} min read</p>
 </header>
 ${toc.length ? `<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol>${toc.map(s => `<li><a href="#${esc(s.id)}">${esc(s.text)}</a></li>`).join("")}</ol></nav>` : ""}
 <div class="post-body">
 <!--post-body-->${body}<!--/post-body-->
 </div>
+${D2C_POSTS.has(post.slug) ? d2cAside() : ""}
 ${related.length ? `<aside class="post-related" aria-labelledby="keep-reading"><h2 id="keep-reading">Keep reading</h2><ul class="blog-cards">${related.map(card).join("")}</ul></aside>` : ""}
 <p class="post-back"><a href="${BLOG_PATH}">All articles and guides</a></p>
 <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
 </article>`;
+}
+
+// Articles for store owners and the agencies that run their ads point to Atlas AI, the D2C product, so readers (and
+// search engines) find its two pages from the posts on the same subject.
+export const D2C_POSTS = new Set(["ai-media-buyer-for-meta-ads", "ai-media-buyer-every-screen", "why-facebook-ads-stopped-working", "plan-ad-creative-tests",
+  "facebook-ad-copy-with-ai", "turn-reviews-into-ads", "ai-product-photos", "video-ad-script-template", "google-ads-with-ai", "product-descriptions-that-sell",
+  "landing-page-checklist", "ecommerce-ai-agents-output-benchmarks", "welcome-email-series", "pricing-strategy-with-ai", "ai-for-d2c-brands", "ai-for-performance-marketing-agencies"]);
+export const D2C_LINKS = [
+  { href: "/d2c/founders", title: "Atlas AI for D2C founders", description: "The AI operating system for D2C brands: Shopify, Meta and Google ads, stock and real profit, checked all day, with one short 9am brief." },
+  { href: "/d2c/agencies", title: "Atlas AI for ad agencies", description: "Run more D2C clients with the same team. Every brand checked on real profit by 7am, and one short list for your buyers." },
+];
+function d2cAside() {
+  return `<aside class="post-related" aria-labelledby="d2c-pointer"><h2 id="d2c-pointer">Run a D2C brand, or the ads for one?</h2><ul class="blog-cards">${D2C_LINKS.map(l => `<li class="blog-card"><a href="${l.href}"><span class="blog-card-tag">Atlas AI</span><span class="blog-card-title">${esc(l.title)}</span><span class="blog-card-desc">${esc(l.description)}</span></a></li>`).join("")}</ul></aside>`;
 }
 
 function card(p) {
@@ -155,8 +169,8 @@ ${GUIDE_SECTIONS.map(s => {
 export function articleLd(site, post, minutes) {
   const date = post.published ?? DEFAULT_DATE;
   const url = `${site}${postPath(post.slug)}`;
-  return { "@type": "Article", "@id": `${url}#article`, headline: post.title, description: post.description, inLanguage: "en",
-    author: { "@type": "Person", name: OPERATOR }, publisher: { "@id": `${site}/#org` }, datePublished: date, dateModified: post.updated ?? date,
+  return { "@type": "BlogPosting", "@id": `${url}#article`, headline: post.title, description: post.description, inLanguage: "en",
+    author: { "@type": "Person", "@id": `${site}/about#founder`, name: OPERATOR, url: `${site}/about` }, publisher: { "@id": `${site}/#org` }, datePublished: date, dateModified: post.updated ?? date,
     image: `${site}/og/default.png`, isAccessibleForFree: true, keywords: (post.keywords ?? []).join(", "), articleSection: post.category,
     timeRequired: `PT${minutes}M`, mainEntityOfPage: url };
 }

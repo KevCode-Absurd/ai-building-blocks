@@ -46,7 +46,7 @@ export default function MindsPage({ c, toBuilder, complete = true, onNeedFull, o
   }, [c]);
   useEffect(() => {
     document.title = `${myMinds ? "My minds" : "Minds"} · AI Blocks`;
-    return () => { document.title = "Free AI Skills & Custom Workflow Builder | AI Blocks"; };
+    return () => { document.title = "Use AI Blocks: Free AI Skills & Custom Workflow Builder"; };
   }, [myMinds]);
   const hasQuery = !!query.trim();
   const searchable = useMemo(() => !hasQuery ? [] : roster.map((mind) => ({

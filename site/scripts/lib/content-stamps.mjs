@@ -9,6 +9,13 @@ function sort(value) {
   if (!value || typeof value !== 'object') return value;
   return Object.fromEntries(Object.keys(value).sort().map(key => [key, sort(value[key])]));
 }
+// The Organization and WebSite nodes are the same on every page: a new brand name or profile in them is not news
+// about each page, so they stay out of the fingerprint, like the menu and footer below.
+const SITE_WIDE_NODE = /\/#(?:org|organization|site|website)$/;
+function withoutSiteWideNodes(value) {
+  if (!value || typeof value !== 'object' || !Array.isArray(value['@graph'])) return value;
+  return { ...value, '@graph': value['@graph'].filter(node => !(['Organization', 'WebSite'].includes(node?.['@type']) && SITE_WIDE_NODE.test(String(node?.['@id'] ?? '')))) };
+}
 function withoutModifiedDates(value) {
   if (Array.isArray(value)) return value.map(withoutModifiedDates);
   if (!value || typeof value !== 'object') return value;
@@ -26,7 +33,7 @@ export function canonicalHtml(html) {
     // An item page's no-script copy of its stylesheet link (tools/lib/item-first-paint.mjs) is loading, not content.
     .replace(/<noscript data-item-full-css>[\s\S]*?<\/noscript>/gi, '').replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi, (_all, attributes, body) =>
     /\btype\s*=\s*["']application\/ld\+json["']/i.test(attributes)
-      ? `<script type="application/ld+json">${stableJson(withoutModifiedDates(JSON.parse(body)))}</script>` : '')
+      ? `<script type="application/ld+json">${stableJson(withoutModifiedDates(withoutSiteWideNodes(JSON.parse(body))))}</script>` : '')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, '')
     .replace(/<link\b[^>]*\brel\s*=\s*["'](?:stylesheet|modulepreload|preload)["'][^>]*>/gi, '')
     .replace(/<!--(?!\s*\[if)[\s\S]*?-->/g, '')

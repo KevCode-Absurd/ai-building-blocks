@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const pages = [
   ["/support", "Get help with AI Blocks"],
-  ["/about", "Reusable instructions for the work you do"],
+  ["/about", "About AI Blocks: reusable AI instructions for your work"],
   ["/privacy", "Privacy policy"],
   ["/terms", "Terms of service"],
   ["/cookies", "Cookies and browser storage"],

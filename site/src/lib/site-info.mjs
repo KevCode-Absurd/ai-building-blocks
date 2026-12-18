@@ -17,7 +17,7 @@ export const INFO_PAGES = [
     ],
   },
   {
-    path: "/about", label: "About AI Blocks", title: "Reusable instructions for the work you do",
+    path: "/about", label: "About AI Blocks", title: "About AI Blocks: reusable AI instructions for your work",
     description: "AI Blocks is a free library of AI skills, prompts, workflows, minds and mini tools, operated by Kevin Mark.",
     sections: [
       { id: "what", title: "What AI Blocks makes", paragraphs: ["AI Blocks, also written Use AI Blocks, lives at useaiblocks.com. It makes two things: a free library of AI skills, prompts, workflows, minds and mini tools, and Atlas AI, the AI operating system for D2C brands and for the agencies that run their ads.", "Atlas AI checks a brand's store, Meta and Google ads, stock and real profit all day, and sends one short list each morning. Every ad change waits for a person's yes."], links: [{ label: "Atlas AI for D2C founders", href: "/d2c/founders" }, { label: "Atlas AI for ad agencies", href: "/d2c/agencies" }, { label: "AI Blocks on GitHub", href: "https://github.com/KevCode-Absurd/ai-building-blocks" }] },

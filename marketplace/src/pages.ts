@@ -40,7 +40,7 @@ const LIBRARY = "https://useaiblocks.com";
  *  read both sites as one entity, "AI Blocks". Keep @id, names and logo in step with that file. */
 const ORG = {
   "@type": "Organization", "@id": `${LIBRARY}/#org`, name: SITE, alternateName: ["Use AI Blocks", "useaiblocks", "useaiblocks.com"],
-  url: `${LIBRARY}/`, logo: `${LIBRARY}/og/logo.png`, sameAs: ["https://github.com/KevCode-Absurd/ai-building-blocks"],
+  url: `${LIBRARY}/`, logo: `${LIBRARY}/og/logo.png`, sameAs: ["https://www.linkedin.com/company/145360299/", "https://github.com/KevCode-Absurd/ai-building-blocks"],
 } as const;
 
 /** Pages only the app draws (sign-in, accounts, ops, studio): served, never indexed. /oauth/consent is in mcp/routes.ts. */

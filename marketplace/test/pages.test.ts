@@ -377,7 +377,7 @@ test("every page names the library's Organization, so search engines read both s
       assert.equal(org.name, "AI Blocks", path);
       assert.deepEqual(org.alternateName, ["Use AI Blocks", "useaiblocks", "useaiblocks.com"], path);
       assert.equal(org.logo, "https://useaiblocks.com/og/logo.png", path);
-      assert.deepEqual(org.sameAs, ["https://github.com/KevCode-Absurd/ai-building-blocks"], path);
+      assert.deepEqual(org.sameAs, ["https://www.linkedin.com/company/145360299/", "https://github.com/KevCode-Absurd/ai-building-blocks"], path);
     }
     assert.ok(!html.includes("icon-512.png\",\"potentialAction"), path);
     assert.match(html, /<a href="https:\/\/useaiblocks\.com">AI Blocks<\/a><\/nav>/, `${path}: the library link reads "AI Blocks"`);

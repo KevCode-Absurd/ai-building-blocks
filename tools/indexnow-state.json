@@ -7,7 +7,7 @@
  },
  "fingerprints": {
   "https://useaiblocks.com/": "70dda8cec62eb9b973ca9de0a8e369a6f5096873c2200a5fdafa7f8202d625a1",
-  "https://useaiblocks.com/about": "77fa0febeb6f3f940f0c065423c79001adcc841d840e847dfc6e8aa7a59fd073",
+  "https://useaiblocks.com/about": "0248fd6d8e1d1c5a1c65e14d5498c6451e99c13aaeb1a28c7ce9687517ade420",
   "https://useaiblocks.com/agents": "355f90f7127409d5805489250c4189fbffed8e8a63e1359b80c06ded60a065dc",
   "https://useaiblocks.com/agents/ad-fatigue-watcher": "990f73cdbdf558d9b63a57a6db117286f5e2e86cb79f280bc92a251f15cdf0b3",
   "https://useaiblocks.com/agents/ad-test-sprint-runner": "1f24eaa1785f7063b54f7d585c94c3b8d478bfcb04755b73ddf30b718eea7419",
@@ -735,13 +735,13 @@
   "https://useaiblocks.com/workflows/turn-meetings-into-owned-actions": "ea1650527b49dec74646ff8fd575b97bdf9b75385998b85a735ce6e29947c33c",
   "https://useaiblocks.com/workflows/write-a-post-that-beats-the-pages-ranking-today": "ceeded4f4cfd792363145eda737c27e2c15b059d00b36f393526f52474267395"
  },
- "source_commit": "b9b415109673fda5678f4218cbcfeb8511fef098",
+ "source_commit": "0b8811f696fefa05eb8695469f8005769bb78917",
  "note": "The sitemap URLs and lastmod of the last build pinged by tools/indexnow-ping.mjs. Written after a successful ping.",
- "saved": "2026-12-18T07:38:52.535Z",
+ "saved": "2026-12-18T08:18:05.015Z",
  "count": 728,
  "urls": {
   "https://useaiblocks.com/": "2026-12-18T07:03:19.000Z",
-  "https://useaiblocks.com/about": "2026-12-18T07:03:19.000Z",
+  "https://useaiblocks.com/about": "2026-12-18T07:40:25.000Z",
   "https://useaiblocks.com/agents": "2026-12-18T07:03:19.000Z",
   "https://useaiblocks.com/agents/ad-fatigue-watcher": "2026-11-15",
   "https://useaiblocks.com/agents/ad-test-sprint-runner": "2026-11-15",
